@@ -80,8 +80,9 @@ val appModule = module {
     }
 
     // 子代理运行器：管理子代理的 spawn、并发控制和结果回收
+    // 默认超时 120 秒，防止子代理挂起
     single {
-        SubAgentRunner(scope = get())
+        SubAgentRunner(scope = get(), defaultTimeoutSeconds = 120)
     }
 
     // 子代理工具工厂：内置一组子代理，可通过 SubAgent 注册更多
@@ -103,6 +104,7 @@ val appModule = module {
                         - Return your findings as a structured summary, not a narrative
                     """.trimIndent(),
                     maxSteps = 32,
+                    maxConcurrent = 2,
                 ),
                 SubAgent(
                     name = "reviewer",
@@ -117,8 +119,10 @@ val appModule = module {
                         - Return findings as a structured list: what's good, what needs fixing, and why
                     """.trimIndent(),
                     maxSteps = 32,
+                    maxConcurrent = 2,
                 ),
             ),
+            modelResolver = null, // 子代理默认复用主代理模型；需要模型切换时可注入 resolver
         )
     }
 
