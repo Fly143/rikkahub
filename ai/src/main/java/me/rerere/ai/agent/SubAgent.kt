@@ -1,9 +1,5 @@
 package me.rerere.ai.agent
 
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-
 /**
  * 子代理的配置。
  *
@@ -21,7 +17,6 @@ import kotlinx.serialization.json.JsonObject
  * @param maxConcurrent 最多同时跑几个该子代理实例（并发槽位）
  * @param outputSchema 可选的 JSON Schema，约束子代理的输出格式。子代理会看到这个 schema 作为输出契约。
  */
-@Serializable
 data class SubAgent(
     val name: String,
     val description: String,
