@@ -442,13 +442,13 @@ class SubAgentRunner(
     }
 
     private class SubAgentHooks(
-        subAgent: SubAgent,
-        model: Model,
-        tools: List<Tool>,
-        onProgress: ((String) -> Unit)?,
+        private val subAgent: SubAgent,
+        private val model: Model,
+        private val tools: List<Tool>,
+        private val onProgress: ((String) -> Unit)?,
     ) : AgentHooks {
-        private val systemPrompt = subAgent.systemPrompt
-        private val toolSystemPrompts: Map<String, String> = tools.associate { tool ->
+        private val systemPrompt: String get() = subAgent.systemPrompt
+        private val toolSystemPrompts: Map<String, String> get() = tools.associate { tool ->
             tool.name to tool.systemPrompt(model, emptyList())
         }
 
