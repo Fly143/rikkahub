@@ -198,7 +198,7 @@ class SubAgentRunner(
         timeoutSeconds: Long? = null,
         modelResolver: ((String) -> Model)? = null,
     ): List<SubAgentResult> = tasks.map { task ->
-        async {
+        scope.async {
             spawn(
                 subAgent = subAgent,
                 task = task,
