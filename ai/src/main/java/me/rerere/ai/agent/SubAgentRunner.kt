@@ -400,8 +400,14 @@ class SubAgentRunner(
     }
 
     private fun validateAgainstSchema(element: JsonElement, schema: JsonObject): SchemaValidation {
-        val type = schema["type"]?.let { (it as? JsonPrimitive)?.content }
-        val required = (schema["required"] as? JsonArray)?.map { (it as? JsonPrimitive).content }
+        val typeElement = schema["type"]
+        val type = if (typeElement is JsonPrimitive) typeElement.content else null
+        val requiredElement = schema["required"]
+        val required = if (requiredElement is JsonArray) {
+            requiredElement.map { (it as? JsonPrimitive)?.content }.filterNotNull()
+        } else {
+            null
+        }
 
         if (type != null) {
             val actualType = when (element) {
