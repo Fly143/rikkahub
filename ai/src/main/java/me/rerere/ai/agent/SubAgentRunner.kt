@@ -404,7 +404,7 @@ class SubAgentRunner(
         val type = if (typeElement is JsonPrimitive) typeElement.content else null
         val requiredElement = schema["required"]
         val required = if (requiredElement is JsonArray) {
-            requiredElement.map { (it as? JsonPrimitive)?.content }.filterNotNull()
+            requiredElement.mapNotNull { (it as? JsonPrimitive)?.content }
         } else {
             null
         }
@@ -414,12 +414,12 @@ class SubAgentRunner(
                 is JsonObject -> "object"
                 is JsonArray -> "array"
                 is JsonPrimitive -> {
+                    val content = element.content
                     when {
-                        element.isString -> "string"
-                        element.isBoolean -> "boolean"
-                        element.isNumber -> "number"
-                        element.isNull -> "null"
-                        else -> "unknown"
+                        content == "true" || content == "false" -> "boolean"
+                        content.toLongOrNull() != null -> "number"
+                        content == "null" -> "null"
+                        else -> "string"
                     }
                 }
                 else -> "unknown"
