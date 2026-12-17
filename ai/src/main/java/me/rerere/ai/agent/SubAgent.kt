@@ -1,5 +1,8 @@
 package me.rerere.ai.agent
 
+import me.rerere.ai.core.Tool
+import kotlinx.serialization.json.JsonObject
+
 /**
  * 子代理的配置。
  *
