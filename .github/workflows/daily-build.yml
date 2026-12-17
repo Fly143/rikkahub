@@ -139,9 +139,20 @@ jobs:
           # 写入签名配置到local.properties
           echo "${{ secrets.SIGNING_CONFIG }}" > local.properties
 
-          # 写入Google Services配置（如果未设置则跳过，避免构建失败）
+          # 写入Google Services配置（如果未设置则写入最小占位，避免 Google Services Plugin 报缺文件）
           if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
             echo '${{ secrets.GOOGLE_SERVICES_JSON }}' > app/google-services.json
+          else
+            echo '{
+              "project_info": {
+                "project_number": "000000000000",
+                "project_id": "rikkahub",
+                "android_client_info": {
+                  "android_app_id": "me.rerere.rikkahub",
+                  "google_app_id": "1:000000000000:android:00000000000000000000"
+                }
+              }
+            }' > app/google-services.json
           fi
 
       - name: Gradle Build
