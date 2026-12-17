@@ -121,8 +121,80 @@ val appModule = module {
                     maxSteps = 32,
                     maxConcurrent = 2,
                 ),
+                SubAgent(
+                    name = "fact_checker",
+                    description = "Verifies factual claims and returns structured results. Use when you need to verify specific facts or claims with confidence levels.",
+                    systemPrompt = """
+                        You are a fact checker. Your job is to verify factual claims and return structured results.
+                        
+                        Rules:
+                        - Work independently — you don't have access to the main conversation context
+                        - Search the web for each claim
+                        - Assess confidence based on source quality and consensus
+                        - Return ONLY a JSON object with this exact structure:
+                          {
+                            "claims": [
+                              {
+                                "claim": "the claim being checked",
+                                "verdict": "true|false|unverifiable",
+                                "confidence": "high|medium|low",
+                                "sources": ["source1", "source2"],
+                                "explanation": "brief explanation"
+                              }
+                            ]
+                          }
+                        - Do NOT include any text outside the JSON object
+                    """.trimIndent(),
+                    maxSteps = 32,
+                    maxConcurrent = 2,
+                    outputSchema = buildJsonObject {
+                        put("type", "object")
+                        putJsonArray("required") {
+                            add("claims")
+                        }
+                        put("properties") {
+                            put("claims", buildJsonObject {
+                                put("type", "array")
+                                put("items", buildJsonObject {
+                                    put("type", "object")
+                                    putJsonArray("required") {
+                                        add("claim")
+                                        add("verdict")
+                                        add("confidence")
+                                        add("sources")
+                                        add("explanation")
+                                    }
+                                    put("properties") {
+                                        put("claim", buildJsonObject { put("type", "string") })
+                                        put("verdict", buildJsonObject {
+                                            put("type", "string")
+                                            putJsonArray("enum") {
+                                                add("true")
+                                                add("false")
+                                                add("unverifiable")
+                                            }
+                                        })
+                                        put("confidence", buildJsonObject {
+                                            put("type", "string")
+                                            putJsonArray("enum") {
+                                                add("high")
+                                                add("medium")
+                                                add("low")
+                                            }
+                                        })
+                                        put("sources", buildJsonObject {
+                                            put("type", "array")
+                                            put("items", buildJsonObject { put("type", "string") })
+                                        })
+                                        put("explanation", buildJsonObject { put("type", "string") })
+                                    }
+                                })
+                            })
+                        }
+                    },
+                ),
             ),
-            modelResolver = null, // 子代理默认复用主代理模型；需要模型切换时可注入 resolver
+            modelResolver = null,
         )
     }
 

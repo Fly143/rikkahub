@@ -1,10 +1,12 @@
 package me.rerere.rikkahub.data.ai.tools
 
+import kotlinx.coroutines.Job
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import me.rerere.ai.agent.SubAgent
+import me.rerere.ai.agent.SubAgentResult
 import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
@@ -20,6 +22,7 @@ import me.rerere.ai.ui.UIMessagePart
  * - 子代理在独立上下文中运行，只接收 task，不携带主代理历史
  * - 执行完后把结构化摘要作为 tool result 返回
  * - 支持批量 spawn（对齐 Hermes 的 tasks=[...] 模式）
+ * - 支持 outputSchema（对齐 Hermes 的结构化输出校验）
  */
 class SubAgentToolFactory(
     private val runner: SubAgentRunner,
@@ -84,7 +87,7 @@ class SubAgentToolFactory(
                 val task = it.jsonObject["task"]?.jsonPrimitive?.content
                     ?: error("task is required")
                 val sharedContext = it.jsonObject["shared_context"]?.jsonPrimitive?.content?.takeIf { it.isNotBlank() }
-                val summary = runner.spawn(
+                val result = runner.spawn(
                     subAgent = subAgent,
                     task = task,
                     fallbackProvider = ctx.provider,
@@ -95,7 +98,14 @@ class SubAgentToolFactory(
                     sharedContext = sharedContext,
                     modelResolver = modelResolver,
                 )
-                listOf(UIMessagePart.Text(summary))
+                buildString {
+                    appendLine(result.summary)
+                    if (result.schemaValid == false) {
+                        appendLine()
+                        appendLine("[schema validation failed]")
+                        result.schemaErrors?.let { appendLine(it) }
+                    }
+                }.let { listOf(UIMessagePart.Text(it)) }
             },
         )
     }
