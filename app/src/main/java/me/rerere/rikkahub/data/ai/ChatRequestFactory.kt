@@ -81,8 +81,8 @@ class ChatRequestFactory(
     private val usageRecorder: UsageRecorder,
     private val chatToolFactory: ChatToolFactory,
     private val memoryRepository: MemoryRepository,
-    templateTransformer: TemplateTransformer,
-    workspaceRepository: WorkspaceRepository,
+    private val templateTransformer: TemplateTransformer,
+    private val workspaceRepository: WorkspaceRepository,
 ) {
     private val inputTransformers: List<InputMessageTransformer> = listOf(
         TimeReminderTransformer,

@@ -10,6 +10,7 @@ import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.data.ai.mcp.McpManager
 import me.rerere.rikkahub.data.ai.tools.local.LocalTools
 import me.rerere.rikkahub.data.datastore.Settings
+import me.rerere.rikkahub.data.datastore.findProvider
 import me.rerere.rikkahub.data.files.FileFolders
 import me.rerere.rikkahub.data.model.Assistant
 import me.rerere.rikkahub.data.repository.ConversationRepository
@@ -17,6 +18,7 @@ import me.rerere.rikkahub.data.repository.MemoryRepository
 import me.rerere.rikkahub.data.repository.WorkspaceRepository
 import me.rerere.rikkahub.data.repository.memoryId
 import me.rerere.rikkahub.data.skills.SkillManager
+import me.rerere.rikkahub.data.provider.ProviderManager
 import me.rerere.rikkahub.service.BackgroundShellManager
 import me.rerere.workspace.WorkspaceShellStatus
 import java.io.File
@@ -46,6 +48,8 @@ class ChatToolFactory(
     private val skillManager: SkillManager,
     private val workspaceRepository: WorkspaceRepository,
     private val backgroundShellManager: BackgroundShellManager,
+    private val providerManager: ProviderManager,
+    private val subAgentToolFactory: SubAgentToolFactory? = null,
 ) {
     suspend fun createTools(
         settings: Settings,
@@ -56,7 +60,7 @@ class ChatToolFactory(
     ): List<Tool> {
         val workspaceTools =
             createWorkspaceToolsIfReady(assistant.workspaceId?.toString(), workspaceCwd, conversationId)
-        val tools = buildList {
+        val baseTools = buildList {
             if (assistant.enableMemory) {
                 addAll(buildMemoryTools(memoryRepository, assistant.memoryId))
             }
@@ -97,11 +101,27 @@ class ChatToolFactory(
                 )
             }
         }
+
+        // 子代理工具：用 baseTools（不含 delegate 工具）作为子代理的可用工具，防止循环调用
+        val allTools = if (subAgentToolFactory != null) {
+            val subAgentContext = SubAgentToolFactory.Context(
+                provider = providerManager.getProviderByType(
+                    model.findProvider(settings.providers) ?: error("Provider not found for model ${model.id}")
+                ),
+                providerSetting = model.findProvider(settings.providers) ?: error("Provider not found"),
+                model = model,
+                tools = baseTools,
+            )
+            baseTools + subAgentToolFactory.createTools(subAgentContext)
+        } else {
+            baseTools
+        }
+
         // 过长的输出存成文件让模型用 shell 按需读取；没有 shell 时模型读不到文件，只能原样返回。
         // 文件放在本机, 只有本地 Rootfs 挂载了 /tool_outputs, 远程工作区同样读不到
         val canReadToolOutputs = workspaceTools.isNotEmpty() &&
             assistant.workspaceId?.let { workspaceRepository.getById(it.toString()) }?.capabilities()?.rootfs == true
-        return if (canReadToolOutputs) tools.map(::withOutputTruncation) else tools
+        return if (canReadToolOutputs) allTools.map(::withOutputTruncation) else allTools
     }
 
     private fun withOutputTruncation(tool: Tool): Tool {

@@ -7,6 +7,9 @@ import kotlinx.serialization.json.Json
 import me.rerere.rikkahub.AppScope
 import me.rerere.rikkahub.data.ai.ChatRequestFactory
 import me.rerere.rikkahub.data.ai.tools.ChatToolFactory
+import me.rerere.ai.agent.SubAgent
+import me.rerere.ai.agent.SubAgentRunner
+import me.rerere.rikkahub.data.ai.tools.SubAgentToolFactory
 import me.rerere.rikkahub.data.ai.tools.local.LocalTools
 import me.rerere.rikkahub.data.event.AppEventBus
 import me.rerere.rikkahub.phoneuse.PhoneUseManager
@@ -76,6 +79,49 @@ val appModule = module {
         WorkspaceTerminalSessionManager(get(), get(), get(), get())
     }
 
+    // 子代理运行器：管理子代理的 spawn、并发控制和结果回收
+    single {
+        SubAgentRunner(scope = get())
+    }
+
+    // 子代理工具工厂：内置一组子代理，可通过 SubAgent 注册更多
+    single {
+        SubAgentToolFactory(
+            runner = get(),
+            subAgents = listOf(
+                SubAgent(
+                    name = "researcher",
+                    description = "Researches topics and returns concise findings. Use for fact-checking, gathering information, and exploring unfamiliar domains.",
+                    systemPrompt = """
+                        You are a research assistant. Your job is to thoroughly investigate the given task and return a clear, structured summary.
+                        
+                        Rules:
+                        - Work independently — you don't have access to the main conversation context
+                        - Be thorough but concise in your final summary
+                        - Cite sources when you find them via web search
+                        - If you cannot find information, say so explicitly
+                        - Return your findings as a structured summary, not a narrative
+                    """.trimIndent(),
+                    maxSteps = 32,
+                ),
+                SubAgent(
+                    name = "reviewer",
+                    description = "Reviews content for quality, consistency, and issues. Use for proofreading, continuity checking, and quality assessment.",
+                    systemPrompt = """
+                        You are a content reviewer. Your job is to critically evaluate the given content and return structured feedback.
+                        
+                        Rules:
+                        - Work independently — you don't have access to the main conversation context
+                        - Check for: factual errors, logical inconsistencies, style issues, missing information
+                        - Be constructive and specific in your feedback
+                        - Return findings as a structured list: what's good, what needs fixing, and why
+                    """.trimIndent(),
+                    maxSteps = 32,
+                ),
+            ),
+        )
+    }
+
     // 生成通知与业务解耦：ChatService 只发事件，通知由这里消费；
     // createdAtStart 保证进程启动即订阅，否则后台生成的事件会因无订阅者而丢失
     single(createdAtStart = true) {
@@ -117,6 +163,8 @@ val appModule = module {
             skillManager = get(),
             workspaceRepository = get(),
             backgroundShellManager = get(),
+            providerManager = get(),
+            subAgentToolFactory = get(),
         )
     }
 
