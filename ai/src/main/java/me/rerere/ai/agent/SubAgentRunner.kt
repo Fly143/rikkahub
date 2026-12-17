@@ -42,7 +42,7 @@ class SubAgentRunner(
     /** 全局默认超时（秒），子代理超过此时间未返回则被取消 */
     private val defaultTimeoutSeconds: Long = 120,
     /** JSON 解析器，用于 outputSchema 校验 */
-    private val json: Json = Json { ignoreUnknownKeys = true; coerceNullValues = true },
+    private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
     /** name -> Semaphore，限制每种子代理的并发数 */
     private val semaphores = ConcurrentHashMap<String, Semaphore>()
