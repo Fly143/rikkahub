@@ -156,7 +156,7 @@ val appModule = module {
                         putJsonArray("required") {
                             add("claims")
                         }
-                        put("properties") {
+                        put("properties", buildJsonObject {
                             put("claims", buildJsonObject {
                                 put("type", "array")
                                 put("items", buildJsonObject {
@@ -168,7 +168,7 @@ val appModule = module {
                                         add("sources")
                                         add("explanation")
                                     }
-                                    put("properties") {
+                                    put("properties", buildJsonObject {
                                         put("claim", buildJsonObject { put("type", "string") })
                                         put("verdict", buildJsonObject {
                                             put("type", "string")
@@ -191,10 +191,10 @@ val appModule = module {
                                             put("items", buildJsonObject { put("type", "string") })
                                         })
                                         put("explanation", buildJsonObject { put("type", "string") })
-                                    }
+                                    })
                                 })
                             })
-                        }
+                        })
                     },
                 ),
             ),
