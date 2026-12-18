@@ -8,7 +8,7 @@ private const val TAG = "CrashHandler"
 private const val PREFS_NAME = "crash_handler"
 private const val KEY_CRASHED = "crashed"
 private const val KEY_STACKTRACE = "stacktrace"
-private const val MAX_STACKTRACE_LENGTH = 8000
+private const val MAX_STACKTRACE_LENGTH = 20000
 
 object CrashHandler {
     fun install(context: Context) {
@@ -37,10 +37,18 @@ object CrashHandler {
     }
 
     private fun markCrashed(context: Context, thread: Thread, throwable: Throwable) {
-        val stackTrace = buildString {
+        val full = buildString {
             appendLine("Thread: ${thread.name}")
             appendLine(throwable.stackTraceToString())
-        }.take(MAX_STACKTRACE_LENGTH)
+        }
+        // 超过上限时保留栈头（异常名/入口）和栈尾（最深的 Caused by 根因），中间省略，避免根因被截掉
+        val stackTrace = if (full.length <= MAX_STACKTRACE_LENGTH) {
+            full
+        } else {
+            val head = 1500
+            val tail = MAX_STACKTRACE_LENGTH - head
+            full.take(head) + "\n...[truncated]...\n" + full.takeLast(tail)
+        }
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit(commit = true) {
                 putBoolean(KEY_CRASHED, true)
