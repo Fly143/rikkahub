@@ -299,7 +299,7 @@ private const val COLLAPSED_VISIBLE_STEPS = 2
 
 @OptIn(FlowPreview::class)
 @Composable
-private fun MessagePartsBlock(
+internal fun MessagePartsBlock(
     assistant: Assistant?,
     role: MessageRole,
     model: Model?,

@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import he.rerere.rikkahub.data.ai.SubAgentRunStore
+import he.rerere.rikkahub.ui.components.message.MessagePartsBlock
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 
@@ -96,52 +97,15 @@ object DelegateTaskToolUI : ToolUIRenderer {
                 if (msgs.size > 1) {
                     Text(text = "任务 ${idx + 1}", style = MaterialTheme.typography.titleSmall)
                 }
-                msg.parts.forEach { part ->
-                    when (part) {
-                        is UIMessagePart.Reasoning -> {
-                            val r = part.reasoning.trim()
-                            if (r.isNotEmpty()) {
-                                Text(
-                                    text = r,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 6,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                        is UIMessagePart.Text -> {
-                            val t = part.text.trim()
-                            if (t.isNotEmpty()) {
-                                Text(text = t, style = MaterialTheme.typography.bodyMedium)
-                            }
-                        }
-                        is UIMessagePart.Tool -> {
-                            val out = part.output
-                                .filterIsInstance<UIMessagePart.Text>()
-                                .joinToString("\n") { it.text }
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(text = "工具 ${part.toolName}", style = MaterialTheme.typography.titleSmall)
-                                if (part.input.isNotBlank()) {
-                                    Text(
-                                        text = part.input.take(400),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontFamily = FontFamily.Monospace,
-                                    )
-                                }
-                                if (out.isNotBlank()) {
-                                    Text(
-                                        text = out.take(600),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontFamily = FontFamily.Monospace,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        }
-                        else -> {}
-                    }
-                }
+                // 复用主聊天的消息内容渲染（思考链折叠、工具卡片、Markdown 等），点进去就像主聊天那样
+                MessagePartsBlock(
+                    assistant = context.assistant,
+                    role = msg.role,
+                    model = null,
+                    parts = msg.parts,
+                    annotations = msg.annotations,
+                    loading = context.loading,
+                )
             }
         }
     }
