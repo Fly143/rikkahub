@@ -86,7 +86,7 @@ val appModule = module {
     // 子代理运行器：管理子代理的 spawn、并发控制和结果回收
     // 默认超时 120 秒，防止子代理挂起
     single {
-        SubAgentRunner(scope = get(), defaultTimeoutSeconds = 120)
+        SubAgentRunner(scope = get<AppScope>(), defaultTimeoutSeconds = 120)
     }
 
     // 子代理工具工厂：内置一组子代理，可通过 SubAgent 注册更多
