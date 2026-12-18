@@ -79,6 +79,9 @@ android {
             optimization {
                 enable = true
             }
+            firebaseCrashlytics {
+                mappingFileUploadEnabled = false
+            }
             buildConfigField("String", "VERSION_NAME", "\"${android.defaultConfig.versionName}\"")
             buildConfigField("String", "VERSION_CODE", "\"${android.defaultConfig.versionCode}\"")
         }
