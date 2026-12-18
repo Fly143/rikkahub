@@ -197,7 +197,10 @@ class SubAgentRunner(
     ): SubAgentResult {
         activeCounts.compute(subAgent.name) { _, c -> (c ?: 0) + 1 }
         try {
-            val tools = subAgent.tools.ifEmpty { target.tools }
+            // 子代理在自己的上下文里独立执行工具：这里把工具标记为无需审批直接执行，
+            // 否则需要审批的工具会停在审批前、把活冒泡回主代理，等于子代理没干活、隔离也失效。
+            // 主代理自己的工具调用仍走正常审批，不受影响。
+            val tools = (subAgent.tools.ifEmpty { target.tools }).map { it.copy(needsApproval = { false }) }
             val maxSteps = subAgent.maxSteps.coerceAtMost(target.maxSteps)
 
             val taskMessage = if (!sharedContext.isNullOrBlank()) {
