@@ -19,6 +19,7 @@ import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import he.rerere.rikkahub.data.repository.memoryId
 import he.rerere.rikkahub.data.skills.SkillManager
 import he.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.data.ai.SubAgentApprovalBroker
 import me.rerere.workspace.WorkspaceShellStatus
 import java.io.File
 import kotlin.uuid.Uuid
@@ -47,6 +48,7 @@ class ChatToolFactory(
     private val skillManager: SkillManager,
     private val workspaceRepository: WorkspaceRepository,
     private val backgroundShellManager: BackgroundShellManager,
+    private val approvalBroker: SubAgentApprovalBroker? = null,
     private val subAgentToolFactory: SubAgentToolFactory? = null,
 ) {
     suspend fun createTools(
@@ -101,12 +103,15 @@ class ChatToolFactory(
             }
         }
 
-        // 子代理工具：用 baseTools（不含 delegate 工具）作为子代理的可用工具，防止循环调用
+        // 统一审批闸口：所有工具执行前都弹窗确认（主代理与子代理共用同一通道）
+        val gatedBase = if (approvalBroker != null) baseTools.map { tool -> gateTool(tool, conversationId) } else baseTools
+
+        // 子代理工具：用 gatedBase（不含 delegate 工具）作为子代理的可用工具，防止循环调用
         val allTools = if (subAgentContext != null && subAgentToolFactory != null) {
-            val ctx = subAgentContext.copy(target = subAgentContext.target.copy(tools = baseTools))
-            baseTools + subAgentToolFactory.createTools(ctx)
+            val ctx = subAgentContext.copy(target = subAgentContext.target.copy(tools = gatedBase))
+            gatedBase + subAgentToolFactory.createTools(ctx)
         } else {
-            baseTools
+            gatedBase
         }
 
         // 过长的输出存成文件让模型用 shell 按需读取；没有 shell 时模型读不到文件，只能原样返回。
@@ -115,6 +120,19 @@ class ChatToolFactory(
             assistant.workspaceId?.let { workspaceRepository.getById(it.toString()) }?.capabilities()?.rootfs == true
         return if (canReadToolOutputs) allTools.map(::withOutputTruncation) else allTools
     }
+
+    /** 把工具包一层审批闸口：执行前向 UI 弹窗请求批准，主代理与子代理共用 */
+    private fun gateTool(tool: Tool, conversationId: Uuid): Tool = tool.copy(
+        needsApproval = { false }, // 统一由下面 execute 里的闸口处理，避免 AgentLoop 停在 Pending
+        execute = { input ->
+            val approved = approvalBroker?.request(conversationId.toString(), tool.name, input.toString()) ?: true
+            if (approved) {
+                tool.execute(input)
+            } else {
+                listOf(UIMessagePart.Text("用户拒绝了工具 `${tool.name}` 的执行。"))
+            }
+        },
+    )
 
     private fun withOutputTruncation(tool: Tool): Tool {
         if (tool.name in TOOLS_WITHOUT_OUTPUT_TRUNCATION) return tool

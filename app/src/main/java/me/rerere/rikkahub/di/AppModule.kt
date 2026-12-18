@@ -148,6 +148,7 @@ val appModule = module {
             skillManager = get(),
             workspaceRepository = get(),
             backgroundShellManager = get(),
+            approvalBroker = get(),
             subAgentToolFactory = get(),
         )
     }
