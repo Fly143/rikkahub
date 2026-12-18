@@ -121,15 +121,20 @@ class ChatToolFactory(
         return if (canReadToolOutputs) allTools.map(::withOutputTruncation) else allTools
     }
 
-    /** 把工具包一层审批闸口：执行前向 UI 弹窗请求批准，主代理与子代理共用 */
+    /** 把工具包一层审批闸口：只有 needsApproval 判定为真的工具才弹窗确认，只读工具直接执行 */
     private fun gateTool(tool: Tool, conversationId: Uuid): Tool = tool.copy(
         needsApproval = { false }, // 统一由下面 execute 里的闸口处理，避免 AgentLoop 停在 Pending
         execute = { input ->
-            val approved = approvalBroker?.request(conversationId.toString(), tool.name, input.toString()) ?: true
-            if (approved) {
+            val needs = runCatching { tool.needsApproval(input) }.getOrDefault(false)
+            if (!needs) {
                 tool.execute(input)
             } else {
-                listOf(UIMessagePart.Text("用户拒绝了工具 `${tool.name}` 的执行。"))
+                val approved = approvalBroker?.request(conversationId.toString(), tool.name, input.toString()) ?: false
+                if (approved) {
+                    tool.execute(input)
+                } else {
+                    listOf(UIMessagePart.Text("用户拒绝了工具 `${tool.name}` 的执行。"))
+                }
             }
         },
     )
