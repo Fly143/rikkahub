@@ -6,7 +6,6 @@ import kotlinx.serialization.json.jsonObject
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.BuiltInTools
 import me.rerere.ai.provider.Model
-import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.data.ai.mcp.McpManager
 import me.rerere.rikkahub.data.ai.tools.local.LocalTools
@@ -48,7 +47,6 @@ class ChatToolFactory(
     private val skillManager: SkillManager,
     private val workspaceRepository: WorkspaceRepository,
     private val backgroundShellManager: BackgroundShellManager,
-    private val providerManager: ProviderManager,
     private val subAgentToolFactory: SubAgentToolFactory? = null,
 ) {
     suspend fun createTools(
@@ -57,6 +55,7 @@ class ChatToolFactory(
         model: Model,
         conversationId: Uuid,
         workspaceCwd: String? = null,
+        subAgentContext: SubAgentToolFactory.Context? = null,
     ): List<Tool> {
         val workspaceTools =
             createWorkspaceToolsIfReady(assistant.workspaceId?.toString(), workspaceCwd, conversationId)
@@ -103,16 +102,9 @@ class ChatToolFactory(
         }
 
         // 子代理工具：用 baseTools（不含 delegate 工具）作为子代理的可用工具，防止循环调用
-        val allTools = if (subAgentToolFactory != null) {
-            val subAgentContext = SubAgentToolFactory.Context(
-                provider = providerManager.getProviderByType(
-                    model.findProvider(settings.providers) ?: error("Provider not found for model ${model.id}")
-                ),
-                providerSetting = model.findProvider(settings.providers) ?: error("Provider not found"),
-                model = model,
-                tools = baseTools,
-            )
-            baseTools + subAgentToolFactory.createTools(subAgentContext)
+        val allTools = if (subAgentContext != null && subAgentToolFactory != null) {
+            val ctx = subAgentContext.copy(tools = baseTools)
+            baseTools + subAgentToolFactory.createTools(ctx)
         } else {
             baseTools
         }

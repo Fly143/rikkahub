@@ -243,7 +243,6 @@ val appModule = module {
             skillManager = get(),
             workspaceRepository = get(),
             backgroundShellManager = get(),
-            providerManager = get(),
             subAgentToolFactory = get(),
         )
     }

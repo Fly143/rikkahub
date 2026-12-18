@@ -25,6 +25,7 @@ import me.rerere.ai.ui.limitContext
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.ai.prompts.buildMemoryPrompt
 import me.rerere.rikkahub.data.ai.tools.ChatToolFactory
+import me.rerere.rikkahub.data.ai.tools.SubAgentToolFactory
 import me.rerere.rikkahub.data.ai.transformers.Base64ImageToLocalFileTransformer
 import me.rerere.rikkahub.data.ai.transformers.DocumentAsPromptTransformer
 import me.rerere.rikkahub.data.ai.transformers.InputMessageTransformer
@@ -107,6 +108,7 @@ class ChatRequestFactory(
         val model = settings.getChatModelOf(conversation)
             ?: throw IllegalStateException("No chat model selected")
         val provider = model.findProvider(settings.providers) ?: error("Provider not found")
+        val providerInstance = providerManager.getProviderByType(provider)
         return ChatTurnContext(
             settings = settings,
             assistant = assistant,
@@ -122,6 +124,12 @@ class ChatRequestFactory(
                 model = model,
                 conversationId = conversation.id,
                 workspaceCwd = conversation.workspaceCwd,
+                subAgentContext = SubAgentToolFactory.Context(
+                    provider = providerInstance,
+                    providerSetting = provider,
+                    model = model,
+                    tools = emptyList(), // will be filled after baseTools are built
+                ),
             ),
         )
     }
