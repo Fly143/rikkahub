@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -60,13 +60,13 @@ import me.rerere.hugeicons.stroke.ArrowRight01
 import me.rerere.hugeicons.stroke.GlobalSearch
 import me.rerere.hugeicons.stroke.SearchRemove
 import me.rerere.hugeicons.stroke.Settings03
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.pages.setting.SearchAbilityTagLine
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.pages.setting.SearchAbilityTagLine
 
 enum class SearchMode {
     OFF,

@@ -1,10 +1,10 @@
-package me.rerere.rikkahub
+package he.rerere.rikkahub
 
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.provider.QuotaQuery
-import me.rerere.rikkahub.ui.components.ui.decodeProviderSetting
-import me.rerere.rikkahub.ui.components.ui.encodeForShare
+import he.rerere.rikkahub.ui.components.ui.decodeProviderSetting
+import he.rerere.rikkahub.ui.components.ui.encodeForShare
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

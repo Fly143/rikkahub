@@ -1,8 +1,8 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import me.rerere.ai.provider.BuiltInTools
 import me.rerere.ai.provider.Model
-import me.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.Assistant
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

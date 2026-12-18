@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.mcp
+package he.rerere.rikkahub.data.ai.mcp
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

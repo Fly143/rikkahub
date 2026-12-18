@@ -1,9 +1,9 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
-import me.rerere.rikkahub.data.ai.prompts.LEARNING_MODE_PROMPT
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.InjectionPosition
-import me.rerere.rikkahub.data.model.PromptInjection
+import he.rerere.rikkahub.data.ai.prompts.LEARNING_MODE_PROMPT
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.InjectionPosition
+import he.rerere.rikkahub.data.model.PromptInjection
 import me.rerere.tts.provider.TTSProviderSetting
 import kotlin.uuid.Uuid
 

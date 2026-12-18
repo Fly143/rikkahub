@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.account
+package he.rerere.rikkahub.data.ai.account
 
 import kotlinx.serialization.json.JsonObject
 import me.rerere.ai.provider.OAuthCredential

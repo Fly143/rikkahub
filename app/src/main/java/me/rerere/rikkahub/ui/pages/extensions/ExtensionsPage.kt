@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions
+package he.rerere.rikkahub.ui.pages.extensions
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,19 +15,19 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import me.rerere.hugeicons.stroke.Book03
 import me.rerere.hugeicons.stroke.File02
 import me.rerere.hugeicons.stroke.Folder01
 import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Zap
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.plus
 
 @Composable
 fun ExtensionsPage() {

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting
+package he.rerere.rikkahub.ui.pages.setting
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -6,9 +6,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.ai.mcp.McpManager
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.ai.mcp.McpManager
 
 class SettingVM(
     private val settingsStore: SettingsStore,

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -8,14 +8,14 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.ai.tools.local.buildPhoneUseTool
-import me.rerere.rikkahub.data.ai.tools.local.phoneUseActionOf
-import me.rerere.rikkahub.phoneuse.PhoneApp
-import me.rerere.rikkahub.phoneuse.PhoneController
-import me.rerere.rikkahub.phoneuse.PhoneElement
-import me.rerere.rikkahub.phoneuse.PhoneKey
-import me.rerere.rikkahub.phoneuse.PhoneScreen
-import me.rerere.rikkahub.phoneuse.PhoneUseManager
+import he.rerere.rikkahub.data.ai.tools.local.buildPhoneUseTool
+import he.rerere.rikkahub.data.ai.tools.local.phoneUseActionOf
+import he.rerere.rikkahub.phoneuse.PhoneApp
+import he.rerere.rikkahub.phoneuse.PhoneController
+import he.rerere.rikkahub.phoneuse.PhoneElement
+import he.rerere.rikkahub.phoneuse.PhoneKey
+import he.rerere.rikkahub.phoneuse.PhoneScreen
+import he.rerere.rikkahub.phoneuse.PhoneUseManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -29,7 +29,7 @@ class PhoneUseToolTest {
     private var floatingWindowOn = true
     private var checkedInSystem = false
     private val tool: Tool = buildPhoneUseTool(
-        ownPackageName = "me.rerere.rikkahub",
+        ownPackageName = "he.rerere.rikkahub",
         manager = manager,
         saveScreenshot = { "file:///screenshot.jpg" },
         isFloatingWindowOn = { floatingWindowOn },

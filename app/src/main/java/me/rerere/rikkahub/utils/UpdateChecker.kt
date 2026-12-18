@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import android.app.DownloadManager
 import android.content.Context
@@ -20,9 +20,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import me.rerere.common.http.await
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.BuildConfig
-import me.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.BuildConfig
+import he.rerere.rikkahub.data.datastore.Settings
 import okhttp3.OkHttpClient
 import okhttp3.Request
 

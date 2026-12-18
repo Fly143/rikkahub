@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import me.rerere.ui.toast.ToastType
@@ -33,9 +33,9 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Forward02
 import me.rerere.hugeicons.stroke.Pause
 import me.rerere.hugeicons.stroke.Play
-import me.rerere.rikkahub.ui.context.LocalTTSState
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.hooks.CustomTtsState
+import he.rerere.rikkahub.ui.context.LocalTTSState
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.hooks.CustomTtsState
 import me.rerere.tts.model.PlaybackState
 import me.rerere.tts.model.PlaybackStatus
 

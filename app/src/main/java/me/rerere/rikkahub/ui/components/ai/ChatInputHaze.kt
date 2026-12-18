@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -17,9 +17,9 @@ import dev.chrisbanes.haze.glass.GlassStyleScope
 import dev.chrisbanes.haze.glass.OpticalSizeValue
 import dev.chrisbanes.haze.glass.hazeGlass
 import dev.chrisbanes.haze.glass.material3.material3
-import me.rerere.rikkahub.data.datastore.BackgroundEffectType
-import me.rerere.rikkahub.data.datastore.DisplaySetting
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.data.datastore.BackgroundEffectType
+import he.rerere.rikkahub.data.datastore.DisplaySetting
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
 
 /**
  * 输入框容器的背景效果（模糊或玻璃），未开启时原样返回。

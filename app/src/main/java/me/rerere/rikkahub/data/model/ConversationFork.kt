@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import kotlin.uuid.Uuid
 

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import android.content.Context
 import android.util.Log
@@ -33,13 +33,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import me.rerere.ai.core.ReasoningLevel
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.data.datastore.migration.PreferenceStoreV1Migration
-import me.rerere.rikkahub.data.datastore.migration.PreferenceStoreV2Migration
-import me.rerere.rikkahub.data.datastore.migration.PreferenceStoreV3Migration
-import me.rerere.rikkahub.data.datastore.migration.PreferenceStoreV4Migration
-import me.rerere.rikkahub.data.datastore.migration.PreferenceStoreV5Migration
-import me.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.data.datastore.migration.PreferenceStoreV1Migration
+import he.rerere.rikkahub.data.datastore.migration.PreferenceStoreV2Migration
+import he.rerere.rikkahub.data.datastore.migration.PreferenceStoreV3Migration
+import he.rerere.rikkahub.data.datastore.migration.PreferenceStoreV4Migration
+import he.rerere.rikkahub.data.datastore.migration.PreferenceStoreV5Migration
+import he.rerere.rikkahub.data.model.Assistant
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.uuid.Uuid

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import kotlinx.serialization.Serializable
 import me.rerere.workspace.ssh.SshAuthType
@@ -7,7 +7,7 @@ import me.rerere.workspace.ssh.SshHostKey
 /**
  * SSH 工作区的持久化配置, 以 JSON 存在 workspaces.ssh_config 列。
  *
- * 数据库会随备份导出, 凭据字段只存 [me.rerere.rikkahub.utils.SecretCipher] 加密后的密文;
+ * 数据库会随备份导出, 凭据字段只存 [he.rerere.rikkahub.utils.SecretCipher] 加密后的密文;
  * 密钥在 Android Keystore 中且不可导出, 换设备恢复备份后需要重新填写凭据。
  */
 @Serializable

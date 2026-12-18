@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -15,12 +15,12 @@ import me.rerere.ai.core.MessageRole
 import me.rerere.ai.provider.Model
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.isEmptyUIMessage
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.Avatar
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.Avatar
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.ui.context.LocalSettings
 
 @Composable
 fun ChatMessageUserAvatar(

@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.data.ai.transformers
+package he.rerere.rikkahub.data.ai.transformers
 
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.files.FilesManager
 import org.koin.java.KoinJavaComponent.getKoin
 
 object Base64ImageToLocalFileTransformer : OutputMessageTransformer {

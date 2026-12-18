@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.floating
+package he.rerere.rikkahub.ui.floating
 
 import android.app.Application
 import android.content.ActivityNotFoundException
@@ -47,18 +47,18 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.conversationIntent
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.GenerationPhase
-import me.rerere.rikkahub.data.model.generationPhase
-import me.rerere.rikkahub.data.model.pendingToolCalls
-import me.rerere.rikkahub.phoneuse.PhoneUseManager
-import me.rerere.rikkahub.service.ChatError
-import me.rerere.rikkahub.service.ChatFloatingTracker
-import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.service.InboxState
-import me.rerere.rikkahub.ui.theme.RikkahubTheme
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.conversationIntent
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.GenerationPhase
+import he.rerere.rikkahub.data.model.generationPhase
+import he.rerere.rikkahub.data.model.pendingToolCalls
+import he.rerere.rikkahub.phoneuse.PhoneUseManager
+import he.rerere.rikkahub.service.ChatError
+import he.rerere.rikkahub.service.ChatFloatingTracker
+import he.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.service.InboxState
+import he.rerere.rikkahub.ui.theme.RikkahubTheme
 import kotlin.uuid.Uuid
 
 private const val TAG = "ChatFloatingWindows"

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInHorizontally
@@ -35,8 +35,8 @@ import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowDownDouble
 import me.rerere.hugeicons.stroke.ArrowUp01
 import me.rerere.hugeicons.stroke.ArrowUpDouble
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.Conversation
 
 // 消息列表上浮着的小组件：底部的建议回复、侧边的快速跳转
 

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking

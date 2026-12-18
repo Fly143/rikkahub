@@ -1,8 +1,8 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
 import androidx.paging.PagingSource
-import me.rerere.rikkahub.data.db.dao.TranslationHistoryDAO
-import me.rerere.rikkahub.data.db.entity.TranslationHistoryEntity
+import he.rerere.rikkahub.data.db.dao.TranslationHistoryDAO
+import he.rerere.rikkahub.data.db.entity.TranslationHistoryEntity
 import kotlin.uuid.Uuid
 
 private const val MAX_HISTORY_COUNT = 100

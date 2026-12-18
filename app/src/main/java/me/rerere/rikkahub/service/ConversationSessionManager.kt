@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.Conversation
 import kotlin.uuid.Uuid
 
 /** Owns runtime sessions; loading and message dispatch belong to ChatService, persistence goes through [ConversationStore]. */

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.remote
+package he.rerere.rikkahub.data.remote
 
 import android.util.Log
 import io.ktor.client.HttpClient
@@ -9,11 +9,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.sync.s3.S3Client
-import me.rerere.rikkahub.data.sync.s3.S3Config
-import me.rerere.rikkahub.data.sync.s3.S3ListResult
-import me.rerere.rikkahub.utils.guessMimeTypeFromFileName
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.sync.s3.S3Client
+import he.rerere.rikkahub.data.sync.s3.S3Config
+import he.rerere.rikkahub.data.sync.s3.S3ListResult
+import he.rerere.rikkahub.utils.guessMimeTypeFromFileName
 import java.io.File
 import java.security.MessageDigest
 import java.time.Instant

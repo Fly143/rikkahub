@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting.components
+package he.rerere.rikkahub.ui.pages.setting.components
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick01
@@ -34,9 +34,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
-import me.rerere.rikkahub.ui.theme.PresetTheme
-import me.rerere.rikkahub.ui.theme.PresetThemes
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.ui.theme.PresetTheme
+import he.rerere.rikkahub.ui.theme.PresetThemes
 
 @Composable
 fun PresetThemeButton(

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.datastore.migration
+package he.rerere.rikkahub.data.datastore.migration
 
 import androidx.datastore.core.DataMigration
 import androidx.datastore.preferences.core.Preferences
@@ -7,8 +7,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.utils.JsonInstant
 
 class PreferenceStoreV1Migration : DataMigration<Preferences> {
     override suspend fun shouldMigrate(currentData: Preferences): Boolean {
@@ -36,11 +36,11 @@ internal fun migrateMcpServersJson(json: String): String {
         val jsonObj = element.jsonObject.toMutableMap()
         val type = jsonObj["type"]?.jsonPrimitive?.content ?: ""
         when (type) {
-            "me.rerere.rikkahub.data.mcp.McpServerConfig.SseTransportServer" -> {
+            "he.rerere.rikkahub.data.mcp.McpServerConfig.SseTransportServer" -> {
                 jsonObj["type"] = JsonPrimitive("sse")
             }
 
-            "me.rerere.rikkahub.data.mcp.McpServerConfig.StreamableHTTPServer" -> {
+            "he.rerere.rikkahub.data.mcp.McpServerConfig.StreamableHTTPServer" -> {
                 jsonObj["type"] = JsonPrimitive("streamable_http")
             }
         }

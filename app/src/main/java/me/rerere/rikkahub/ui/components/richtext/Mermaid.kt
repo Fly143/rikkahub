@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import android.graphics.BitmapFactory
 import android.util.Base64
@@ -26,14 +26,14 @@ import me.rerere.ui.toast.ToastType
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Download01
 import me.rerere.hugeicons.stroke.View
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
-import me.rerere.rikkahub.utils.escapeHtml
-import me.rerere.rikkahub.utils.exportImage
-import me.rerere.rikkahub.utils.toCssHex
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.utils.escapeHtml
+import he.rerere.rikkahub.utils.exportImage
+import he.rerere.rikkahub.utils.toCssHex
 import me.rerere.ui.webview.WEB_VIEW_ASSET_URL
 import me.rerere.ui.webview.WEB_VIEW_BASE_URL
 import me.rerere.ui.webview.WebView

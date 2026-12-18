@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.hooks
+package he.rerere.rikkahub.ui.hooks
 
 import android.content.Context
 import android.content.SharedPreferences

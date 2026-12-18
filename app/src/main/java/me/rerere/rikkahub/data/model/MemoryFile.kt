@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
-import me.rerere.rikkahub.data.skills.SkillFrontmatterParser
+import he.rerere.rikkahub.data.skills.SkillFrontmatterParser
 import java.security.MessageDigest
 
 /**

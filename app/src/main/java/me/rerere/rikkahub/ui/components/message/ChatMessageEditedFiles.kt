@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -42,9 +42,9 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.File02
 import me.rerere.hugeicons.stroke.FileImport
 import me.rerere.hugeicons.stroke.Share08
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import org.koin.compose.koinInject
 import java.io.File
 

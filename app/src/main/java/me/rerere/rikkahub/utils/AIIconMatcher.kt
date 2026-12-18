@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 private val iconCache = mutableMapOf<String, String>()
 

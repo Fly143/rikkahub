@@ -1,12 +1,12 @@
-package me.rerere.rikkahub.data.db.migrations
+package he.rerere.rikkahub.data.db.migrations
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
 
 internal val partTypeMapping = mapOf(
     "Text" to "text",

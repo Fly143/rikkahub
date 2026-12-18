@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

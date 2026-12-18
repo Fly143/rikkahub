@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.context
+package he.rerere.rikkahub.ui.context
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import me.rerere.ui.toast.ToasterState

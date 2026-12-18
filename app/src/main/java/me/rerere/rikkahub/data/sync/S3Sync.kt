@@ -1,13 +1,13 @@
-package me.rerere.rikkahub.data.sync
+package he.rerere.rikkahub.data.sync
 
 import android.content.Context
 import android.util.Log
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.data.sync.s3.S3Client
-import me.rerere.rikkahub.data.sync.s3.S3Config
-import me.rerere.rikkahub.utils.fileSizeToString
+import he.rerere.rikkahub.data.sync.s3.S3Client
+import he.rerere.rikkahub.data.sync.s3.S3Config
+import he.rerere.rikkahub.utils.fileSizeToString
 import java.io.File
 import java.time.Instant
 

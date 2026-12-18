@@ -1,13 +1,13 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import kotlinx.serialization.Serializable
 import me.rerere.ai.core.ReasoningLevel
 import me.rerere.ai.provider.BuiltInTools
 import me.rerere.ai.provider.Model
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.datastore.getAssistantById
-import me.rerere.rikkahub.data.datastore.getCurrentAssistant
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.datastore.getAssistantById
+import he.rerere.rikkahub.data.datastore.getCurrentAssistant
 import kotlin.uuid.Uuid
 
 /**

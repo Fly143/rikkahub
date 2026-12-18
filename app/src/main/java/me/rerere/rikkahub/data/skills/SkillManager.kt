@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.skills
+package he.rerere.rikkahub.data.skills
 
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.files.FileFolders
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.files.FileFolders
 import java.io.File
 
 class SkillManager(

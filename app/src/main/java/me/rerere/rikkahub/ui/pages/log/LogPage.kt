@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.log
+package he.rerere.rikkahub.ui.pages.log
 
 import android.content.ClipData
 import android.widget.Toast
@@ -46,12 +46,12 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.rerere.common.android.LogEntry
 import me.rerere.common.android.Logging
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.JsonTree
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.ui.theme.JetbrainsMono
-import me.rerere.rikkahub.utils.JsonInstantPretty
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.JsonTree
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.ui.theme.JetbrainsMono
+import he.rerere.rikkahub.utils.JsonInstantPretty
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

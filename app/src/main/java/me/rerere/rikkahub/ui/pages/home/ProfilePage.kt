@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -52,25 +52,25 @@ import me.rerere.hugeicons.stroke.LanguageCircle
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.TransactionHistory
-import me.rerere.rikkahub.BuildConfig
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.data.datastore.DisplaySetting
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.BackupReminderCard
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
-import me.rerere.rikkahub.ui.components.ui.CardGroupScope
-import me.rerere.rikkahub.ui.components.ui.Greeting
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.ui.components.ui.UpdateCard
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.hooks.EditStateContent
-import me.rerere.rikkahub.ui.hooks.useEditState
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.BuildConfig
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.data.datastore.DisplaySetting
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.BackupReminderCard
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.ui.components.ui.CardGroupScope
+import he.rerere.rikkahub.ui.components.ui.Greeting
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.ui.components.ui.UpdateCard
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.ui.hooks.EditStateContent
+import he.rerere.rikkahub.ui.hooks.useEditState
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.plus
 import org.koin.androidx.compose.koinViewModel
 
 /** IM 模式的个人页（从首页搜索栏的头像进入）：头像大标题、常用入口磁贴、工具和设置 */

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.buildJsonObject
@@ -11,11 +11,11 @@ import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.DiffMetadata
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.ui.toMetadata
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
-import me.rerere.rikkahub.service.BackgroundShellManager
-import me.rerere.rikkahub.service.BackgroundShellTask
-import me.rerere.rikkahub.utils.generateUnifiedDiff
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.service.BackgroundShellTask
+import he.rerere.rikkahub.utils.generateUnifiedDiff
 import me.rerere.workspace.WorkspaceCapabilities
 import me.rerere.workspace.WorkspaceFileEntry
 import me.rerere.workspace.WorkspaceLayout

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting
+package he.rerere.rikkahub.ui.pages.setting
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -76,16 +76,16 @@ import me.rerere.hugeicons.stroke.File01
 import me.rerere.hugeicons.stroke.FileAudio
 import me.rerere.hugeicons.stroke.FileVideo
 import me.rerere.hugeicons.stroke.FolderOpen
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.db.entity.ManagedFileEntity
-import me.rerere.rikkahub.data.files.FileFolders
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.fileSizeToString
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.db.entity.ManagedFileEntity
+import he.rerere.rikkahub.data.files.FileFolders
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.fileSizeToString
 import org.koin.compose.koinInject
 import java.io.File
 import java.util.concurrent.TimeUnit

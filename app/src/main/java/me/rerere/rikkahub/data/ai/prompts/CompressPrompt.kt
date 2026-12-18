@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.prompts
+package he.rerere.rikkahub.data.ai.prompts
 
 /**
  * 压缩指令，作为一条 user 消息追加在对话末尾，模型直接总结上方的对话历史。

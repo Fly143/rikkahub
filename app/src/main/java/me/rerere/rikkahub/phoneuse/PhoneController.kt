@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.phoneuse
+package he.rerere.rikkahub.phoneuse
 
 import android.content.ComponentName
 import android.content.Context
@@ -6,8 +6,8 @@ import android.os.Build
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import me.rerere.rikkahub.BuildConfig
-import me.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.BuildConfig
+import he.rerere.rikkahub.data.datastore.Settings
 
 /** 屏幕上一个可以操作或带文字的元素，[index] 在下一次 [PhoneController.captureScreen] 之前有效，坐标是屏幕像素 */
 data class PhoneElement(
@@ -82,7 +82,7 @@ fun isFloatingChatWindowOn(context: Context, settings: Settings): Boolean =
     settings.displaySetting.enableFloatingChatWindow && android.provider.Settings.canDrawOverlays(context)
 
 // 服务类只在 github 渠道里，这里按名字找
-private const val PHONE_USE_SERVICE_CLASS = "me.rerere.rikkahub.phoneuse.PhoneUseAccessibilityService"
+private const val PHONE_USE_SERVICE_CLASS = "he.rerere.rikkahub.phoneuse.PhoneUseAccessibilityService"
 
 /**
  * 系统无障碍设置里是否勾选了 Phone Use。勾选了不代表服务在运行：

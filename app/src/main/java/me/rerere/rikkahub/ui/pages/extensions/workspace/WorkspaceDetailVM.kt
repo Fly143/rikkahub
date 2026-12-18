@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
 import android.content.ContentResolver
 import android.net.Uri
@@ -16,10 +16,10 @@ import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import me.rerere.rikkahub.data.model.WorkspaceStorageMount
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
-import me.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.model.WorkspaceStorageMount
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.service.BackgroundShellManager
 import me.rerere.workspace.RootfsInstallProgress
 import me.rerere.workspace.RootfsInstallStage
 import me.rerere.workspace.WorkspaceCommandResult

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.material3.MaterialTheme

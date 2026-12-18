@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.mediacreation
+package he.rerere.rikkahub.ui.pages.mediacreation
 
 import android.content.Context
 import androidx.activity.compose.BackHandler
@@ -79,13 +79,13 @@ import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.Download01
 import me.rerere.hugeicons.stroke.ImageToVideo
 import me.rerere.hugeicons.stroke.Settings03
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.data.model.MediaCreationNode
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.hooks.heroContainer
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.data.model.MediaCreationNode
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.hooks.heroContainer
 import me.rerere.ui.components.RikkaConfirmDialog
 import me.rerere.ui.components.Tooltip
 import org.koin.androidx.compose.koinViewModel

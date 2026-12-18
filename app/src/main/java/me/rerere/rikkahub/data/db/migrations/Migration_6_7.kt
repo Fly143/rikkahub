@@ -1,12 +1,12 @@
-package me.rerere.rikkahub.data.db.migrations
+package he.rerere.rikkahub.data.db.migrations
 
 import android.util.Log
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.data.db.DatabaseMigrationTracker
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.db.DatabaseMigrationTracker
+import he.rerere.rikkahub.utils.JsonInstant
 
 private const val TAG = "Migration_6_7"
 

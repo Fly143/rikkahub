@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import me.rerere.ai.core.InputSchema
-import me.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.Settings
 import me.rerere.search.SearchServiceOptions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

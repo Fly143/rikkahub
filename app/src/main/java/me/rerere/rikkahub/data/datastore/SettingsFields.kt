@@ -1,9 +1,9 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import me.rerere.ai.core.ReasoningLevel
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.JsonInstant
 import kotlin.reflect.KProperty1
 import kotlin.uuid.Uuid
 

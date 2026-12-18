@@ -1,10 +1,10 @@
-package me.rerere.rikkahub.data.db.migrations
+package he.rerere.rikkahub.data.db.migrations
 
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.requery.android.database.sqlite.RequerySQLiteOpenHelperFactory
-import me.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.AppDatabase
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

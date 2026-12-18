@@ -1,12 +1,12 @@
-package me.rerere.rikkahub.data.ai.transformers
+package he.rerere.rikkahub.data.ai.transformers
 
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import me.rerere.workspace.WorkspaceLayout
 import me.rerere.workspace.WorkspaceManager
 import me.rerere.workspace.WorkspaceShellStatus

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import android.net.Uri
 import androidx.core.net.toUri
@@ -10,8 +10,8 @@ import me.rerere.ai.ui.ModelSnapshot
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.util.InstantSerializer
-import me.rerere.rikkahub.data.datastore.DEFAULT_ASSISTANT_ID
-import me.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.DEFAULT_ASSISTANT_ID
+import he.rerere.rikkahub.data.datastore.Settings
 import java.time.Instant
 import kotlin.uuid.Uuid
 

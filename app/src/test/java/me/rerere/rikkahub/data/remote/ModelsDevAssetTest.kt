@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.remote
+package he.rerere.rikkahub.data.remote
 
 import me.rerere.ai.provider.Modality
 import me.rerere.ai.provider.ModelAbility

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting.components
+package he.rerere.rikkahub.ui.pages.setting.components
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
@@ -35,10 +35,10 @@ import me.rerere.ai.provider.QuotaQuery
 import me.rerere.ai.provider.QuotaQueryMethod
 import me.rerere.ai.provider.renderQuotaTemplate
 import me.rerere.common.http.isJsonExprValid
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.DEFAULT_PROVIDERS
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.theme.JetbrainsMono
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.DEFAULT_PROVIDERS
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.theme.JetbrainsMono
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** 自定义额度查询的设置项，只给 API Key 类提供商用 */

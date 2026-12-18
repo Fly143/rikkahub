@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -51,15 +51,15 @@ import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.Pin
 import me.rerere.hugeicons.stroke.PinOff
 import me.rerere.hugeicons.stroke.Refresh01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.ConversationSortOrder
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.getAssistantById
-import me.rerere.rikkahub.data.model.Avatar
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.ui.pages.chat.ConversationListItem
-import me.rerere.rikkahub.utils.toLocalString
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.ConversationSortOrder
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.getAssistantById
+import he.rerere.rikkahub.data.model.Avatar
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.ui.pages.chat.ConversationListItem
+import he.rerere.rikkahub.utils.toLocalString
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId

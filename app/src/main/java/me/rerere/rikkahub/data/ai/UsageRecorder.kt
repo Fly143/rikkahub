@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
@@ -13,8 +13,8 @@ import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.provider.TextGenerationResult
 import me.rerere.ai.ui.StreamChunk
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.db.dao.UsageRecordDAO
-import me.rerere.rikkahub.data.db.entity.UsageRecordEntity
+import he.rerere.rikkahub.data.db.dao.UsageRecordDAO
+import he.rerere.rikkahub.data.db.entity.UsageRecordEntity
 import kotlin.uuid.Uuid
 
 private const val TAG = "UsageRecorder"

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.backup
+package he.rerere.rikkahub.ui.pages.backup
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -28,16 +28,16 @@ import me.rerere.hugeicons.stroke.Bucket
 import me.rerere.hugeicons.stroke.CloudServer
 import me.rerere.hugeicons.stroke.Notification01
 import me.rerere.hugeicons.stroke.SmartPhone01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.PagerTab
-import me.rerere.rikkahub.ui.components.ui.PagerTabs
-import me.rerere.rikkahub.ui.pages.backup.components.BackupDialog
-import me.rerere.rikkahub.ui.pages.backup.tabs.ImportExportTab
-import me.rerere.rikkahub.ui.pages.backup.tabs.ReminderTab
-import me.rerere.rikkahub.ui.pages.backup.tabs.S3Tab
-import me.rerere.rikkahub.ui.pages.backup.tabs.WebDavTab
-import me.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.PagerTab
+import he.rerere.rikkahub.ui.components.ui.PagerTabs
+import he.rerere.rikkahub.ui.pages.backup.components.BackupDialog
+import he.rerere.rikkahub.ui.pages.backup.tabs.ImportExportTab
+import he.rerere.rikkahub.ui.pages.backup.tabs.ReminderTab
+import he.rerere.rikkahub.ui.pages.backup.tabs.S3Tab
+import he.rerere.rikkahub.ui.pages.backup.tabs.WebDavTab
+import he.rerere.rikkahub.ui.theme.CustomColors
 import org.koin.androidx.compose.koinViewModel
 
 private enum class BackupTab(

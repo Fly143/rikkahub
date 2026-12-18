@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import android.app.PendingIntent
 import android.app.Service
@@ -12,10 +12,10 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.CHAT_LIVE_UPDATE_NOTIFICATION_CHANNEL_ID
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.conversationIntent
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.CHAT_LIVE_UPDATE_NOTIFICATION_CHANNEL_ID
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.conversationIntent
 import org.koin.android.ext.android.inject
 import kotlin.uuid.Uuid
 
@@ -29,8 +29,8 @@ private const val TAG = "ChatGenerationFgs"
  */
 class ChatGenerationForegroundService : Service() {
     companion object {
-        private const val ACTION_ACQUIRE = "me.rerere.rikkahub.action.CHAT_GENERATION_ACQUIRE"
-        private const val ACTION_RELEASE = "me.rerere.rikkahub.action.CHAT_GENERATION_RELEASE"
+        private const val ACTION_ACQUIRE = "he.rerere.rikkahub.action.CHAT_GENERATION_ACQUIRE"
+        private const val ACTION_RELEASE = "he.rerere.rikkahub.action.CHAT_GENERATION_RELEASE"
         private const val EXTRA_GENERATION_ID = "generation_id"
         private const val EXTRA_CONVERSATION_ID = "conversation_id"
         private const val EXTRA_ACTIVITY = "activity"

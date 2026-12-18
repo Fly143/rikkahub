@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools.local
+package he.rerere.rikkahub.data.ai.tools.local
 
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
@@ -8,10 +8,10 @@ import kotlinx.serialization.json.put
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.getSelectedTTSProvider
-import me.rerere.rikkahub.data.event.AppEvent
-import me.rerere.rikkahub.data.event.AppEventBus
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.getSelectedTTSProvider
+import he.rerere.rikkahub.data.event.AppEvent
+import he.rerere.rikkahub.data.event.AppEventBus
 import me.rerere.tts.provider.TTSManager
 
 internal fun buildTextToSpeechTool(

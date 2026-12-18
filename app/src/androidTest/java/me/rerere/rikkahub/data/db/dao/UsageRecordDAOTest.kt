@@ -1,12 +1,12 @@
-package me.rerere.rikkahub.data.db.dao
+package he.rerere.rikkahub.data.db.dao
 
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.requery.android.database.sqlite.RequerySQLiteOpenHelperFactory
 import kotlinx.coroutines.runBlocking
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.entity.UsageRecordEntity
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.entity.UsageRecordEntity
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before

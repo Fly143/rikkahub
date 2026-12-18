@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.db.fts
+package he.rerere.rikkahub.data.db.fts
 
 import android.util.Log
 import androidx.room.withTransaction
@@ -7,9 +7,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.utils.replaceLoneSurrogates
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.utils.replaceLoneSurrogates
 import java.time.Instant
 
 data class MessageSearchResult(

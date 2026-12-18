@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -63,15 +63,15 @@ import me.rerere.hugeicons.stroke.Package01
 import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.SearchRemove
 import me.rerere.hugeicons.stroke.Wrench01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.getAssistantById
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.getAssistantById
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.utils.plus
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter

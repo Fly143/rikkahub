@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -46,15 +46,15 @@ import me.rerere.hugeicons.stroke.FolderAdd
 import me.rerere.hugeicons.stroke.FolderLinks
 import me.rerere.hugeicons.stroke.FolderOpen
 import androidx.compose.ui.res.stringResource
-import me.rerere.rikkahub.BuildConfig
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import me.rerere.rikkahub.data.model.InvalidStorageMountPathException
-import me.rerere.rikkahub.data.model.WorkspaceStorageMount
-import me.rerere.rikkahub.data.model.normalizeStorageMountPath
-import me.rerere.rikkahub.data.model.sharedStorageRoot
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.BuildConfig
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.model.InvalidStorageMountPathException
+import he.rerere.rikkahub.data.model.WorkspaceStorageMount
+import he.rerere.rikkahub.data.model.normalizeStorageMountPath
+import he.rerere.rikkahub.data.model.sharedStorageRoot
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import java.io.File
 
 @Composable

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor

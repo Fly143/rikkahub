@@ -1,9 +1,9 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import android.content.Context
 import androidx.compose.material3.ColorScheme
-import me.rerere.rikkahub.utils.base64Encode
-import me.rerere.rikkahub.utils.toCssHex
+import he.rerere.rikkahub.utils.base64Encode
+import he.rerere.rikkahub.utils.toCssHex
 
 /**
  * Build HTML page for markdown preview with support for:

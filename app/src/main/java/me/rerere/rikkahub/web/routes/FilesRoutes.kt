@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web.routes
+package he.rerere.rikkahub.web.routes
 
 import android.content.Context
 import androidx.core.net.toUri
@@ -16,13 +16,13 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import io.ktor.utils.io.readAvailable
-import me.rerere.rikkahub.data.db.entity.ManagedFileEntity
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.files.saveUploadFromBytes
-import me.rerere.rikkahub.web.BadRequestException
-import me.rerere.rikkahub.web.NotFoundException
-import me.rerere.rikkahub.web.dto.UploadFilesResponseDto
-import me.rerere.rikkahub.web.dto.UploadedFileDto
+import he.rerere.rikkahub.data.db.entity.ManagedFileEntity
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.files.saveUploadFromBytes
+import he.rerere.rikkahub.web.BadRequestException
+import he.rerere.rikkahub.web.NotFoundException
+import he.rerere.rikkahub.web.dto.UploadFilesResponseDto
+import he.rerere.rikkahub.web.dto.UploadedFileDto
 import java.io.ByteArrayOutputStream
 import java.io.File
 

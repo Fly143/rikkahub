@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.sync.importer
+package he.rerere.rikkahub.data.sync.importer
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -11,7 +11,7 @@ import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.registry.ModelRegistry
 import me.rerere.common.http.jsonObjectOrNull
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.JsonInstant
 import java.io.File
 import java.util.zip.ZipFile
 

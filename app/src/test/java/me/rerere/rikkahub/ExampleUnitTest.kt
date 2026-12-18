@@ -1,4 +1,4 @@
-package me.rerere.rikkahub
+package he.rerere.rikkahub
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.mediacreation
+package he.rerere.rikkahub.ui.pages.mediacreation
 
 import android.Manifest
 import android.content.ContentValues
@@ -49,11 +49,11 @@ import me.rerere.hugeicons.stroke.Play
 import me.rerere.mediagen.model.ImageRole
 import me.rerere.mediagen.model.MediaKind
 import me.rerere.mediagen.provider.MediaGenerationProviderSetting
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.files.MediaCreationFiles
-import me.rerere.rikkahub.data.model.MediaCreationParams
-import me.rerere.rikkahub.data.model.MediaCreationStatus
-import me.rerere.rikkahub.utils.getActivity
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.files.MediaCreationFiles
+import he.rerere.rikkahub.data.model.MediaCreationParams
+import he.rerere.rikkahub.data.model.MediaCreationStatus
+import he.rerere.rikkahub.utils.getActivity
 import java.io.File
 
 internal val ImageRole.label: String

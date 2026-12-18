@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.hooks
+package he.rerere.rikkahub.ui.hooks
 
 import android.net.Uri
 import androidx.compose.foundation.text.input.TextFieldState
@@ -7,7 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.model.ChatDraft
+import he.rerere.rikkahub.data.model.ChatDraft
 import kotlin.uuid.Uuid
 
 class ChatInputState {

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.mediacreation
+package he.rerere.rikkahub.ui.pages.mediacreation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -6,9 +6,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.model.MediaCreationSession
-import me.rerere.rikkahub.data.repository.MediaCreationRepository
-import me.rerere.rikkahub.service.MediaCreationService
+import he.rerere.rikkahub.data.model.MediaCreationSession
+import he.rerere.rikkahub.data.repository.MediaCreationRepository
+import he.rerere.rikkahub.service.MediaCreationService
 import java.io.File
 import kotlin.uuid.Uuid
 

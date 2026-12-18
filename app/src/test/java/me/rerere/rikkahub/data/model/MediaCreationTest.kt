@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import me.rerere.mediagen.model.ImageRole
 import me.rerere.mediagen.model.MediaGenerationInput

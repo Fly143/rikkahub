@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.gestures.scrollBy
@@ -57,17 +57,17 @@ import kotlin.uuid.Uuid
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.getAssistantById
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.data.model.withConversation
-import me.rerere.rikkahub.service.ChatError
-import me.rerere.rikkahub.ui.components.message.ChatMessage
-import me.rerere.rikkahub.ui.components.ui.ErrorCardsDisplay
-import me.rerere.rikkahub.ui.hooks.ImeLazyListAutoScroller
-import me.rerere.rikkahub.ui.theme.ChatFontProvider
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.getAssistantById
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.model.withConversation
+import he.rerere.rikkahub.service.ChatError
+import he.rerere.rikkahub.ui.components.message.ChatMessage
+import he.rerere.rikkahub.ui.components.ui.ErrorCardsDisplay
+import he.rerere.rikkahub.ui.hooks.ImeLazyListAutoScroller
+import he.rerere.rikkahub.ui.theme.ChatFontProvider
+import he.rerere.rikkahub.utils.plus
 import me.rerere.ui.components.ListSelectableItem
 
 private const val TAG = "ChatList"
@@ -247,7 +247,7 @@ private fun ChatListNormal(
     var isRecentScroll by remember { mutableStateOf(false) }
     val conversationUpdated by rememberUpdatedState(conversation)
     val density = LocalDensity.current
-    val activity = LocalActivity.current as? me.rerere.rikkahub.RouteActivity
+    val activity = LocalActivity.current as? he.rerere.rikkahub.RouteActivity
     // 监听器只注册一次，设置和内边距要实时读：首次组合时设置可能还是 Settings.dummy()
     val currentDisplaySetting by rememberUpdatedState(settings.displaySetting)
     val currentInnerPadding by rememberUpdatedState(innerPadding)

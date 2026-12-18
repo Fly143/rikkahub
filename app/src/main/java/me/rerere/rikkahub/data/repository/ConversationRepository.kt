@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
 import android.database.sqlite.SQLiteBlobTooBigException
 import android.util.Log
@@ -14,22 +14,22 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.SerializationException
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.datastore.ConversationSortOrder
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.dao.ConversationDAO
-import me.rerere.rikkahub.data.db.dao.FavoriteDAO
-import me.rerere.rikkahub.data.db.dao.MessageNodeDAO
-import me.rerere.rikkahub.data.db.entity.ConversationEntity
-import me.rerere.rikkahub.data.db.entity.MessageNodeEntity
-import me.rerere.rikkahub.data.db.fts.MessageFtsManager
-import me.rerere.rikkahub.data.db.fts.MessageSearchSort
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.data.model.computePreview
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.utils.replaceLoneSurrogates
-import me.rerere.rikkahub.utils.splitSqliteMergedSurrogates
+import he.rerere.rikkahub.data.datastore.ConversationSortOrder
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.dao.ConversationDAO
+import he.rerere.rikkahub.data.db.dao.FavoriteDAO
+import he.rerere.rikkahub.data.db.dao.MessageNodeDAO
+import he.rerere.rikkahub.data.db.entity.ConversationEntity
+import he.rerere.rikkahub.data.db.entity.MessageNodeEntity
+import he.rerere.rikkahub.data.db.fts.MessageFtsManager
+import he.rerere.rikkahub.data.db.fts.MessageSearchSort
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.model.computePreview
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.replaceLoneSurrogates
+import he.rerere.rikkahub.utils.splitSqliteMergedSurrogates
 import java.time.Instant
 import kotlin.uuid.Uuid
 

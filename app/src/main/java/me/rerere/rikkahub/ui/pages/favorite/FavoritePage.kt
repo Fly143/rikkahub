@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.favorite
+package he.rerere.rikkahub.ui.pages.favorite
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,14 +31,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.SwipeToDelete
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.navigateToChatPage
-import me.rerere.rikkahub.utils.plus
-import me.rerere.rikkahub.utils.toLocalDateTime
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.SwipeToDelete
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.navigateToChatPage
+import he.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.utils.toLocalDateTime
 import org.koin.androidx.compose.koinViewModel
 import java.time.Instant
 

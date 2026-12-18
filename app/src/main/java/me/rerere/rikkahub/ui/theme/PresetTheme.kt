@@ -1,14 +1,14 @@
-package me.rerere.rikkahub.ui.theme
+package he.rerere.rikkahub.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
-import me.rerere.rikkahub.ui.theme.presets.AutumnThemePreset
-import me.rerere.rikkahub.ui.theme.presets.BlackThemePreset
-import me.rerere.rikkahub.ui.theme.presets.ClaudeThemePreset
-import me.rerere.rikkahub.ui.theme.presets.MinimalThemePreset
-import me.rerere.rikkahub.ui.theme.presets.OceanThemePreset
-import me.rerere.rikkahub.ui.theme.presets.SakuraThemePreset
-import me.rerere.rikkahub.ui.theme.presets.SpringThemePreset
+import he.rerere.rikkahub.ui.theme.presets.AutumnThemePreset
+import he.rerere.rikkahub.ui.theme.presets.BlackThemePreset
+import he.rerere.rikkahub.ui.theme.presets.ClaudeThemePreset
+import he.rerere.rikkahub.ui.theme.presets.MinimalThemePreset
+import he.rerere.rikkahub.ui.theme.presets.OceanThemePreset
+import he.rerere.rikkahub.ui.theme.presets.SakuraThemePreset
+import he.rerere.rikkahub.ui.theme.presets.SpringThemePreset
 
 data class PresetTheme(
     val id: String,

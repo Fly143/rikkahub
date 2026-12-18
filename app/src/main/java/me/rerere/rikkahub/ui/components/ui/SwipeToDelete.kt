@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Delete01
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 
 /**
  * 列表 item 向左滑动删除。

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,11 +29,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick02
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
 
 /**
  * IM 模式新建会话前选择助手。首页的会话不按助手区分，直接沿用「当前助手」用户看不出会用哪个，所以每次都问一下。

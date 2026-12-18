@@ -1,19 +1,19 @@
-package me.rerere.rikkahub.data.db
+package he.rerere.rikkahub.data.db
 
 import android.content.Context
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
-import me.rerere.rikkahub.data.db.fts.createMessageFtsTables
-import me.rerere.rikkahub.data.db.migrations.Migration_11_12
-import me.rerere.rikkahub.data.db.migrations.Migration_13_14
-import me.rerere.rikkahub.data.db.migrations.Migration_14_15
-import me.rerere.rikkahub.data.db.migrations.Migration_15_16
-import me.rerere.rikkahub.data.db.migrations.Migration_27_28
-import me.rerere.rikkahub.data.db.migrations.Migration_30_31
-import me.rerere.rikkahub.data.db.migrations.Migration_32_33
-import me.rerere.rikkahub.data.db.migrations.Migration_34_35
-import me.rerere.rikkahub.data.db.migrations.Migration_6_7
+import he.rerere.rikkahub.data.db.fts.createMessageFtsTables
+import he.rerere.rikkahub.data.db.migrations.Migration_11_12
+import he.rerere.rikkahub.data.db.migrations.Migration_13_14
+import he.rerere.rikkahub.data.db.migrations.Migration_14_15
+import he.rerere.rikkahub.data.db.migrations.Migration_15_16
+import he.rerere.rikkahub.data.db.migrations.Migration_27_28
+import he.rerere.rikkahub.data.db.migrations.Migration_30_31
+import he.rerere.rikkahub.data.db.migrations.Migration_32_33
+import he.rerere.rikkahub.data.db.migrations.Migration_34_35
+import he.rerere.rikkahub.data.db.migrations.Migration_6_7
 import java.io.File
 
 /** Shared schema, migrations and extensions for the app and staged backup validation. */

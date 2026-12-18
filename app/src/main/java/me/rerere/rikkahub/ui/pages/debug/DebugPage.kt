@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.debug
+package he.rerere.rikkahub.ui.pages.debug
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,17 +49,17 @@ import me.rerere.hugeicons.stroke.Bug01
 import me.rerere.hugeicons.stroke.File01
 import me.rerere.hugeicons.stroke.PaintBoard
 import me.rerere.hugeicons.stroke.Wrench01
-import me.rerere.rikkahub.data.model.Avatar
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.richtext.MarkdownBlock
-import me.rerere.rikkahub.ui.components.richtext.MathBlock
-import me.rerere.rikkahub.ui.components.richtext.Mermaid
-import me.rerere.rikkahub.ui.components.ui.PagerTab
-import me.rerere.rikkahub.ui.components.ui.PagerTabs
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.theme.JetbrainsMono
+import he.rerere.rikkahub.data.model.Avatar
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.richtext.MarkdownBlock
+import he.rerere.rikkahub.ui.components.richtext.MathBlock
+import he.rerere.rikkahub.ui.components.richtext.Mermaid
+import he.rerere.rikkahub.ui.components.ui.PagerTab
+import he.rerere.rikkahub.ui.components.ui.PagerTabs
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.theme.JetbrainsMono
 import org.koin.androidx.compose.koinViewModel
 import kotlin.random.Random
 import kotlin.random.nextInt

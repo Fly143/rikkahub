@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.account
+package he.rerere.rikkahub.data.ai.account
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import kotlinx.coroutines.CoroutineScope
@@ -15,8 +15,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import me.rerere.ai.provider.OAuthCredential
 import me.rerere.ai.provider.ProviderSetting
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.data.datastore.SettingsStore
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol

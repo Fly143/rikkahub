@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.assistant.detail
+package he.rerere.rikkahub.ui.pages.assistant.detail
 
 import android.util.Log
 import androidx.core.net.toUri
@@ -13,20 +13,20 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.ai.MemoryConsolidationScheduler
-import me.rerere.rikkahub.data.ai.MemoryConsolidationStatus
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.skills.SkillManager
-import me.rerere.rikkahub.data.skills.SkillMetadata
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.MemoryFile
-import me.rerere.rikkahub.data.model.Avatar
-import me.rerere.rikkahub.data.model.Tag
-import me.rerere.rikkahub.data.repository.MemoryRepository
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.data.ai.MemoryConsolidationScheduler
+import he.rerere.rikkahub.data.ai.MemoryConsolidationStatus
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.skills.SkillManager
+import he.rerere.rikkahub.data.skills.SkillMetadata
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.model.Avatar
+import he.rerere.rikkahub.data.model.Tag
+import he.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import kotlin.uuid.Uuid
 
 private const val TAG = "AssistantDetailVM"

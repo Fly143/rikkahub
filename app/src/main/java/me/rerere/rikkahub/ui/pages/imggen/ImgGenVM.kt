@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.imggen
+package he.rerere.rikkahub.ui.pages.imggen
 
 import android.app.Application
 import android.util.Log
@@ -25,12 +25,12 @@ import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.ui.ImageGenSize
 import me.rerere.ai.ui.ImageGenerationItem
 import me.rerere.common.android.appTempFolder
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.data.db.entity.GenMediaEntity
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.repository.GenMediaRepository
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.data.db.entity.GenMediaEntity
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.repository.GenMediaRepository
 import java.io.File
 import kotlin.coroutines.cancellation.CancellationException
 

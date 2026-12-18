@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting
+package he.rerere.rikkahub.ui.pages.setting
 
 import android.content.Intent
 import android.os.Build
@@ -51,20 +51,20 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.stroke.Stop
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.service.WebServerService
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionLocalNetwork
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionManager
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionNotification
-import me.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.plus
-import me.rerere.rikkahub.web.WebServerManager
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.service.WebServerService
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionLocalNetwork
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionManager
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionNotification
+import he.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.web.WebServerManager
 import org.koin.compose.koinInject
 
 @Composable

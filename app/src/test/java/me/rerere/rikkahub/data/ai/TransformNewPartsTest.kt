@@ -1,10 +1,10 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import kotlinx.coroutines.test.runTest
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.ai.transformers.transformThinkTags
+import he.rerere.rikkahub.data.ai.transformers.transformThinkTags
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import kotlin.time.Clock

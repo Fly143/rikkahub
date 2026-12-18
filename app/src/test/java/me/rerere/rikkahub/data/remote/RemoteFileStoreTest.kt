@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.remote
+package he.rerere.rikkahub.data.remote
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
-import me.rerere.rikkahub.data.sync.s3.S3Config
-import me.rerere.rikkahub.data.sync.s3.S3ListResult
-import me.rerere.rikkahub.data.sync.s3.S3Object
+import he.rerere.rikkahub.data.sync.s3.S3Config
+import he.rerere.rikkahub.data.sync.s3.S3ListResult
+import he.rerere.rikkahub.data.sync.s3.S3Object
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.hooks
+package he.rerere.rikkahub.ui.hooks
 
 import android.content.Context
 import android.util.Log
@@ -15,9 +15,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import me.rerere.tts.model.PlaybackState
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.getSelectedTTSProvider
-import me.rerere.rikkahub.utils.stripMarkdown
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.getSelectedTTSProvider
+import he.rerere.rikkahub.utils.stripMarkdown
 import me.rerere.tts.model.TTSResponse
 import me.rerere.tts.provider.TTSManager
 import me.rerere.tts.provider.TTSProviderSetting

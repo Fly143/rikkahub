@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.sync
+package he.rerere.rikkahub.data.sync
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -9,10 +9,10 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.AppDatabaseFactory
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.AppDatabaseFactory
+import he.rerere.rikkahub.utils.JsonInstant
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

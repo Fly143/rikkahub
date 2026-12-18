@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.phoneuse
+package he.rerere.rikkahub.phoneuse
 
 import android.accessibilityservice.AccessibilityService
 import android.animation.Animator

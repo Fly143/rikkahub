@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.ModelSnapshot
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame

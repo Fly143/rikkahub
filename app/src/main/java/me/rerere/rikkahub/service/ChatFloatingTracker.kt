@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -19,9 +19,9 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.data.ai.tools.local.PHONE_USE_TOOL_NAME
-import me.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.data.ai.tools.local.PHONE_USE_TOOL_NAME
+import he.rerere.rikkahub.data.datastore.SettingsStore
 import kotlin.uuid.Uuid
 
 /** 悬浮窗要显示的会话，[expanded] 为 true 时展开成面板 */

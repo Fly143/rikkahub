@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter

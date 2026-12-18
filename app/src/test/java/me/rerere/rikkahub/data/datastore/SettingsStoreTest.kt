@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -19,7 +19,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import me.rerere.rikkahub.data.model.Lorebook
+import he.rerere.rikkahub.data.model.Lorebook
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

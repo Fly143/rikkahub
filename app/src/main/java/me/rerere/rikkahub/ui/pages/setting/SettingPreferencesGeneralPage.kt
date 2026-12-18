@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting
+package he.rerere.rikkahub.ui.pages.setting
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -22,22 +22,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.roundToInt
-import me.rerere.rikkahub.IM_MODE_PREFERENCE
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.AUTO_COMPRESS_THRESHOLD_RANGE
-import me.rerere.rikkahub.data.datastore.BackgroundEffectType
-import me.rerere.rikkahub.data.datastore.ChatScrollMode
-import me.rerere.rikkahub.data.datastore.DisplaySetting
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupValue
-import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
-import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
-import me.rerere.rikkahub.ui.components.ui.switchItem
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.hooks.rememberSharedPreferenceBoolean
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.IM_MODE_PREFERENCE
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.AUTO_COMPRESS_THRESHOLD_RANGE
+import he.rerere.rikkahub.data.datastore.BackgroundEffectType
+import he.rerere.rikkahub.data.datastore.ChatScrollMode
+import he.rerere.rikkahub.data.datastore.DisplaySetting
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupValue
+import he.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
+import he.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
+import he.rerere.rikkahub.ui.components.ui.switchItem
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.hooks.rememberSharedPreferenceBoolean
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.plus
 import org.koin.androidx.compose.koinViewModel
 
 @Composable

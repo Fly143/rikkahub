@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -14,10 +14,10 @@ import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.registry.ModelRegistry
 import me.rerere.ai.ui.StreamChunkHandler
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.utils.applyPlaceholders
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.utils.applyPlaceholders
 import java.util.Locale
 
 class TranslationHandler(

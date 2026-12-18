@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalDateTime
@@ -7,7 +7,7 @@ import kotlinx.datetime.toInstant
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.ai.tools.MemoryToolNames
+import he.rerere.rikkahub.data.ai.tools.MemoryToolNames
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

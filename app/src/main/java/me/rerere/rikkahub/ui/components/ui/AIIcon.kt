@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -16,11 +16,11 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.svg.css
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.hooks.rememberAvatarShape
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
-import me.rerere.rikkahub.utils.computeAIIconByName
-import me.rerere.rikkahub.utils.toCssHex
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.hooks.rememberAvatarShape
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.utils.computeAIIconByName
+import he.rerere.rikkahub.utils.toCssHex
 
 @Composable
 private fun AIIcon(

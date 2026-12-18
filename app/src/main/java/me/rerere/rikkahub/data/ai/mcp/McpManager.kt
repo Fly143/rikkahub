@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.mcp
+package he.rerere.rikkahub.data.ai.mcp
 
 import android.content.Context
 import androidx.core.net.toUri
@@ -22,12 +22,12 @@ import me.rerere.ai.ui.UIMessagePart
 import me.rerere.oauth.CustomTabsOAuthAuthorizationLauncher
 import me.rerere.oauth.OAuthHttpClient
 import me.rerere.oauth.OAuthLoopbackCallbackServer
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.files.saveUploadFromBytes
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.files.saveUploadFromBytes
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.utils.JsonInstant
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import kotlin.io.encoding.Base64

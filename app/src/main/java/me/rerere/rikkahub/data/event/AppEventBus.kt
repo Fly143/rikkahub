@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.event
+package he.rerere.rikkahub.data.event
 
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow

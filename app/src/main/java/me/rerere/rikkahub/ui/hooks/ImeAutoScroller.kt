@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.hooks
+package he.rerere.rikkahub.ui.hooks
 
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.WindowInsets

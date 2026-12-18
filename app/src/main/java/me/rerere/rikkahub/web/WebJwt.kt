@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web
+package he.rerere.rikkahub.web
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web.routes
+package he.rerere.rikkahub.web.routes
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
@@ -16,34 +16,34 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import me.rerere.ai.provider.ModelType
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.data.repository.FolderRepository
-import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.web.BadRequestException
-import me.rerere.rikkahub.web.NotFoundException
-import me.rerere.rikkahub.web.dto.ConversationDto
-import me.rerere.rikkahub.web.dto.ConversationNodeUpdateEvent
-import me.rerere.rikkahub.web.dto.ConversationSnapshotEvent
-import me.rerere.rikkahub.web.dto.EditMessageRequest
-import me.rerere.rikkahub.web.dto.ErrorEvent
-import me.rerere.rikkahub.web.dto.ForkConversationRequest
-import me.rerere.rikkahub.web.dto.ForkConversationResponse
-import me.rerere.rikkahub.web.dto.MoveConversationRequest
-import me.rerere.rikkahub.web.dto.MoveConversationToFolderRequest
-import me.rerere.rikkahub.web.dto.PagedResult
-import me.rerere.rikkahub.web.dto.RegenerateRequest
-import me.rerere.rikkahub.web.dto.SelectMessageNodeRequest
-import me.rerere.rikkahub.web.dto.SendMessageRequest
-import me.rerere.rikkahub.web.dto.ToolApprovalRequest
-import me.rerere.rikkahub.web.dto.MessageSearchResultDto
-import me.rerere.rikkahub.web.dto.UpdateConversationConfigRequest
-import me.rerere.rikkahub.web.dto.UpdateConversationInjectionsRequest
-import me.rerere.rikkahub.web.dto.UpdateConversationTitleRequest
-import me.rerere.rikkahub.web.dto.toDto
-import me.rerere.rikkahub.web.dto.toListDto
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.repository.FolderRepository
+import he.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.web.BadRequestException
+import he.rerere.rikkahub.web.NotFoundException
+import he.rerere.rikkahub.web.dto.ConversationDto
+import he.rerere.rikkahub.web.dto.ConversationNodeUpdateEvent
+import he.rerere.rikkahub.web.dto.ConversationSnapshotEvent
+import he.rerere.rikkahub.web.dto.EditMessageRequest
+import he.rerere.rikkahub.web.dto.ErrorEvent
+import he.rerere.rikkahub.web.dto.ForkConversationRequest
+import he.rerere.rikkahub.web.dto.ForkConversationResponse
+import he.rerere.rikkahub.web.dto.MoveConversationRequest
+import he.rerere.rikkahub.web.dto.MoveConversationToFolderRequest
+import he.rerere.rikkahub.web.dto.PagedResult
+import he.rerere.rikkahub.web.dto.RegenerateRequest
+import he.rerere.rikkahub.web.dto.SelectMessageNodeRequest
+import he.rerere.rikkahub.web.dto.SendMessageRequest
+import he.rerere.rikkahub.web.dto.ToolApprovalRequest
+import he.rerere.rikkahub.web.dto.MessageSearchResultDto
+import he.rerere.rikkahub.web.dto.UpdateConversationConfigRequest
+import he.rerere.rikkahub.web.dto.UpdateConversationInjectionsRequest
+import he.rerere.rikkahub.web.dto.UpdateConversationTitleRequest
+import he.rerere.rikkahub.web.dto.toDto
+import he.rerere.rikkahub.web.dto.toListDto
+import he.rerere.rikkahub.utils.JsonInstant
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
@@ -477,7 +477,7 @@ private data class ConversationInjectionIds(
 )
 
 private fun validateConversationInjectionIds(
-    settings: me.rerere.rikkahub.data.datastore.Settings,
+    settings: he.rerere.rikkahub.data.datastore.Settings,
     modeInjectionIds: List<String>,
     lorebookIds: List<String>,
 ): ConversationInjectionIds {

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.assistant.detail
+package he.rerere.rikkahub.ui.pages.assistant.detail
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Image02
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.files.FilesManager
 import org.koin.compose.koinInject
 
 @Composable

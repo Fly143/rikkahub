@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.skills
+package he.rerere.rikkahub.ui.pages.extensions.skills
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
@@ -52,7 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Alert01
@@ -62,24 +62,24 @@ import me.rerere.hugeicons.stroke.Download01
 import me.rerere.hugeicons.stroke.FileImport
 import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Search01
-import me.rerere.rikkahub.data.skills.InvalidSkillDir
-import me.rerere.rikkahub.data.skills.InvalidSkillReason
-import me.rerere.rikkahub.data.skills.SkillMetadata
-import me.rerere.rikkahub.data.skills.SkillValidationError
-import me.rerere.rikkahub.data.skills.SkillValidationException
-import me.rerere.rikkahub.data.skills.SkillValidator
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
-import me.rerere.rikkahub.ui.components.ui.ItemAction
-import me.rerere.rikkahub.ui.components.ui.ItemActionMenu
-import me.rerere.rikkahub.ui.components.ui.Tag
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.data.skills.InvalidSkillDir
+import he.rerere.rikkahub.data.skills.InvalidSkillReason
+import he.rerere.rikkahub.data.skills.SkillMetadata
+import he.rerere.rikkahub.data.skills.SkillValidationError
+import he.rerere.rikkahub.data.skills.SkillValidationException
+import he.rerere.rikkahub.data.skills.SkillValidator
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.ui.components.ui.ItemAction
+import he.rerere.rikkahub.ui.components.ui.ItemActionMenu
+import he.rerere.rikkahub.ui.components.ui.Tag
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.plus
 import me.rerere.ui.components.RikkaConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 

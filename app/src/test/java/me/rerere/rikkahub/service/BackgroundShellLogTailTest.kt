@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import me.rerere.workspace.WorkspaceBackgroundCommand
 import org.junit.Assert.assertEquals

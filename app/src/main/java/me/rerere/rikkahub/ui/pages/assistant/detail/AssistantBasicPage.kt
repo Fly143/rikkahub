@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.assistant.detail
+package he.rerere.rikkahub.ui.pages.assistant.detail
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -39,27 +39,27 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.ai.provider.ModelType
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.ui.components.ai.ModelField
-import me.rerere.rikkahub.ui.components.ai.ModelListSheet
-import me.rerere.rikkahub.ui.components.ai.ReasoningButton
-import me.rerere.rikkahub.ui.components.ai.rememberModelListState
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.TagsInput
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.ui.components.ui.switchItem
-import me.rerere.rikkahub.ui.hooks.heroAnimation
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.toFixed
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.ui.components.ai.ModelField
+import he.rerere.rikkahub.ui.components.ai.ModelListSheet
+import he.rerere.rikkahub.ui.components.ai.ReasoningButton
+import he.rerere.rikkahub.ui.components.ai.rememberModelListState
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.TagsInput
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.ui.components.ui.switchItem
+import he.rerere.rikkahub.ui.hooks.heroAnimation
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.toFixed
 import me.rerere.ui.components.Select
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
-import me.rerere.rikkahub.data.model.Tag as DataTag
+import he.rerere.rikkahub.data.model.Tag as DataTag
 
 @Composable
 fun AssistantBasicPage(id: String) {

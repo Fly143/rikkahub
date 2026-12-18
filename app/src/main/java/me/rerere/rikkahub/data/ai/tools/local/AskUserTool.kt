@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools.local
+package he.rerere.rikkahub.data.ai.tools.local
 
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray

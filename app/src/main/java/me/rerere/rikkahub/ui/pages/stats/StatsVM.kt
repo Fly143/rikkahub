@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.stats
+package he.rerere.rikkahub.ui.pages.stats
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,15 +8,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.ai.UsageSource
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.db.dao.ConversationDAO
-import me.rerere.rikkahub.data.db.dao.MessageNodeDAO
-import me.rerere.rikkahub.data.db.dao.SourceUsage
-import me.rerere.rikkahub.data.db.dao.UsageBucket
-import me.rerere.rikkahub.data.db.dao.UsageRecordDAO
-import me.rerere.rikkahub.data.db.dao.UsageTotals
+import he.rerere.rikkahub.data.ai.UsageSource
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.db.dao.ConversationDAO
+import he.rerere.rikkahub.data.db.dao.MessageNodeDAO
+import he.rerere.rikkahub.data.db.dao.SourceUsage
+import he.rerere.rikkahub.data.db.dao.UsageBucket
+import he.rerere.rikkahub.data.db.dao.UsageRecordDAO
+import he.rerere.rikkahub.data.db.dao.UsageTotals
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth

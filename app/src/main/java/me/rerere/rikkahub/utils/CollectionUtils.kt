@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 fun <E> Collection<E>.checkDifferent(
     other: Collection<E>,

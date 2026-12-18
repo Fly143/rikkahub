@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.sync
+package he.rerere.rikkahub.data.sync
 
 import android.content.Context
 import android.util.Log
@@ -16,14 +16,14 @@ import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.migration.SettingsJsonMigrator
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.AppDatabaseFactory
-import me.rerere.rikkahub.data.db.SQLiteConfiguration
-import me.rerere.rikkahub.data.files.FileFolders
-import me.rerere.rikkahub.data.files.MediaCreationFiles
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.migration.SettingsJsonMigrator
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.AppDatabaseFactory
+import he.rerere.rikkahub.data.db.SQLiteConfiguration
+import he.rerere.rikkahub.data.files.FileFolders
+import he.rerere.rikkahub.data.files.MediaCreationFiles
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.file.Files

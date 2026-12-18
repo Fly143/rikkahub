@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
@@ -16,10 +16,10 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.request.placeholder
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.ui.ImagePreviewDialog
-import me.rerere.rikkahub.ui.modifier.shimmer
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.ui.ImagePreviewDialog
+import he.rerere.rikkahub.ui.modifier.shimmer
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
 import me.rerere.ui.components.LocalExportContext
 
 @Composable

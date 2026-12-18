@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.BubbleChat
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 
 /**
  * IM 模式首页 / 聊天页的双栏布局指令。

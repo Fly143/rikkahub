@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -45,12 +45,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Edit03
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.ui.components.ui.UIAvatar
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.ui.components.ui.UIAvatar
+import he.rerere.rikkahub.utils.plus
 
 // 每个助手按 ID 固定分到一种形状，同一个助手在哪里看到都是同一个形状
 private val AssistantShapes = listOf(

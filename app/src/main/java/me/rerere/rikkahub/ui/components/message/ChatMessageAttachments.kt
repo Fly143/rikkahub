@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import android.content.Context
 import android.content.Intent

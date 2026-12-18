@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -21,19 +21,19 @@ import me.rerere.asr.ASRProviderSetting
 import me.rerere.asr.providers.DashScopeASRController
 import me.rerere.asr.providers.OpenAIRealtimeASRController
 import me.rerere.asr.providers.VolcengineASRController
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.getSelectedASRProvider
-import me.rerere.rikkahub.data.datastore.getSelectedTTSProvider
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionManager
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionRecordAudio
-import me.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
-import me.rerere.rikkahub.ui.context.LocalASRState
-import me.rerere.rikkahub.ui.context.LocalTTSState
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.utils.extractQuotedContentAsText
-import me.rerere.rikkahub.utils.removeBracketedContent
-import me.rerere.rikkahub.utils.stripMarkdown
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.getSelectedASRProvider
+import he.rerere.rikkahub.data.datastore.getSelectedTTSProvider
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionManager
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionRecordAudio
+import he.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
+import he.rerere.rikkahub.ui.context.LocalASRState
+import he.rerere.rikkahub.ui.context.LocalTTSState
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.utils.extractQuotedContentAsText
+import he.rerere.rikkahub.utils.removeBracketedContent
+import he.rerere.rikkahub.utils.stripMarkdown
 import okhttp3.OkHttpClient
 import org.koin.compose.koinInject
 

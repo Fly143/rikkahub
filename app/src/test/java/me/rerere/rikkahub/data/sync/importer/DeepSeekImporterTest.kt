@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.sync.importer
+package he.rerere.rikkahub.data.sync.importer
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
@@ -8,8 +8,8 @@ import kotlinx.serialization.json.jsonObject
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.ServerToolStatus
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.utils.JsonInstant
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

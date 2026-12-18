@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.db.dao
+package he.rerere.rikkahub.data.db.dao
 
 import androidx.paging.PagingSource
 import androidx.room.Dao
@@ -6,11 +6,11 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
-import me.rerere.rikkahub.data.db.entity.MediaCreationNodeEntity
-import me.rerere.rikkahub.data.db.entity.MediaCreationRecordEntity
-import me.rerere.rikkahub.data.db.entity.MediaCreationRecordWithVersion
-import me.rerere.rikkahub.data.db.entity.MediaCreationSessionEntity
-import me.rerere.rikkahub.data.db.entity.MediaCreationSessionWithStats
+import he.rerere.rikkahub.data.db.entity.MediaCreationNodeEntity
+import he.rerere.rikkahub.data.db.entity.MediaCreationRecordEntity
+import he.rerere.rikkahub.data.db.entity.MediaCreationRecordWithVersion
+import he.rerere.rikkahub.data.db.entity.MediaCreationSessionEntity
+import he.rerere.rikkahub.data.db.entity.MediaCreationSessionWithStats
 
 @Dao
 interface MediaCreationDAO {

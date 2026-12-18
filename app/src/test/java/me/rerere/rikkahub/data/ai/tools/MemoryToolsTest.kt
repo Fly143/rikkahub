@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -12,8 +12,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.repository.FakeMemoryDAO
-import me.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.repository.FakeMemoryDAO
+import he.rerere.rikkahub.data.repository.MemoryRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

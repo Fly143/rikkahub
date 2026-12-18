@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -15,9 +15,9 @@ import kotlinx.serialization.json.put
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.model.MemoryFile
-import me.rerere.rikkahub.data.repository.MemoryRepository
-import me.rerere.rikkahub.data.repository.MemoryWriteResult
+import he.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.repository.MemoryWriteResult
 import java.time.Instant
 
 object MemoryToolNames {

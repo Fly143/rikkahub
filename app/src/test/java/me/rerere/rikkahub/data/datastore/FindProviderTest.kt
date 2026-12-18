@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ModelType

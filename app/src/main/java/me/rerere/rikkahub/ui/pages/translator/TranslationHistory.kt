@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.translator
+package he.rerere.rikkahub.ui.pages.translator
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,11 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.db.entity.TranslationHistoryEntity
-import me.rerere.rikkahub.ui.components.ai.translationLanguageName
-import me.rerere.rikkahub.ui.components.ui.SwipeToDelete
-import me.rerere.rikkahub.utils.toLocalDateTime
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.db.entity.TranslationHistoryEntity
+import he.rerere.rikkahub.ui.components.ai.translationLanguageName
+import he.rerere.rikkahub.ui.components.ui.SwipeToDelete
+import he.rerere.rikkahub.utils.toLocalDateTime
 import java.time.Instant
 import java.util.Locale
 

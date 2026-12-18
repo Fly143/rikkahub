@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web
+package he.rerere.rikkahub.web
 
 import android.content.Context
 import io.ktor.http.HttpHeaders
@@ -17,22 +17,22 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.data.repository.FolderRepository
-import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.web.dto.ErrorResponse
-import me.rerere.rikkahub.web.dto.WebAuthTokenRequest
-import me.rerere.rikkahub.web.dto.WebAuthTokenResponse
-import me.rerere.rikkahub.web.routes.aiIconRoutes
-import me.rerere.rikkahub.web.routes.assetsRoutes
-import me.rerere.rikkahub.web.routes.conversationRoutes
-import me.rerere.rikkahub.web.routes.eventsRoutes
-import me.rerere.rikkahub.web.routes.filesRoutes
-import me.rerere.rikkahub.web.routes.folderRoutes
-import me.rerere.rikkahub.web.routes.settingsRoutes
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.repository.FolderRepository
+import he.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.web.dto.ErrorResponse
+import he.rerere.rikkahub.web.dto.WebAuthTokenRequest
+import he.rerere.rikkahub.web.dto.WebAuthTokenResponse
+import he.rerere.rikkahub.web.routes.aiIconRoutes
+import he.rerere.rikkahub.web.routes.assetsRoutes
+import he.rerere.rikkahub.web.routes.conversationRoutes
+import he.rerere.rikkahub.web.routes.eventsRoutes
+import he.rerere.rikkahub.web.routes.filesRoutes
+import he.rerere.rikkahub.web.routes.folderRoutes
+import he.rerere.rikkahub.web.routes.settingsRoutes
 import java.security.MessageDigest
 
 private const val WEB_JWT_ISSUER = "rikkahub-web"

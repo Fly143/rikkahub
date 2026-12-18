@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
@@ -49,13 +49,13 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Layers01
 import me.rerere.hugeicons.stroke.Repeat
 import me.rerere.hugeicons.stroke.Zap
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupScope
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.utils.formatNumber
-import me.rerere.rikkahub.utils.toFixed
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupScope
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.utils.formatNumber
+import he.rerere.rikkahub.utils.toFixed
 import java.text.NumberFormat
 import java.time.Duration
 

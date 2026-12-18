@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import android.app.PendingIntent
 import android.app.Service
@@ -11,9 +11,9 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import me.rerere.rikkahub.CHAT_LIVE_UPDATE_NOTIFICATION_CHANNEL_ID
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.conversationIntent
+import he.rerere.rikkahub.CHAT_LIVE_UPDATE_NOTIFICATION_CHANNEL_ID
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.conversationIntent
 import kotlin.uuid.Uuid
 
 private const val TAG = "BackgroundShellFgs"
@@ -25,8 +25,8 @@ private const val TAG = "BackgroundShellFgs"
  */
 class BackgroundShellForegroundService : Service() {
     companion object {
-        private const val ACTION_ACQUIRE = "me.rerere.rikkahub.action.BACKGROUND_SHELL_ACQUIRE"
-        private const val ACTION_RELEASE = "me.rerere.rikkahub.action.BACKGROUND_SHELL_RELEASE"
+        private const val ACTION_ACQUIRE = "he.rerere.rikkahub.action.BACKGROUND_SHELL_ACQUIRE"
+        private const val ACTION_RELEASE = "he.rerere.rikkahub.action.BACKGROUND_SHELL_RELEASE"
         private const val EXTRA_TASK_ID = "task_id"
         private const val EXTRA_CONVERSATION_ID = "conversation_id"
 

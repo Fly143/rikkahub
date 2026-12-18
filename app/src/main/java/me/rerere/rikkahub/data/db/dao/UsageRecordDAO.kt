@@ -1,9 +1,9 @@
-package me.rerere.rikkahub.data.db.dao
+package he.rerere.rikkahub.data.db.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import me.rerere.rikkahub.data.db.entity.UsageRecordEntity
+import he.rerere.rikkahub.data.db.entity.UsageRecordEntity
 
 @Dao
 interface UsageRecordDAO {

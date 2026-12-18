@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Remove01
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 
 @Composable
 fun CompressContextDialog(

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -47,11 +47,11 @@ import me.rerere.hugeicons.stroke.Files02
 import me.rerere.hugeicons.stroke.MusicNote03
 import me.rerere.hugeicons.stroke.PaintBoard
 import me.rerere.hugeicons.stroke.Video01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.ui.components.ui.ImagePreviewDialog
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.ui.components.ui.ImagePreviewDialog
 import me.rerere.ui.sketch.SketchDialog
-import me.rerere.rikkahub.ui.hooks.ChatInputState
+import he.rerere.rikkahub.ui.hooks.ChatInputState
 import org.koin.compose.koinInject
 
 @Composable

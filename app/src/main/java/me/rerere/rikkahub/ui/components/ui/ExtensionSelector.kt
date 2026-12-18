@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -21,16 +21,16 @@ import me.rerere.hugeicons.stroke.Book01
 import me.rerere.hugeicons.stroke.MagicWand01
 import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Zap
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.skills.SkillManager
-import me.rerere.rikkahub.data.skills.SkillMetadata
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
-import me.rerere.rikkahub.ui.components.ai.LorebooksContent
-import me.rerere.rikkahub.ui.components.ai.ModeInjectionsContent
-import me.rerere.rikkahub.ui.components.ai.QuickMessagesContent
-import me.rerere.rikkahub.ui.components.ai.SkillsContent
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.skills.SkillManager
+import he.rerere.rikkahub.data.skills.SkillMetadata
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
+import he.rerere.rikkahub.ui.components.ai.LorebooksContent
+import he.rerere.rikkahub.ui.components.ai.ModeInjectionsContent
+import he.rerere.rikkahub.ui.components.ai.QuickMessagesContent
+import he.rerere.rikkahub.ui.components.ai.SkillsContent
 import org.koin.compose.koinInject
 
 internal enum class ExtensionTab(

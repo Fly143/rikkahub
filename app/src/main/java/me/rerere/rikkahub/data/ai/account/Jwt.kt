@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.account
+package he.rerere.rikkahub.data.ai.account
 
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -6,7 +6,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.longOrNull
 import me.rerere.common.http.stringOrNull
 import me.rerere.oauth.OAuthHttpClient
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.JsonInstant
 import java.util.Base64
 
 /** 只解码 JWT 的 payload，不校验签名：token 直接来自授权服务器的 HTTPS 响应 */

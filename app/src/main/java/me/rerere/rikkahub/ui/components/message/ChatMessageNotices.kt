@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -32,7 +32,7 @@ import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Notification01
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 
 /**
  * 空闲时单独开一轮的运行时通知。角色是 user 但不是用户说的话，

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.assistant.detail
+package he.rerere.rikkahub.ui.pages.assistant.detail
 
 import android.content.Context
 import android.net.Uri
@@ -36,13 +36,13 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.utils.ImageUtils
-import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.utils.ImageUtils
+import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import he.rerere.rikkahub.R
 import org.koin.compose.koinInject
 
 @Composable

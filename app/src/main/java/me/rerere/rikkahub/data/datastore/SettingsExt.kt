@@ -1,9 +1,9 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.asr.ASRProviderSetting
-import me.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.Assistant
 import me.rerere.tts.provider.TTSProviderSetting
 import kotlin.uuid.Uuid
 
@@ -36,7 +36,7 @@ fun List<ProviderSetting>.findModelById(uuid: Uuid): Model? {
 /**
  * 当前助手的聊天模型，助手没有单独指定时用全局聊天模型。
  *
- * 已持久化的会话有自己的配置快照，应改用 [me.rerere.rikkahub.data.model.getChatModelOf]。
+ * 已持久化的会话有自己的配置快照，应改用 [he.rerere.rikkahub.data.model.getChatModelOf]。
  */
 fun Settings.getCurrentChatModel(): Model? {
     return findModelById(this.getCurrentAssistant().chatModelId ?: this.chatModelId)
@@ -45,7 +45,7 @@ fun Settings.getCurrentChatModel(): Model? {
 /**
  * 当前选中的助手，选中的 ID 已不存在时回退到第一个助手。
  *
- * 已持久化的会话应改用 [me.rerere.rikkahub.data.model.getAssistantOf]。
+ * 已持久化的会话应改用 [he.rerere.rikkahub.data.model.getAssistantOf]。
  */
 fun Settings.getCurrentAssistant(): Assistant {
     return this.assistants.find { it.id == assistantId } ?: this.assistants.first()

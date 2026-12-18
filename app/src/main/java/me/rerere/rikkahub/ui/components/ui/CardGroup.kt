@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -45,7 +45,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEachIndexed
-import me.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.ui.theme.CustomColors
 
 private val CardGroupCorner = 20.dp
 private val CardGroupItemSpacing = 2.dp

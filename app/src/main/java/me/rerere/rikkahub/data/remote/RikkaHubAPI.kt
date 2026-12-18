@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.remote
+package he.rerere.rikkahub.data.remote
 
 interface RikkaHubAPI {
 

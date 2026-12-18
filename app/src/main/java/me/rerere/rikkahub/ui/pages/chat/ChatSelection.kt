@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -23,7 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Tick01
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import me.rerere.ui.components.Tooltip
 import kotlin.uuid.Uuid
 

@@ -1,14 +1,14 @@
-package me.rerere.rikkahub.data.db.fts
+package he.rerere.rikkahub.data.db.fts
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.AppDatabaseFactory
-import me.rerere.rikkahub.data.db.entity.ConversationEntity
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.AppDatabaseFactory
+import he.rerere.rikkahub.data.db.entity.ConversationEntity
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MessageNode
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

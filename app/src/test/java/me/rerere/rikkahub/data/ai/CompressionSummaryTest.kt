@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.UIMessage

@@ -1,6 +1,6 @@
 @file:Suppress("unused")
 
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import android.content.Context
 import android.graphics.Bitmap

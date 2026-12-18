@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.files
+package he.rerere.rikkahub.data.files
 
 import android.content.Context
 import android.graphics.Bitmap

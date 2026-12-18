@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.theme
+package he.rerere.rikkahub.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import me.rerere.bettertext.highlight.HighlightTextColorPalette

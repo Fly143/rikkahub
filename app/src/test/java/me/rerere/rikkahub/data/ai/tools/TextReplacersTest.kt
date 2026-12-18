@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

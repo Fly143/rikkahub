@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
@@ -15,13 +15,13 @@ import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.provider.TextGenerationResult
 import me.rerere.ai.ui.StreamChunk
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.db.dao.DayCount
-import me.rerere.rikkahub.data.db.dao.ModelUsage
-import me.rerere.rikkahub.data.db.dao.SourceUsage
-import me.rerere.rikkahub.data.db.dao.UsageBucket
-import me.rerere.rikkahub.data.db.dao.UsageRecordDAO
-import me.rerere.rikkahub.data.db.dao.UsageTotals
-import me.rerere.rikkahub.data.db.entity.UsageRecordEntity
+import he.rerere.rikkahub.data.db.dao.DayCount
+import he.rerere.rikkahub.data.db.dao.ModelUsage
+import he.rerere.rikkahub.data.db.dao.SourceUsage
+import he.rerere.rikkahub.data.db.dao.UsageBucket
+import he.rerere.rikkahub.data.db.dao.UsageRecordDAO
+import he.rerere.rikkahub.data.db.dao.UsageTotals
+import he.rerere.rikkahub.data.db.entity.UsageRecordEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.datastore
+package he.rerere.rikkahub.data.datastore
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.jsonArray
@@ -6,9 +6,9 @@ import kotlinx.serialization.json.jsonObject
 import me.rerere.ai.provider.CustomHeader
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.provider.QuotaQuery
-import me.rerere.rikkahub.data.datastore.migration.SettingsJsonMigrator
-import me.rerere.rikkahub.data.datastore.migration.migrateProvidersQuotaQuery
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.datastore.migration.SettingsJsonMigrator
+import he.rerere.rikkahub.data.datastore.migration.migrateProvidersQuotaQuery
+import he.rerere.rikkahub.utils.JsonInstant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test

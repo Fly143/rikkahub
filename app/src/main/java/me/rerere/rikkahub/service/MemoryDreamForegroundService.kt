@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import android.app.PendingIntent
 import android.app.Service
@@ -11,10 +11,10 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import me.rerere.rikkahub.MEMORY_DREAM_NOTIFICATION_CHANNEL_ID
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.RouteActivity
-import me.rerere.rikkahub.data.ai.MemoryDreamKeepAlive
+import he.rerere.rikkahub.MEMORY_DREAM_NOTIFICATION_CHANNEL_ID
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.RouteActivity
+import he.rerere.rikkahub.data.ai.MemoryDreamKeepAlive
 import kotlin.uuid.Uuid
 
 private const val TAG = "MemoryDreamFgs"
@@ -23,12 +23,12 @@ private const val TAG = "MemoryDreamFgs"
  * 后台整理记忆（做梦）期间把进程留在前台，应用被切走后模型调用和写入仍能跑完。
  * 应用不可见时结束的对话，整理前等空闲的那段时间也占着，否则进程可能等不到计时走完就被冻结。
  *
- * 整理本身由 [me.rerere.rikkahub.data.ai.MemoryConsolidationScheduler] 驱动，这里只提供前台服务的生命周期。
+ * 整理本身由 [he.rerere.rikkahub.data.ai.MemoryConsolidationScheduler] 驱动，这里只提供前台服务的生命周期。
  */
 class MemoryDreamForegroundService : Service() {
     companion object {
-        private const val ACTION_ACQUIRE = "me.rerere.rikkahub.action.MEMORY_DREAM_ACQUIRE"
-        private const val ACTION_RELEASE = "me.rerere.rikkahub.action.MEMORY_DREAM_RELEASE"
+        private const val ACTION_ACQUIRE = "he.rerere.rikkahub.action.MEMORY_DREAM_ACQUIRE"
+        private const val ACTION_RELEASE = "he.rerere.rikkahub.action.MEMORY_DREAM_RELEASE"
         private const val EXTRA_HOLD_ID = "hold_id"
 
         const val NOTIFICATION_ID = 2004

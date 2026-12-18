@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -12,12 +12,12 @@ import me.rerere.ai.core.MessageRole
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.db.fts.MessageSearchResult
-import me.rerere.rikkahub.data.db.fts.MessageSearchSort
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.utils.JsonInstantPretty
-import me.rerere.rikkahub.utils.toLocalDate
+import he.rerere.rikkahub.data.db.fts.MessageSearchResult
+import he.rerere.rikkahub.data.db.fts.MessageSearchSort
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.utils.JsonInstantPretty
+import he.rerere.rikkahub.utils.toLocalDate
 import kotlin.uuid.Uuid
 
 /**

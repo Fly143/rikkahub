@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import android.content.Context
 import android.util.Log
@@ -7,18 +7,18 @@ import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.BuiltInTools
 import me.rerere.ai.provider.Model
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.ai.mcp.McpManager
-import me.rerere.rikkahub.data.ai.tools.local.LocalTools
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.data.files.FileFolders
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.data.repository.MemoryRepository
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
-import me.rerere.rikkahub.data.repository.memoryId
-import me.rerere.rikkahub.data.skills.SkillManager
-import me.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.data.ai.mcp.McpManager
+import he.rerere.rikkahub.data.ai.tools.local.LocalTools
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.data.files.FileFolders
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.data.repository.memoryId
+import he.rerere.rikkahub.data.skills.SkillManager
+import he.rerere.rikkahub.service.BackgroundShellManager
 import me.rerere.workspace.WorkspaceShellStatus
 import java.io.File
 import kotlin.uuid.Uuid

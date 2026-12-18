@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting.components
+package he.rerere.rikkahub.ui.pages.setting.components
 
 import me.rerere.ai.provider.CustomHeader
 import me.rerere.ai.provider.Model

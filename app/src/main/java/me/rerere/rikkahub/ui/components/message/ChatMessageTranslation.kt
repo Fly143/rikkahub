@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -49,10 +49,10 @@ import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowUp01
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.LanguageCircle
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.ai.TranslationLanguages
-import me.rerere.rikkahub.ui.components.ai.translationLanguageName
-import me.rerere.rikkahub.ui.components.richtext.MarkdownBlock
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.ai.TranslationLanguages
+import he.rerere.rikkahub.ui.components.ai.translationLanguageName
+import he.rerere.rikkahub.ui.components.richtext.MarkdownBlock
 import java.util.Locale
 
 @Composable

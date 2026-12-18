@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -37,7 +37,7 @@ class WorkspaceStorageMountTest {
             "/",
             "/storage",
             "/storage/emulated",
-            "/data/data/me.rerere.rikkahub",
+            "/data/data/he.rerere.rikkahub",
             "/storage/emulated/0/../../../data",
             "/sdcardx",
         ).forEach { path ->

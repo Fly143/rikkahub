@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import kotlinx.serialization.SerializationException
 import org.junit.Assert.assertEquals

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 /**
  * 把未配对的 UTF-16 代理字符替换成 U+FFFD。

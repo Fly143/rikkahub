@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting.components
+package he.rerere.rikkahub.ui.pages.setting.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,11 +41,11 @@ import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.ui.StreamChunk
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.ui.components.ai.ModelSelector
-import me.rerere.rikkahub.ui.theme.extendColors
-import me.rerere.rikkahub.utils.UiState
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.ui.components.ai.ModelSelector
+import he.rerere.rikkahub.ui.theme.extendColors
+import he.rerere.rikkahub.utils.UiState
 import org.koin.compose.koinInject
 
 // 只有 dialog 本身，开关由调用方持有：入口按钮所在的悬浮工具栏会在键盘弹出时移出 composition，

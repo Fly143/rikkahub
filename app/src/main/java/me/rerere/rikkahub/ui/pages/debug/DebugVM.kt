@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.debug
+package he.rerere.rikkahub.ui.pages.debug
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,13 +15,13 @@ import me.rerere.ai.core.MessageRole
 import me.rerere.ai.core.TokenUsage
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.datastore.DEFAULT_ASSISTANT_ID
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.datastore.DEFAULT_ASSISTANT_ID
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.repository.ConversationRepository
 import kotlin.random.Random
 import kotlin.time.Clock
 import kotlin.uuid.Uuid

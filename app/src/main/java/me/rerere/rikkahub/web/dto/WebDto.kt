@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web.dto
+package he.rerere.rikkahub.web.dto
 
 import kotlinx.serialization.Serializable
 import me.rerere.ai.core.ReasoningLevel
@@ -7,9 +7,9 @@ import me.rerere.ai.ui.ModelSnapshot
 import me.rerere.ai.ui.UIMessageAnnotation
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.ConversationConfig
-import me.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.ConversationConfig
+import he.rerere.rikkahub.data.model.MessageNode
 
 // ========== Request DTOs ==========
 
@@ -334,7 +334,7 @@ fun Conversation.toListDto(isGenerating: Boolean = false) = ConversationListDto(
     isGenerating = isGenerating
 )
 
-fun me.rerere.rikkahub.data.model.Folder.toDto() = FolderDto(
+fun he.rerere.rikkahub.data.model.Folder.toDto() = FolderDto(
     id = id.toString(),
     assistantId = assistantId.toString(),
     name = name,

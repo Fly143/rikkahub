@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.modifier
+package he.rerere.rikkahub.ui.modifier
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable

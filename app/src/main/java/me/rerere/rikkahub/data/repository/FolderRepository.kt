@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import me.rerere.rikkahub.data.db.dao.ConversationDAO
-import me.rerere.rikkahub.data.db.dao.FolderDAO
-import me.rerere.rikkahub.data.db.entity.FolderEntity
-import me.rerere.rikkahub.data.model.Folder
+import he.rerere.rikkahub.data.db.dao.ConversationDAO
+import he.rerere.rikkahub.data.db.dao.FolderDAO
+import he.rerere.rikkahub.data.db.entity.FolderEntity
+import he.rerere.rikkahub.data.model.Folder
 import java.time.Instant
 import kotlin.uuid.Uuid
 

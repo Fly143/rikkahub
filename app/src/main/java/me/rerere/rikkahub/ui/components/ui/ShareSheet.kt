@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +28,8 @@ import kotlinx.serialization.json.decodeFromJsonElement
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Share03
-import me.rerere.rikkahub.data.datastore.migration.migrateProviderQuotaQuery
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.datastore.migration.migrateProviderQuotaQuery
+import he.rerere.rikkahub.utils.JsonInstant
 import kotlin.io.encoding.Base64
 
 @Composable

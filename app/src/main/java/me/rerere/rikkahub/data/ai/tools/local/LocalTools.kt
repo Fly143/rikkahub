@@ -1,13 +1,13 @@
-package me.rerere.rikkahub.data.ai.tools.local
+package he.rerere.rikkahub.data.ai.tools.local
 
 import android.content.Context
 import me.rerere.ai.core.Tool
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.event.AppEventBus
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.phoneuse.PhoneUseManager
-import me.rerere.rikkahub.phoneuse.isFloatingChatWindowOn
-import me.rerere.rikkahub.phoneuse.isPhoneUseCheckedInSystem
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.event.AppEventBus
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.phoneuse.PhoneUseManager
+import he.rerere.rikkahub.phoneuse.isFloatingChatWindowOn
+import he.rerere.rikkahub.phoneuse.isPhoneUseCheckedInSystem
 import me.rerere.tts.provider.TTSManager
 
 class LocalTools(

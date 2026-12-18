@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform

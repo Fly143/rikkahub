@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement

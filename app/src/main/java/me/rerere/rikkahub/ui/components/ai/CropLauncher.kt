@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import android.graphics.Bitmap
 import android.net.Uri
@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.rerere.common.android.Logging
 import me.rerere.common.android.appTempFolder
-import me.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.context.LocalToaster
 import me.rerere.ui.crop.ImageCropDialog
 import me.rerere.ui.toast.ToastType
 import java.io.File

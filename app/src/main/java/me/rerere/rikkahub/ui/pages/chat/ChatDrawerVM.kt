@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import android.app.Application
 import androidx.lifecycle.SavedStateHandle
@@ -20,15 +20,15 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.ai.MemoryConsolidationScheduler
-import me.rerere.rikkahub.data.datastore.ConversationSortOrder
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.getCurrentAssistant
-import me.rerere.rikkahub.data.model.Folder
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.data.repository.FolderRepository
-import me.rerere.rikkahub.data.repository.memoryId
-import me.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.data.ai.MemoryConsolidationScheduler
+import he.rerere.rikkahub.data.datastore.ConversationSortOrder
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.getCurrentAssistant
+import he.rerere.rikkahub.data.model.Folder
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.repository.FolderRepository
+import he.rerere.rikkahub.data.repository.memoryId
+import he.rerere.rikkahub.service.ChatService
 import kotlin.uuid.Uuid
 
 class ChatDrawerVM(

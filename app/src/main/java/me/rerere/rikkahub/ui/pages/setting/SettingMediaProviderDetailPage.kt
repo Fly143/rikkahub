@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting
+package he.rerere.rikkahub.ui.pages.setting
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -52,18 +52,18 @@ import me.rerere.hugeicons.stroke.FloppyDisk
 import me.rerere.hugeicons.stroke.Package01
 import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.Tools
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.components.ui.PagerTab
-import me.rerere.rikkahub.ui.components.ui.PagerTabs
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.pages.setting.components.MediaGenerationProviderAdvancedConfigure
-import me.rerere.rikkahub.ui.pages.setting.components.MediaGenerationProviderBasicConfigure
-import me.rerere.rikkahub.ui.pages.setting.components.MediaGenerationProviderModelsConfigure
-import me.rerere.rikkahub.ui.pages.setting.components.typeName
-import me.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.components.ui.PagerTab
+import he.rerere.rikkahub.ui.components.ui.PagerTabs
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.pages.setting.components.MediaGenerationProviderAdvancedConfigure
+import he.rerere.rikkahub.ui.pages.setting.components.MediaGenerationProviderBasicConfigure
+import he.rerere.rikkahub.ui.pages.setting.components.MediaGenerationProviderModelsConfigure
+import he.rerere.rikkahub.ui.pages.setting.components.typeName
+import he.rerere.rikkahub.ui.theme.CustomColors
 import me.rerere.ui.components.RikkaConfirmDialog
 import me.rerere.ui.toast.ToastType
 import org.koin.androidx.compose.koinViewModel

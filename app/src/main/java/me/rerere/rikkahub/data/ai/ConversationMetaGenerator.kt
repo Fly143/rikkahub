@@ -1,16 +1,16 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import android.content.Context
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.utils.applyPlaceholders
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.utils.applyPlaceholders
 import java.util.Locale
 
 /** 用快速模型生成会话的标题和聊天建议，只负责请求模型，写回会话由调用方处理 */

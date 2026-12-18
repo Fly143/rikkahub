@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.web.routes
+package he.rerere.rikkahub.web.routes
 
-import me.rerere.rikkahub.web.dto.ConversationDto
-import me.rerere.rikkahub.web.dto.MessageNodeDto
+import he.rerere.rikkahub.web.dto.ConversationDto
+import he.rerere.rikkahub.web.dto.MessageNodeDto
 
 internal data class NodeDiff(
     val nodeIndex: Int,

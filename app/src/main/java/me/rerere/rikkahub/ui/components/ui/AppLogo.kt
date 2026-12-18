@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import android.graphics.Rect
 import android.graphics.drawable.AdaptiveIconDrawable
@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.util.fastForEach
 import androidx.core.content.ContextCompat
 import androidx.graphics.shapes.Morph
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import kotlin.math.floor
 import kotlin.math.roundToInt
 

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -20,28 +20,28 @@ import me.rerere.ai.provider.ModelAbility
 import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.ui.UIMessage
 import me.rerere.common.android.Logging
-import me.rerere.rikkahub.data.ai.prompts.MemoryConsolidationConversation
-import me.rerere.rikkahub.data.ai.prompts.buildMemoryConsolidationInput
-import me.rerere.rikkahub.data.ai.prompts.buildMemoryConsolidationPrompt
-import me.rerere.rikkahub.data.ai.tools.MemoryToolNames
-import me.rerere.rikkahub.data.ai.tools.buildMemoryTools
-import me.rerere.rikkahub.data.ai.tools.createMemoryConversationTools
-import me.rerere.rikkahub.data.ai.tools.dialogueMessages
-import me.rerere.rikkahub.data.ai.tools.memoryWritePath
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.data.datastore.getAssistantById
-import me.rerere.rikkahub.data.db.dao.MemoryConsolidationDAO
-import me.rerere.rikkahub.data.db.entity.MemoryConsolidationEntity
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MemoryFile
-import me.rerere.rikkahub.data.model.getChatModelOf
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.data.repository.MemoryRepository
-import me.rerere.rikkahub.data.repository.memoryId
+import he.rerere.rikkahub.data.ai.prompts.MemoryConsolidationConversation
+import he.rerere.rikkahub.data.ai.prompts.buildMemoryConsolidationInput
+import he.rerere.rikkahub.data.ai.prompts.buildMemoryConsolidationPrompt
+import he.rerere.rikkahub.data.ai.tools.MemoryToolNames
+import he.rerere.rikkahub.data.ai.tools.buildMemoryTools
+import he.rerere.rikkahub.data.ai.tools.createMemoryConversationTools
+import he.rerere.rikkahub.data.ai.tools.dialogueMessages
+import he.rerere.rikkahub.data.ai.tools.memoryWritePath
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.data.datastore.getAssistantById
+import he.rerere.rikkahub.data.db.dao.MemoryConsolidationDAO
+import he.rerere.rikkahub.data.db.entity.MemoryConsolidationEntity
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.model.getChatModelOf
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.repository.memoryId
 import kotlin.uuid.Uuid
 
 private const val TAG = "MemoryConsolidator"

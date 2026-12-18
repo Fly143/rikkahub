@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message.tools
+package he.rerere.rikkahub.ui.components.message.tools
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,21 +32,21 @@ import kotlinx.serialization.json.longOrNull
 import me.rerere.ai.ui.DiffMetadata
 import me.rerere.ai.ui.metadataAs
 import me.rerere.common.http.jsonObjectOrNull
-import me.rerere.rikkahub.ui.components.richtext.CodeHighlightText
+import he.rerere.rikkahub.ui.components.richtext.CodeHighlightText
 import androidx.compose.ui.res.stringResource
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ComputerTerminal01
 import me.rerere.hugeicons.stroke.FileAdd
 import me.rerere.hugeicons.stroke.FileEdit
 import me.rerere.hugeicons.stroke.FileView
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.service.BackgroundShellManager
-import me.rerere.rikkahub.service.BackgroundShellStatus
-import me.rerere.rikkahub.ui.components.ai.BackgroundTaskLog
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeBlock
-import me.rerere.rikkahub.ui.modifier.shimmer
-import me.rerere.rikkahub.utils.generateUnifiedDiff
-import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.service.BackgroundShellStatus
+import he.rerere.rikkahub.ui.components.ai.BackgroundTaskLog
+import he.rerere.rikkahub.ui.components.richtext.HighlightCodeBlock
+import he.rerere.rikkahub.ui.modifier.shimmer
+import he.rerere.rikkahub.utils.generateUnifiedDiff
+import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
 import me.rerere.ui.richtext.DiffAddedColor
 import me.rerere.ui.richtext.DiffRemovedColor
 import me.rerere.ui.richtext.DiffView

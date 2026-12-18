@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -54,11 +54,11 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Edit03
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.model.Avatar
-import me.rerere.rikkahub.ui.components.ai.useCropLauncher
-import me.rerere.rikkahub.ui.hooks.rememberAvatarShape
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.model.Avatar
+import he.rerere.rikkahub.ui.components.ai.useCropLauncher
+import he.rerere.rikkahub.ui.hooks.rememberAvatarShape
 import org.koin.compose.koinInject
 
 @Composable

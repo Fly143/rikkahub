@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -54,8 +54,8 @@ import me.rerere.hugeicons.stroke.ArrowRight01
 import me.rerere.hugeicons.stroke.ArrowUp01
 import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Sparkles
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.ChainOfThoughtStyle
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.ChainOfThoughtStyle
 
 /**
  * 以时间线/步骤的形式展示一组思考过程。

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import android.content.ClipData
 import androidx.compose.animation.AnimatedVisibility
@@ -40,11 +40,11 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Copy01
 import me.rerere.hugeicons.stroke.Delete01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.service.ChatError
-import me.rerere.rikkahub.service.ChatErrorSolution
-import me.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.service.ChatError
+import he.rerere.rikkahub.service.ChatErrorSolution
+import he.rerere.rikkahub.ui.context.LocalNavController
 import kotlin.uuid.Uuid
 
 @Composable

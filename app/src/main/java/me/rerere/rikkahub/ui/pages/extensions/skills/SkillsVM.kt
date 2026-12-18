@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.skills
+package he.rerere.rikkahub.ui.pages.extensions.skills
 
 import android.app.Application
 import android.net.Uri
@@ -9,13 +9,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.files.FileUtils
-import me.rerere.rikkahub.data.skills.InvalidSkillDir
-import me.rerere.rikkahub.data.skills.SkillManager
-import me.rerere.rikkahub.data.skills.SkillMetadata
-import me.rerere.rikkahub.data.skills.SkillValidationException
-import me.rerere.rikkahub.data.skills.SkillValidator
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.files.FileUtils
+import he.rerere.rikkahub.data.skills.InvalidSkillDir
+import he.rerere.rikkahub.data.skills.SkillManager
+import he.rerere.rikkahub.data.skills.SkillMetadata
+import he.rerere.rikkahub.data.skills.SkillValidationException
+import he.rerere.rikkahub.data.skills.SkillValidator
 import org.json.JSONArray
 import java.io.ByteArrayInputStream
 import java.net.HttpURLConnection

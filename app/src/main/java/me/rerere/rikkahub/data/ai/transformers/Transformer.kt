@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.ai.transformers
+package he.rerere.rikkahub.data.ai.transformers
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import me.rerere.ai.provider.Model
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.model.Assistant
 
 class TransformerContext(
     val context: Context,

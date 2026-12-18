@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -57,7 +57,7 @@ import com.google.zxing.common.HybridBinarizer
 import kotlinx.coroutines.awaitCancellation
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 

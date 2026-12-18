@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui
+package he.rerere.rikkahub.ui.components.ui
 
 import android.app.Application
 import androidx.compose.runtime.Composable
@@ -17,7 +17,7 @@ import com.petterp.floatingx.core.FxControl
 import com.petterp.floatingx.core.FxState
 import com.petterp.floatingx.core.animation.FxAnimations
 import com.petterp.floatingx.core.layout.FxGravity
-import me.rerere.rikkahub.ui.theme.RikkahubTheme
+import he.rerere.rikkahub.ui.theme.RikkahubTheme
 
 @Composable
 fun FloatingWindow(

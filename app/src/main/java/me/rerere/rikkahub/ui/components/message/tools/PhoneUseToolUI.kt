@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message.tools
+package he.rerere.rikkahub.ui.components.message.tools
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -15,8 +15,8 @@ import me.rerere.hugeicons.stroke.SwipeRight01
 import me.rerere.hugeicons.stroke.Tap01
 import me.rerere.hugeicons.stroke.Touch01
 import me.rerere.hugeicons.stroke.View
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.tools.local.PHONE_USE_TOOL_NAME
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.ai.tools.local.PHONE_USE_TOOL_NAME
 
 /**
  * Phone Use: 一轮里会连续调用很多次, 标题和图标按 action 区分, 并带上该动作的关键参数

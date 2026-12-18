@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
-import me.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.Conversation
 
 /** 记录每次落库的内存实现；[beforeWrite] 可以让测试在写入前挂起 */
 class FakeConversationStore(var persisted: Conversation? = null) : ConversationStore {

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
 import androidx.paging.PagingSource
 import androidx.room.Room
@@ -9,13 +9,13 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import me.rerere.mediagen.model.MediaKind
-import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.dao.MediaCreationDAO
-import me.rerere.rikkahub.data.model.MediaCreationDraft
-import me.rerere.rikkahub.data.model.MediaCreationOutput
-import me.rerere.rikkahub.data.model.MediaCreationRecord
-import me.rerere.rikkahub.data.model.MediaCreationSession
-import me.rerere.rikkahub.data.model.MediaCreationStatus
+import he.rerere.rikkahub.data.db.AppDatabase
+import he.rerere.rikkahub.data.db.dao.MediaCreationDAO
+import he.rerere.rikkahub.data.model.MediaCreationDraft
+import he.rerere.rikkahub.data.model.MediaCreationOutput
+import he.rerere.rikkahub.data.model.MediaCreationRecord
+import he.rerere.rikkahub.data.model.MediaCreationSession
+import he.rerere.rikkahub.data.model.MediaCreationStatus
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

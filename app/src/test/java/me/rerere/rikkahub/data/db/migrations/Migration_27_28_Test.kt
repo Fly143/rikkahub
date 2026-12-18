@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.data.db.migrations
+package he.rerere.rikkahub.data.db.migrations
 
-import me.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.model.MemoryFile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

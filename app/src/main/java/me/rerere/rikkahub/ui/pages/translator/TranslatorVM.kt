@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.translator
+package he.rerere.rikkahub.ui.pages.translator
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -17,11 +17,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.ai.TranslationHandler
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.db.entity.TranslationHistoryEntity
-import me.rerere.rikkahub.data.repository.TranslationHistoryRepository
+import he.rerere.rikkahub.data.ai.TranslationHandler
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.db.entity.TranslationHistoryEntity
+import he.rerere.rikkahub.data.repository.TranslationHistoryRepository
 import java.util.Locale
 
 private const val TAG = "TranslatorVM"

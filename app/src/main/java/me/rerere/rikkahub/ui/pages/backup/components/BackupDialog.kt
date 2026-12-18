@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.ui.pages.backup.components
+package he.rerere.rikkahub.ui.pages.backup.components
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import kotlin.system.exitProcess
 
 @Composable

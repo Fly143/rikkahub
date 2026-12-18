@@ -1,14 +1,14 @@
-package me.rerere.rikkahub.ui.floating
+package he.rerere.rikkahub.ui.floating
 
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.ToolApprovalState
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.GenerationPhase
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.data.model.toMessageNode
-import me.rerere.rikkahub.service.InboxState
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.GenerationPhase
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.model.toMessageNode
+import he.rerere.rikkahub.service.InboxState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test

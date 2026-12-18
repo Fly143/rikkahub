@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import org.apache.commons.text.StringEscapeUtils
 import java.net.URLConnection

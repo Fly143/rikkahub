@@ -1,9 +1,9 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import java.util.Locale
 
 // 翻译功能可选的目标语言，消息翻译和翻译页共用

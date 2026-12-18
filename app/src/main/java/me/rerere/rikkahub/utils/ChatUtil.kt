@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.utils
+package he.rerere.rikkahub.utils
 
 import android.content.Context
 import android.net.Uri
 import android.util.Log
 import me.rerere.ai.ui.UIMessage
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.ui.context.Navigator
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.ui.context.Navigator
 import kotlin.uuid.Uuid
 
 private const val TAG = "ChatUtil"

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.translator
+package he.rerere.rikkahub.ui.pages.translator
 
 import android.content.ClipData
 import android.content.Intent
@@ -77,17 +77,17 @@ import me.rerere.hugeicons.stroke.LanguageCircle
 import me.rerere.hugeicons.stroke.Share08
 import me.rerere.hugeicons.stroke.Stop
 import me.rerere.hugeicons.stroke.Translate
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.ui.components.ai.ModelSelector
-import me.rerere.rikkahub.ui.components.ai.TranslationLanguages
-import me.rerere.rikkahub.ui.components.ai.translationLanguageName
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.richtext.MarkdownBlock
-import me.rerere.rikkahub.ui.components.richtext.SelectableContent
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.getText
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.ui.components.ai.ModelSelector
+import he.rerere.rikkahub.ui.components.ai.TranslationLanguages
+import he.rerere.rikkahub.ui.components.ai.translationLanguageName
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.richtext.MarkdownBlock
+import he.rerere.rikkahub.ui.components.richtext.SelectableContent
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.getText
 import org.koin.androidx.compose.koinViewModel
 import java.util.Locale
 

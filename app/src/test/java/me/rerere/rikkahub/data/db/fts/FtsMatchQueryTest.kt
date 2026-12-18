@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.db.fts
+package he.rerere.rikkahub.data.db.fts
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.account
+package he.rerere.rikkahub.data.ai.account
 
 import me.rerere.ai.provider.OAuthCredential
 import me.rerere.ai.provider.ProviderSetting

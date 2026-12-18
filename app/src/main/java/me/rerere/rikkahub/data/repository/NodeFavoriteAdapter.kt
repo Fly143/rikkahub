@@ -1,13 +1,13 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
-import me.rerere.rikkahub.data.db.entity.FavoriteEntity
-import me.rerere.rikkahub.data.model.FavoriteMeta
-import me.rerere.rikkahub.data.model.FavoriteType
-import me.rerere.rikkahub.data.model.NodeFavoriteRef
-import me.rerere.rikkahub.data.model.NodeFavoriteTarget
-import me.rerere.rikkahub.data.model.buildFavoritePreview
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.utils.replaceLoneSurrogates
+import he.rerere.rikkahub.data.db.entity.FavoriteEntity
+import he.rerere.rikkahub.data.model.FavoriteMeta
+import he.rerere.rikkahub.data.model.FavoriteType
+import he.rerere.rikkahub.data.model.NodeFavoriteRef
+import he.rerere.rikkahub.data.model.NodeFavoriteTarget
+import he.rerere.rikkahub.data.model.buildFavoritePreview
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.replaceLoneSurrogates
 
 object NodeFavoriteAdapter : FavoriteAdapter<NodeFavoriteTarget> {
     override val type: FavoriteType = FavoriteType.NODE

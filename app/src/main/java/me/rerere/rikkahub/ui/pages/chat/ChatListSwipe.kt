@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring

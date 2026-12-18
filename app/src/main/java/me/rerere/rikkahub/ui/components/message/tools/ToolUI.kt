@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message.tools
+package he.rerere.rikkahub.ui.components.message.tools
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,13 +26,13 @@ import me.rerere.ai.ui.UIMessagePart
 import me.rerere.common.http.jsonObjectOrNull
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tools
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeBlock
-import me.rerere.rikkahub.ui.components.richtext.ZoomableAsyncImage
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.utils.JsonInstantPretty
-import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.ui.components.richtext.HighlightCodeBlock
+import he.rerere.rikkahub.ui.components.richtext.ZoomableAsyncImage
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.JsonInstantPretty
+import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
 import me.rerere.ui.components.FormItem
 
 /**

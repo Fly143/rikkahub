@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools.local
+package he.rerere.rikkahub.data.ai.tools.local
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -23,11 +23,11 @@ import kotlinx.serialization.json.put
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.phoneuse.PhoneController
-import me.rerere.rikkahub.phoneuse.PhoneElement
-import me.rerere.rikkahub.phoneuse.PhoneKey
-import me.rerere.rikkahub.phoneuse.PhoneScreen
-import me.rerere.rikkahub.phoneuse.PhoneUseManager
+import he.rerere.rikkahub.phoneuse.PhoneController
+import he.rerere.rikkahub.phoneuse.PhoneElement
+import he.rerere.rikkahub.phoneuse.PhoneKey
+import he.rerere.rikkahub.phoneuse.PhoneScreen
+import he.rerere.rikkahub.phoneuse.PhoneUseManager
 
 const val PHONE_USE_TOOL_NAME = "phone_use"
 

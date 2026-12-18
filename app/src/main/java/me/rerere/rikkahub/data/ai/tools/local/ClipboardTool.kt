@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools.local
+package he.rerere.rikkahub.data.ai.tools.local
 
 import android.content.Context
 import kotlinx.serialization.json.add
@@ -11,8 +11,8 @@ import kotlinx.serialization.json.put
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.utils.readClipboardText
-import me.rerere.rikkahub.utils.writeClipboardText
+import he.rerere.rikkahub.utils.readClipboardText
+import he.rerere.rikkahub.utils.writeClipboardText
 
 internal fun buildClipboardTool(context: Context): Tool = Tool(
     name = "clipboard_tool",

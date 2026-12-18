@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
-import me.rerere.rikkahub.data.db.entity.FavoriteEntity
-import me.rerere.rikkahub.data.model.FavoriteType
+import he.rerere.rikkahub.data.db.entity.FavoriteEntity
+import he.rerere.rikkahub.data.model.FavoriteType
 
 interface FavoriteAdapter<T> {
     val type: FavoriteType

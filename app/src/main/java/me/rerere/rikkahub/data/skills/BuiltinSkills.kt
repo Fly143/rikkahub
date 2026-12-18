@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.skills
+package he.rerere.rikkahub.data.skills
 
 import android.content.Context
 import android.content.res.AssetManager

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.files
+package he.rerere.rikkahub.data.files
 
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -17,12 +17,12 @@ import kotlinx.coroutines.withContext
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.common.android.Logging
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.data.db.entity.ManagedFileEntity
-import me.rerere.rikkahub.data.repository.FilesRepository
-import me.rerere.rikkahub.utils.exportImage
-import me.rerere.rikkahub.utils.exportImageFile
-import me.rerere.rikkahub.utils.getActivity
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.data.db.entity.ManagedFileEntity
+import he.rerere.rikkahub.data.repository.FilesRepository
+import he.rerere.rikkahub.utils.exportImage
+import he.rerere.rikkahub.utils.exportImageFile
+import he.rerere.rikkahub.utils.getActivity
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 

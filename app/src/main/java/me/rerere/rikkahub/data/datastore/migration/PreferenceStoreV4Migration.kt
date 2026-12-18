@@ -1,13 +1,13 @@
-package me.rerere.rikkahub.data.datastore.migration
+package he.rerere.rikkahub.data.datastore.migration
 
 import androidx.datastore.core.DataMigration
 import androidx.datastore.preferences.core.Preferences
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
 
 class PreferenceStoreV4Migration : DataMigration<Preferences> {
     override suspend fun shouldMigrate(currentData: Preferences): Boolean {

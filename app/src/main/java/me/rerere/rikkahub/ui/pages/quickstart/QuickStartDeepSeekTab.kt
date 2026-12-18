@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.quickstart
+package he.rerere.rikkahub.ui.pages.quickstart
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -30,15 +30,15 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.FileImport
 import me.rerere.hugeicons.stroke.Key01
 import me.rerere.hugeicons.stroke.Link01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.Screen
-import me.rerere.rikkahub.data.datastore.DEEPSEEK_PROVIDER_ID
-import me.rerere.rikkahub.data.datastore.getCurrentAssistant
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.context.LocalNavController
-import me.rerere.rikkahub.utils.UiState
-import me.rerere.rikkahub.utils.openUrl
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.data.datastore.DEEPSEEK_PROVIDER_ID
+import he.rerere.rikkahub.data.datastore.getCurrentAssistant
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.context.LocalNavController
+import he.rerere.rikkahub.utils.UiState
+import he.rerere.rikkahub.utils.openUrl
 
 private const val DEEPSEEK_WEB_URL = "https://chat.deepseek.com"
 private const val DEEPSEEK_API_KEYS_URL = "https://platform.deepseek.com/api_keys"

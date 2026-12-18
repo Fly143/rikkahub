@@ -1,10 +1,10 @@
-package me.rerere.rikkahub.ui.pages.memory
+package he.rerere.rikkahub.ui.pages.memory
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.MemoryConsolidationRun
-import me.rerere.rikkahub.data.model.memoryTitleOf
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.ai.MemoryConsolidationRun
+import he.rerere.rikkahub.data.model.memoryTitleOf
 
 /** 一句话说明一次整理的结果 */
 @Composable

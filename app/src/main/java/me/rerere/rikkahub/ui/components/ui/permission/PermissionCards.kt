@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ui.permission
+package he.rerere.rikkahub.ui.components.ui.permission
 
 import android.os.Build
 import androidx.compose.foundation.background
@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Alert01
 import me.rerere.hugeicons.stroke.Notification01
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 
 /**
  * 本地网络权限状态, Android 17 以下不需要这个权限, 返回 null

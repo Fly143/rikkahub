@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
@@ -21,10 +21,10 @@ import me.rerere.bettertext.highlight.CodeHighlighter
 import me.rerere.bettertext.highlight.LocalCodeHighlighter
 import me.rerere.bettertext.highlight.MAX_HIGHLIGHTED_LENGTH
 import me.rerere.bettertext.highlight.buildHighlightText
-import me.rerere.rikkahub.ui.theme.AtomOneDarkPalette
-import me.rerere.rikkahub.ui.theme.AtomOneLightPalette
-import me.rerere.rikkahub.ui.theme.JetbrainsMono
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.ui.theme.AtomOneDarkPalette
+import he.rerere.rikkahub.ui.theme.AtomOneLightPalette
+import he.rerere.rikkahub.ui.theme.JetbrainsMono
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
 
 /**
  * Highlights the text of a text field as code. Text longer than [MAX_HIGHLIGHTED_LENGTH] is shown

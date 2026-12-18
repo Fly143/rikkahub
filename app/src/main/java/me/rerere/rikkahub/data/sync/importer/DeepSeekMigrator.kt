@@ -1,16 +1,16 @@
-package me.rerere.rikkahub.data.sync.importer
+package he.rerere.rikkahub.data.sync.importer
 
 import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.files.saveUploadFromBytes
-import me.rerere.rikkahub.data.model.bindConfig
-import me.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.files.saveUploadFromBytes
+import he.rerere.rikkahub.data.model.bindConfig
+import he.rerere.rikkahub.data.repository.ConversationRepository
 import java.io.File
 
 /** 把 DeepSeek 导出的 ZIP 导入到当前助手，备份页和快速入门页共用。 */

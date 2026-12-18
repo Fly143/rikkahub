@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.skills
+package he.rerere.rikkahub.data.skills
 
 /**
  * 安装技能前校验 SKILL.md。

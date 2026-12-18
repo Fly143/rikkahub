@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.files
+package he.rerere.rikkahub.data.files
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -6,7 +6,7 @@ import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
-import me.rerere.rikkahub.utils.ImageUtils
+import he.rerere.rikkahub.utils.ImageUtils
 import java.io.File
 import kotlin.uuid.Uuid
 

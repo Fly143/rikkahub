@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.sync.importer
+package he.rerere.rikkahub.data.sync.importer
 
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -17,10 +17,10 @@ import me.rerere.ai.ui.ServerToolStatus
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessageAnnotation
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.utils.JsonInstant
-import me.rerere.rikkahub.utils.guessMimeTypeFromFileName
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.guessMimeTypeFromFileName
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.time.Instant

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.stats
+package he.rerere.rikkahub.ui.pages.stats
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -59,14 +59,14 @@ import me.rerere.hugeicons.stroke.PercentCircle
 import me.rerere.hugeicons.stroke.Rocket01
 import me.rerere.hugeicons.stroke.Upload02
 import me.rerere.hugeicons.stroke.Zap
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.UsageSource
-import me.rerere.rikkahub.data.db.dao.SourceUsage
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
-import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.plus
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.ai.UsageSource
+import he.rerere.rikkahub.data.db.dao.SourceUsage
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
+import he.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import java.math.BigDecimal
 import java.math.RoundingMode

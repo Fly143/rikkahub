@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import android.net.Uri
 import android.util.Log
@@ -17,15 +17,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionCamera
-import me.rerere.rikkahub.ui.components.ui.permission.PermissionManager
-import me.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.hooks.ChatInputState
-import me.rerere.rikkahub.utils.isAllowedFileType
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionCamera
+import he.rerere.rikkahub.ui.components.ui.permission.PermissionManager
+import he.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.hooks.ChatInputState
+import he.rerere.rikkahub.utils.isAllowedFileType
 import me.rerere.ui.sketch.SketchDialog
 import me.rerere.ui.sketch.SketchResult
 import me.rerere.ui.toast.ToastType

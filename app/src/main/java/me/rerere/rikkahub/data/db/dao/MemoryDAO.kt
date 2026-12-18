@@ -1,10 +1,10 @@
-package me.rerere.rikkahub.data.db.dao
+package he.rerere.rikkahub.data.db.dao
 
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
-import me.rerere.rikkahub.data.db.entity.MemoryFileEntity
+import he.rerere.rikkahub.data.db.entity.MemoryFileEntity
 
 @Dao
 interface MemoryDAO {

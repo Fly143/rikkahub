@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.mediacreation
+package he.rerere.rikkahub.ui.pages.mediacreation
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -112,23 +112,23 @@ import me.rerere.mediagen.provider.MediaGenerationCapabilities
 import me.rerere.mediagen.provider.MediaGenerationParameter
 import me.rerere.mediagen.provider.MediaGenerationProviderSetting
 import me.rerere.mediagen.provider.capabilities
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.MediaCreationAsset
-import me.rerere.rikkahub.data.model.MediaCreationAssetType
-import me.rerere.rikkahub.data.model.MediaCreationDraft
-import me.rerere.rikkahub.data.model.MediaCreationOutput
-import me.rerere.rikkahub.data.model.MediaCreationParams
-import me.rerere.rikkahub.data.model.canSubmit
-import me.rerere.rikkahub.data.model.mixesFramesWithReferences
-import me.rerere.rikkahub.data.model.withRequired
-import me.rerere.rikkahub.ui.components.ai.PickerHeader
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.MediaCreationAsset
+import he.rerere.rikkahub.data.model.MediaCreationAssetType
+import he.rerere.rikkahub.data.model.MediaCreationDraft
+import he.rerere.rikkahub.data.model.MediaCreationOutput
+import he.rerere.rikkahub.data.model.MediaCreationParams
+import he.rerere.rikkahub.data.model.canSubmit
+import he.rerere.rikkahub.data.model.mixesFramesWithReferences
+import he.rerere.rikkahub.data.model.withRequired
+import he.rerere.rikkahub.ui.components.ai.PickerHeader
 import me.rerere.ui.components.FormItem
 import me.rerere.ui.components.Tooltip
 import me.rerere.ui.sketch.SketchDialog
-import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
-import me.rerere.rikkahub.ui.components.ui.Tag
-import me.rerere.rikkahub.ui.pages.setting.components.label
-import me.rerere.rikkahub.ui.pages.setting.components.typeName
+import he.rerere.rikkahub.ui.components.ui.AutoAIIcon
+import he.rerere.rikkahub.ui.components.ui.Tag
+import he.rerere.rikkahub.ui.pages.setting.components.label
+import he.rerere.rikkahub.ui.pages.setting.components.typeName
 import java.io.File
 import kotlin.uuid.Uuid
 

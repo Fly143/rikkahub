@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
 import me.rerere.ai.core.ReasoningLevel
 import me.rerere.ai.provider.BuiltInTools
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
-import me.rerere.rikkahub.data.ai.mcp.McpServerConfig
-import me.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.ai.mcp.McpServerConfig
+import he.rerere.rikkahub.data.datastore.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

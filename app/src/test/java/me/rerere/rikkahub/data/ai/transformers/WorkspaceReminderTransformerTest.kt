@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.transformers
+package he.rerere.rikkahub.data.ai.transformers
 
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals

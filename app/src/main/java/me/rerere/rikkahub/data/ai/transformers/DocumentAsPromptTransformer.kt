@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.transformers
+package he.rerere.rikkahub.data.ai.transformers
 
 import androidx.core.net.toFile
 import androidx.core.net.toUri

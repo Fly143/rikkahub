@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import android.app.Application
 import androidx.lifecycle.ViewModel
@@ -13,13 +13,13 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.ui.pages.chat.ConversationListItem
-import me.rerere.rikkahub.ui.pages.chat.conversationDateLabel
-import me.rerere.rikkahub.ui.pages.chat.withConversationHeaders
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.ui.pages.chat.ConversationListItem
+import he.rerere.rikkahub.ui.pages.chat.conversationDateLabel
+import he.rerere.rikkahub.ui.pages.chat.withConversationHeaders
 import kotlin.uuid.Uuid
 
 class HomeVM(

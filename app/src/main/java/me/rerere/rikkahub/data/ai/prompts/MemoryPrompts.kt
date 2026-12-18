@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.data.ai.prompts
+package he.rerere.rikkahub.data.ai.prompts
 
-import me.rerere.rikkahub.data.model.MemoryFile
-import me.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.repository.MemoryRepository
 import java.time.Instant
 import java.time.ZoneId
 

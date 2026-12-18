@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.ui.pages.quickstart
+package he.rerere.rikkahub.ui.pages.quickstart
 
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import androidx.compose.ui.res.stringResource
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -34,7 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick02
-import me.rerere.rikkahub.ui.components.ui.CardGroupScope
+import he.rerere.rikkahub.ui.components.ui.CardGroupScope
 
 internal enum class StepState { DONE, TODO, OPTIONAL }
 

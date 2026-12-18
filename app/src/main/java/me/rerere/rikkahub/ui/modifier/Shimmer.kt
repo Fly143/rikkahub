@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.modifier
+package he.rerere.rikkahub.ui.modifier
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.backup.tabs
+package he.rerere.rikkahub.ui.pages.backup.tabs
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,16 +15,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Clock01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.BackupReminderConfig
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
-import me.rerere.rikkahub.ui.components.ui.CardGroupValue
-import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
-import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
-import me.rerere.rikkahub.ui.components.ui.switchItem
-import me.rerere.rikkahub.ui.pages.backup.BackupVM
-import me.rerere.rikkahub.utils.toLocalDateTime
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.BackupReminderConfig
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.ui.components.ui.CardGroupValue
+import he.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
+import he.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
+import he.rerere.rikkahub.ui.components.ui.switchItem
+import he.rerere.rikkahub.ui.pages.backup.BackupVM
+import he.rerere.rikkahub.utils.toLocalDateTime
 import java.time.Instant
 
 private val ReminderIntervals = listOf(1, 3, 7, 14, 30)

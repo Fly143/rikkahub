@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.data.remote
+package he.rerere.rikkahub.data.remote
 
-import me.rerere.rikkahub.data.model.Sponsor
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.model.Sponsor
+import he.rerere.rikkahub.utils.JsonInstant
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit

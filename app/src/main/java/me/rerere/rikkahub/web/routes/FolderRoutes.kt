@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web.routes
+package he.rerere.rikkahub.web.routes
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
@@ -9,15 +9,15 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import kotlinx.coroutines.flow.first
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.repository.FolderRepository
-import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.web.BadRequestException
-import me.rerere.rikkahub.web.ConflictException
-import me.rerere.rikkahub.web.NotFoundException
-import me.rerere.rikkahub.web.dto.CreateFolderRequest
-import me.rerere.rikkahub.web.dto.RenameFolderRequest
-import me.rerere.rikkahub.web.dto.toDto
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.repository.FolderRepository
+import he.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.web.BadRequestException
+import he.rerere.rikkahub.web.ConflictException
+import he.rerere.rikkahub.web.NotFoundException
+import he.rerere.rikkahub.web.dto.CreateFolderRequest
+import he.rerere.rikkahub.web.dto.RenameFolderRequest
+import he.rerere.rikkahub.web.dto.toDto
 
 fun Route.folderRoutes(
     chatService: ChatService,

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.floating
+package he.rerere.rikkahub.ui.floating
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -76,16 +76,16 @@ import me.rerere.hugeicons.stroke.Sparkles
 import me.rerere.hugeicons.stroke.Stop
 import me.rerere.hugeicons.stroke.Tick01
 import me.rerere.hugeicons.stroke.Wrench01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.tools.local.ASK_USER_TOOL_NAME
-import me.rerere.rikkahub.data.ai.tools.local.PHONE_USE_TOOL_NAME
-import me.rerere.rikkahub.data.ai.tools.local.phoneUseActionOf
-import me.rerere.rikkahub.data.model.GenerationPhase
-import me.rerere.rikkahub.service.ChatError
-import me.rerere.rikkahub.ui.components.ui.drawAppLogo
-import me.rerere.rikkahub.ui.components.ui.logoMorphShape
-import me.rerere.rikkahub.ui.components.ui.rememberAppLogoLayers
-import me.rerere.rikkahub.ui.components.richtext.MaterialMarkdown
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.ai.tools.local.ASK_USER_TOOL_NAME
+import he.rerere.rikkahub.data.ai.tools.local.PHONE_USE_TOOL_NAME
+import he.rerere.rikkahub.data.ai.tools.local.phoneUseActionOf
+import he.rerere.rikkahub.data.model.GenerationPhase
+import he.rerere.rikkahub.service.ChatError
+import he.rerere.rikkahub.ui.components.ui.drawAppLogo
+import he.rerere.rikkahub.ui.components.ui.logoMorphShape
+import he.rerere.rikkahub.ui.components.ui.rememberAppLogoLayers
+import he.rerere.rikkahub.ui.components.richtext.MaterialMarkdown
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.ceil

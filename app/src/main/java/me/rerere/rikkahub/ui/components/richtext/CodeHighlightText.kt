@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text

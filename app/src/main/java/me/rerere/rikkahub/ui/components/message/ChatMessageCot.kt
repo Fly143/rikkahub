@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -26,16 +26,16 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.ui.components.message.tools.ToolUIContext
-import me.rerere.rikkahub.ui.components.message.tools.ToolUIRegistry
-import me.rerere.rikkahub.ui.modifier.shimmer
-import me.rerere.rikkahub.utils.extractThinkingTitle
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.ui.components.message.tools.ToolUIContext
+import he.rerere.rikkahub.ui.components.message.tools.ToolUIRegistry
+import he.rerere.rikkahub.ui.modifier.shimmer
+import he.rerere.rikkahub.utils.extractThinkingTitle
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.JsonInstant
 
 internal const val CHART_DISPLAY_TOOL_NAME = "chart_display"
 

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -47,13 +47,13 @@ import me.rerere.hugeicons.stroke.Alert01
 import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Icon1stBracket
 import me.rerere.hugeicons.stroke.McpServer
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.mcp.McpManager
-import me.rerere.rikkahub.data.ai.mcp.McpServerConfig
-import me.rerere.rikkahub.data.ai.mcp.McpStatus
-import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.ui.components.ui.Tag
-import me.rerere.rikkahub.ui.components.ui.TagType
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.ai.mcp.McpManager
+import he.rerere.rikkahub.data.ai.mcp.McpServerConfig
+import he.rerere.rikkahub.data.ai.mcp.McpStatus
+import he.rerere.rikkahub.data.model.Assistant
+import he.rerere.rikkahub.ui.components.ui.Tag
+import he.rerere.rikkahub.ui.components.ui.TagType
 import me.rerere.ui.components.ToggleSurface
 import org.koin.compose.koinInject
 

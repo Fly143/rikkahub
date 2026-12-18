@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.foundation.lazy.LazyListState
@@ -22,7 +22,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlin.uuid.Uuid
 import me.rerere.ai.core.MessageRole
-import me.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.data.model.MessageNode
 
 // 置顶时用户消息最多露出这么高（从消息底部往上算），再长的话上面的部分滚到标题栏上面去
 private val AnchorPeekHeight = 120.dp

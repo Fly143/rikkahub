@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,11 +34,11 @@ import kotlin.uuid.Uuid
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Notification01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.service.InboxState
-import me.rerere.rikkahub.service.QueuedMessage
-import me.rerere.rikkahub.service.QueuedNotice
-import me.rerere.rikkahub.ui.hooks.ChatInputState
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.service.InboxState
+import he.rerere.rikkahub.service.QueuedMessage
+import he.rerere.rikkahub.service.QueuedNotice
+import he.rerere.rikkahub.ui.hooks.ChatInputState
 
 @Composable
 internal fun MessageQueuePanel(

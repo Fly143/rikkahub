@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.web
+package he.rerere.rikkahub.web
 
 import android.content.Context
 import android.util.Log
@@ -11,13 +11,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.AppScope
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.repository.ConversationRepository
-import me.rerere.rikkahub.data.repository.FolderRepository
-import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.web.startWebServer
+import he.rerere.rikkahub.AppScope
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.repository.ConversationRepository
+import he.rerere.rikkahub.data.repository.FolderRepository
+import he.rerere.rikkahub.service.ChatService
+import he.rerere.rikkahub.web.startWebServer
 import java.net.ServerSocket
 
 private const val TAG = "WebServerManager"

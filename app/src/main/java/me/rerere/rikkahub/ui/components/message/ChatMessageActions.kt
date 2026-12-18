@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,15 +55,15 @@ import me.rerere.hugeicons.stroke.TextSelection
 import me.rerere.hugeicons.stroke.Translate
 import me.rerere.hugeicons.stroke.VolumeHigh
 import me.rerere.hugeicons.stroke.WebDesign01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.MessageNode
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.context.LocalTTSState
-import me.rerere.rikkahub.utils.copyMessageToClipboard
-import me.rerere.rikkahub.utils.extractQuotedContentAsText
-import me.rerere.rikkahub.utils.removeBracketedContent
-import me.rerere.rikkahub.utils.toLocalString
-import me.rerere.rikkahub.utils.toMessageTimeString
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.MessageNode
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.ui.context.LocalTTSState
+import he.rerere.rikkahub.utils.copyMessageToClipboard
+import he.rerere.rikkahub.utils.extractQuotedContentAsText
+import he.rerere.rikkahub.utils.removeBracketedContent
+import he.rerere.rikkahub.utils.toLocalString
+import he.rerere.rikkahub.utils.toMessageTimeString
 import me.rerere.ui.components.RikkaConfirmDialog
 import java.util.Locale
 

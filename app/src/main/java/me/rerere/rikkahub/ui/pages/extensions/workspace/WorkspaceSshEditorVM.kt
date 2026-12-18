@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
@@ -8,10 +8,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.SshJumpHostDraft
-import me.rerere.rikkahub.data.model.SshWorkspaceDraft
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.SshJumpHostDraft
+import he.rerere.rikkahub.data.model.SshWorkspaceDraft
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import me.rerere.workspace.ssh.SshAuthType
 import me.rerere.workspace.ssh.SshHostKey
 import me.rerere.workspace.ssh.SshHostKeyChangedException

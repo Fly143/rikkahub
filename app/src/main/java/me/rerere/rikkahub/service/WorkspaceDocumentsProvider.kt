@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import android.database.Cursor
 import android.database.MatrixCursor
@@ -10,9 +10,9 @@ import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
 import android.webkit.MimeTypeMap
 import kotlinx.coroutines.runBlocking
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.db.dao.WorkspaceDAO
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.db.dao.WorkspaceDAO
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
 import me.rerere.workspace.WorkspaceManager
 import org.koin.core.context.GlobalContext
 import java.io.File

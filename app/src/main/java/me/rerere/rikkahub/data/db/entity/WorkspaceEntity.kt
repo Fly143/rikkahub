@@ -1,12 +1,12 @@
-package me.rerere.rikkahub.data.db.entity
+package he.rerere.rikkahub.data.db.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import me.rerere.rikkahub.data.model.SshWorkspaceSettings
-import me.rerere.rikkahub.data.model.WorkspaceStorageMount
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.model.SshWorkspaceSettings
+import he.rerere.rikkahub.data.model.WorkspaceStorageMount
+import he.rerere.rikkahub.utils.JsonInstant
 import me.rerere.workspace.Workspace
 import me.rerere.workspace.WorkspaceBindMount
 import me.rerere.workspace.WorkspaceCapabilities

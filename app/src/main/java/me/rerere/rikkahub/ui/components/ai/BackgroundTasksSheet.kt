@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import android.util.Log
 import androidx.activity.compose.BackHandler
@@ -50,14 +50,14 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.ComputerTerminal01
 import me.rerere.hugeicons.stroke.StopCircle
 import me.rerere.hugeicons.stroke.Tick01
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.service.BackgroundShellLogTail
-import me.rerere.rikkahub.service.BackgroundShellManager
-import me.rerere.rikkahub.service.BackgroundShellStatus
-import me.rerere.rikkahub.service.BackgroundShellTask
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeBlock
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.service.BackgroundShellLogTail
+import he.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.service.BackgroundShellStatus
+import he.rerere.rikkahub.service.BackgroundShellTask
+import he.rerere.rikkahub.ui.components.richtext.HighlightCodeBlock
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import org.koin.compose.koinInject
 import java.io.IOException
 

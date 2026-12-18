@@ -1,15 +1,15 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import me.rerere.ai.core.MessageRole
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.ui.context.LocalTTSState
-import me.rerere.rikkahub.utils.extractQuotedContentAsText
-import me.rerere.rikkahub.utils.removeBracketedContent
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.ui.context.LocalTTSState
+import he.rerere.rikkahub.utils.extractQuotedContentAsText
+import he.rerere.rikkahub.utils.removeBracketedContent
 
 @Composable
 fun TTSAutoPlay(vm: ChatVM, setting: Settings, conversation: Conversation) {

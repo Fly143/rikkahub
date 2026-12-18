@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.web.routes
+package he.rerere.rikkahub.web.routes
 
 import kotlin.uuid.Uuid
-import me.rerere.rikkahub.web.BadRequestException
+import he.rerere.rikkahub.web.BadRequestException
 
 internal fun String?.toUuid(name: String = "id"): Uuid {
     if (this == null) throw BadRequestException("Missing $name")

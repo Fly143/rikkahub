@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.activity
+package he.rerere.rikkahub.ui.activity
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -52,7 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,16 +60,16 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.getCurrentAssistant
-import me.rerere.rikkahub.data.sync.BackupManager
-import me.rerere.rikkahub.ui.pages.backup.components.BackupDialog
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.hooks.writeStringPreference
-import me.rerere.rikkahub.ui.theme.RikkahubTheme
-import me.rerere.rikkahub.RouteActivity
-import me.rerere.rikkahub.utils.CrashHandler
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.getCurrentAssistant
+import he.rerere.rikkahub.data.sync.BackupManager
+import he.rerere.rikkahub.ui.pages.backup.components.BackupDialog
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.hooks.writeStringPreference
+import he.rerere.rikkahub.ui.theme.RikkahubTheme
+import he.rerere.rikkahub.RouteActivity
+import he.rerere.rikkahub.utils.CrashHandler
 import org.koin.android.ext.android.inject
 import java.io.File
 import java.time.LocalDateTime

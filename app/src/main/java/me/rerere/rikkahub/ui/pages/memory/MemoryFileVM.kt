@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.memory
+package he.rerere.rikkahub.ui.pages.memory
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.model.MemoryFile
-import me.rerere.rikkahub.data.repository.MemoryRepository
-import me.rerere.rikkahub.data.repository.MemoryWriteResult
+import he.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.repository.MemoryRepository
+import he.rerere.rikkahub.data.repository.MemoryWriteResult
 
 sealed interface MemoryFileState {
     data object Loading : MemoryFileState

@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.data.remote
+package he.rerere.rikkahub.data.remote
 
-import me.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.SettingsStore
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.PasswordAuthentication

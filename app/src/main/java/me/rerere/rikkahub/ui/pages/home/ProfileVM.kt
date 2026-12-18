@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.home
+package he.rerere.rikkahub.ui.pages.home
 
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
@@ -7,13 +7,13 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.data.datastore.DisplaySetting
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.files.FilesManager
-import me.rerere.rikkahub.data.model.Avatar
-import me.rerere.rikkahub.utils.UiState
-import me.rerere.rikkahub.utils.UpdateChecker
-import me.rerere.rikkahub.utils.UpdateInfo
+import he.rerere.rikkahub.data.datastore.DisplaySetting
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.files.FilesManager
+import he.rerere.rikkahub.data.model.Avatar
+import he.rerere.rikkahub.utils.UiState
+import he.rerere.rikkahub.utils.UpdateChecker
+import he.rerere.rikkahub.utils.UpdateInfo
 
 class ProfileVM(
     private val settingsStore: SettingsStore,

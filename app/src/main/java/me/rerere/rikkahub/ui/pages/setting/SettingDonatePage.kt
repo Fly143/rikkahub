@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.setting
+package he.rerere.rikkahub.ui.pages.setting
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,17 +31,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.remote.SponsorAPI
-import me.rerere.rikkahub.data.model.Sponsor
-import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.theme.CustomColors
-import me.rerere.rikkahub.utils.UiState
-import me.rerere.rikkahub.utils.onError
-import me.rerere.rikkahub.utils.onLoading
-import me.rerere.rikkahub.utils.onSuccess
-import me.rerere.rikkahub.utils.openUrl
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.remote.SponsorAPI
+import he.rerere.rikkahub.data.model.Sponsor
+import he.rerere.rikkahub.ui.components.nav.BackButton
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.utils.UiState
+import he.rerere.rikkahub.utils.onError
+import he.rerere.rikkahub.utils.onLoading
+import he.rerere.rikkahub.utils.onSuccess
+import he.rerere.rikkahub.utils.openUrl
 import org.koin.compose.koinInject
 
 @Composable

@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
-import me.rerere.rikkahub.service.ChatFloatingTracker.Action
-import me.rerere.rikkahub.service.ChatFloatingTracker.TrackingState
+import he.rerere.rikkahub.service.ChatFloatingTracker.Action
+import he.rerere.rikkahub.service.ChatFloatingTracker.TrackingState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

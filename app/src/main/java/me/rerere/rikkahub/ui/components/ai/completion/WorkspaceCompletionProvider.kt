@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.ui.components.ai.completion
+package he.rerere.rikkahub.ui.components.ai.completion
 
 import androidx.compose.ui.text.TextRange
 import kotlinx.coroutines.CancellationException
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.File02
 import me.rerere.hugeicons.stroke.Folder01
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import me.rerere.workspace.WorkspaceFileEntry
 import me.rerere.workspace.WorkspaceStorageArea
 import kotlin.math.max

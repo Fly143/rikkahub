@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import android.content.ClipData
 import android.graphics.Canvas
@@ -58,12 +58,12 @@ import kotlinx.datetime.toLocalDateTime
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Copy01
 import me.rerere.hugeicons.stroke.Download04
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.context.LocalWorkspaceId
-import me.rerere.rikkahub.ui.modifier.onClick
-import me.rerere.rikkahub.ui.theme.JetbrainsMono
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.ui.context.LocalWorkspaceId
+import he.rerere.rikkahub.ui.modifier.onClick
+import he.rerere.rikkahub.ui.theme.JetbrainsMono
 import me.rerere.bettertext.latex.LatexInline
 import me.rerere.bettertext.markdown.InlineDecoration
 import me.rerere.bettertext.markdown.MarkdownBlock
@@ -78,7 +78,7 @@ import me.rerere.bettertext.text.InlineMetrics
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
 import kotlin.time.Clock
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 
 @Preview(showBackground = true)
 @Composable

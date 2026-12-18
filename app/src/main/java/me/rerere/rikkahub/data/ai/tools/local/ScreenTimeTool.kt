@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools.local
+package he.rerere.rikkahub.data.ai.tools.local
 
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -15,9 +15,9 @@ import kotlinx.serialization.json.put
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.event.AppEvent
-import me.rerere.rikkahub.data.event.AppEventBus
-import me.rerere.rikkahub.utils.hasUsageStatsPermission
+import he.rerere.rikkahub.data.event.AppEvent
+import he.rerere.rikkahub.data.event.AppEventBus
+import he.rerere.rikkahub.utils.hasUsageStatsPermission
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime

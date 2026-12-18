@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.theme
+package he.rerere.rikkahub.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.LocalOverscrollFactory
@@ -20,10 +20,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import kotlinx.serialization.Serializable
-import me.rerere.rikkahub.ui.hooks.rememberAmoledDarkMode
-import me.rerere.rikkahub.ui.hooks.rememberCurrentColorMode
-import me.rerere.rikkahub.ui.hooks.rememberUserSettingsState
-import me.rerere.rikkahub.utils.getActivity
+import he.rerere.rikkahub.ui.hooks.rememberAmoledDarkMode
+import he.rerere.rikkahub.ui.hooks.rememberCurrentColorMode
+import he.rerere.rikkahub.ui.hooks.rememberUserSettingsState
+import he.rerere.rikkahub.utils.getActivity
 
 private val ExtendLightColors = lightExtendColors()
 private val ExtendDarkColors = darkExtendColors()

@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.service
+package he.rerere.rikkahub.service
 
 import android.util.Log
 import kotlinx.coroutines.CancellationException
@@ -14,8 +14,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import me.rerere.ai.ui.finishReasoning
-import me.rerere.rikkahub.data.model.Conversation
-import me.rerere.rikkahub.data.model.isAwaitingToolApproval
+import he.rerere.rikkahub.data.model.Conversation
+import he.rerere.rikkahub.data.model.isAwaitingToolApproval
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.uuid.Uuid

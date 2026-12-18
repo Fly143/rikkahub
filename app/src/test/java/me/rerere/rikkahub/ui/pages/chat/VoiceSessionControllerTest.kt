@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.chat
+package he.rerere.rikkahub.ui.pages.chat
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -14,9 +14,9 @@ import me.rerere.asr.ASRController
 import me.rerere.asr.ASRState
 import me.rerere.asr.ASRStatus
 import me.rerere.asr.ASRVoiceTurn
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.service.ConversationInbox
-import me.rerere.rikkahub.service.nextMessage
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.service.ConversationInbox
+import he.rerere.rikkahub.service.nextMessage
 import org.junit.Assert.*
 import org.junit.Test
 

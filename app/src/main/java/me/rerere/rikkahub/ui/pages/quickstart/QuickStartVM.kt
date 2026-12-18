@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.quickstart
+package he.rerere.rikkahub.ui.pages.quickstart
 
 import android.net.Uri
 import android.util.Log
@@ -12,12 +12,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import me.rerere.ai.provider.Model
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.datastore.SettingsStore
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.sync.importer.DeepSeekImportResult
-import me.rerere.rikkahub.data.sync.importer.DeepSeekMigrator
-import me.rerere.rikkahub.utils.UiState
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.datastore.SettingsStore
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.sync.importer.DeepSeekImportResult
+import he.rerere.rikkahub.data.sync.importer.DeepSeekMigrator
+import he.rerere.rikkahub.utils.UiState
 
 private const val TAG = "QuickStartVM"
 
