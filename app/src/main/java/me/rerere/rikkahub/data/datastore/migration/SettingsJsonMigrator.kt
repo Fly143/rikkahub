@@ -23,7 +23,10 @@ object SettingsJsonMigrator {
      */
     fun migrate(settingsJson: String): String {
         return runCatching {
-            val root = JsonInstant.parseToJsonElement(settingsJson).jsonObject.toMutableMap()
+            // 包名从 me.rerere.rikkahub 改成了 he.rerere.rikkahub，旧备份里多态类的全限定类名
+            // （如 me.rerere.rikkahub.data.model.Avatar.Dummy）需要重映射到新包名，否则反序列化找不到子类
+            val normalized = settingsJson.replace("me.rerere.rikkahub.", "he.rerere.rikkahub.")
+            val root = JsonInstant.parseToJsonElement(normalized).jsonObject.toMutableMap()
 
             // V1: 修复 mcpServers 中全限定类名的 type 字段
             root["mcpServers"]?.let { element ->
