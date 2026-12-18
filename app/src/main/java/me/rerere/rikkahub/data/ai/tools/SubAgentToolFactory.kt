@@ -175,10 +175,12 @@ class SubAgentToolFactory(
                     results.forEach { r ->
                         appendLine("### 后台子代理")
                         appendLine("任务：${r.task}")
-                        if (r.error != null) {
-                            appendLine("失败：${r.error}")
-                        } else if (r.result != null) {
-                            appendLine(formatResult(r.result))
+                        val err = r.error
+                        val res = r.result
+                        if (err != null) {
+                            appendLine("失败：$err")
+                        } else if (res != null) {
+                            appendLine(formatResult(res))
                         }
                         appendLine()
                     }

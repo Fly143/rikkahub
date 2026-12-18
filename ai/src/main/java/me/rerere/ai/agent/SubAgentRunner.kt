@@ -259,6 +259,7 @@ class SubAgentRunner(
         )
         val hooks = SubAgentHooks(subAgent, target.model, tools, onProgress)
         val result = StringBuilder()
+        var finishedTools: List<UIMessagePart.Tool> = emptyList()
         runAgent(request, hooks).collect { event ->
             when (event) {
                 is AgentEvent.MessageUpdated -> {
@@ -269,11 +270,29 @@ class SubAgentRunner(
                         onProgress?.invoke(text)
                     }
                 }
-                is AgentEvent.Finished -> {}
+                is AgentEvent.Finished -> {
+                    finishedTools = event.message.getTools()
+                }
                 is AgentEvent.Retrying -> {}
             }
         }
-        return result.toString().trim().ifBlank { "(子代理 ${subAgent.name} 未产生输出)" }
+        val pending = finishedTools.filter { it.isPending }
+        val base = result.toString().trim()
+        if (pending.isEmpty()) {
+            return base.ifBlank { "(子代理 ${subAgent.name} 未产生输出)" }
+        }
+        // 子代理没有独立的审批 UI：把需要审批的工具调用冒泡回主代理，由主代理发起以进入正常审批流程
+        return buildString {
+            if (base.isNotBlank()) {
+                appendLine(base)
+                appendLine()
+            }
+            appendLine("（子代理需要用户审批以下工具调用，已停在审批前；请主代理自行发起这些调用以进入正常审批流程：")
+            pending.forEach { tool ->
+                appendLine("- `${tool.toolName}`：${tool.input.take(300)}")
+            }
+            append("）")
+        }
     }
 
     private fun validateSchema(output: String, schema: JsonObject): SchemaValidation {
