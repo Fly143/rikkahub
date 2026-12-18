@@ -1,11 +1,11 @@
 package me.rerere.rikkahub.data.ai.tools
 
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import me.rerere.ai.agent.SubAgent
 import me.rerere.ai.agent.SubAgentResult
@@ -19,43 +19,49 @@ import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.UIMessagePart
 
 /**
- * 子代理工具工厂：把已注册的子代理暴露成工具，对齐 Hermes 的 delegate_task 能力。
+ * 子代理工具工厂，对齐 Hermes 的 delegate_task 模型：**一个通用 `delegate_task`**，
+ * 而不是预定义一堆命名专家。模型每次调用现传 goal/context，派一个全新通用子代理。
  *
- * - `delegate__<name>`：单任务或批量（tasks 数组，真正并行）委派
- * - `delegate_background__<name>`：后台 fire-and-forget 启动，结果进队列
- * - `delegate_results`：取回并清空后台已完成的结果
- *
- * 子代理配置了 modelId 时，通过 [resolveModelById] 解析出对应模型/提供商，实现换模型。
+ * 支持：
+ * - `delegate_task(goal, context)`：单任务
+ * - `delegate_task(tasks=[{goal, context}])`：批量并行
+ * - `delegate_task(..., output_schema=...)`：结构化输出契约（校验失败自动重试）
+ * - `delegate_task(..., model=...)`：指定子代理用的模型
+ * - `delegate_task(..., background=true)`：后台 fire-and-forget，稍后用 `delegate_results` 取回
  */
 class SubAgentToolFactory(
     private val runner: SubAgentRunner,
-    private val subAgents: List<SubAgent>,
     private val providerManager: ProviderManager,
     /** 根据 modelId 解析出 (Model, ProviderSetting)；为 null 或解析不到时复用主代理模型 */
     private val resolveModelById: ((String) -> Pair<Model, ProviderSetting>?)? = null,
+    private val defaultMaxConcurrent: Int = 4,
+    private val defaultMaxSteps: Int = 64,
 ) {
-    /**
-     * 运行时上下文：主代理默认 target（工具列表由 ChatToolFactory 填好）+ 当前对话 id。
-     */
+    /** 运行时上下文：主代理默认 target（工具列表由 ChatToolFactory 填好）+ 当前对话 id */
     data class Context(
         val target: SubAgentTarget,
         val conversationId: String,
     )
 
-    fun createTools(ctx: Context): List<Tool> {
-        if (subAgents.isEmpty()) return emptyList()
-        return buildList {
-            subAgents.forEach { agent ->
-                add(createDelegateTool(agent, ctx))
-                add(createBackgroundTool(agent, ctx))
-            }
-            add(createResultsTool(ctx))
-        }
-    }
+    fun createTools(ctx: Context): List<Tool> = listOf(
+        createDelegateTaskTool(ctx),
+        createResultsTool(ctx),
+    )
 
-    /** 用子代理配置换算出本次运行实际使用的 target（可能换了模型） */
-    private fun effectiveTarget(subAgent: SubAgent, ctx: Context): SubAgentTarget {
-        val modelId = subAgent.modelId ?: return ctx.target
+    /** 每次调用现造一个通用子代理配置（无固定人格） */
+    private fun genericSubAgent(outputSchema: JsonObject?): SubAgent = SubAgent(
+        name = "delegate",
+        description = "",
+        systemPrompt = GENERIC_SUBAGENT_PROMPT,
+        modelId = null,
+        tools = emptyList(),
+        maxSteps = defaultMaxSteps,
+        maxConcurrent = defaultMaxConcurrent,
+        outputSchema = outputSchema,
+    )
+
+    private fun resolveTarget(modelId: String?, ctx: Context): SubAgentTarget {
+        if (modelId.isNullOrBlank()) return ctx.target
         val resolved = resolveModelById?.invoke(modelId) ?: return ctx.target
         val (model, providerSetting) = resolved
         return ctx.target.copy(
@@ -65,99 +71,93 @@ class SubAgentToolFactory(
         )
     }
 
-    private fun createDelegateTool(subAgent: SubAgent, ctx: Context): Tool = Tool(
-        name = "delegate__${subAgent.name}",
-        description = buildString {
-            append(subAgent.description)
-            appendLine()
-            append("委派任务给 '${subAgent.name}' 子代理。可传单个 task，或传 tasks 数组并行跑多个；")
-            append("子代理在独立上下文中运行，只返回摘要。")
-        },
+    private fun createDelegateTaskTool(ctx: Context): Tool = Tool(
+        name = "delegate_task",
+        description = "把一个自包含的任务委派给一个在独立上下文中运行的子代理，只返回最终结果。" +
+            "可传 goal 单个任务，或 tasks 数组并行跑多个。子代理看不到你的对话历史。",
         systemPrompt = { _, _ ->
             buildString {
-                appendLine("**Sub-Agents（子代理）**")
-                appendLine("可用子代理，用 `delegate__<name>` 委派；并行多任务用 tasks 数组；后台用 delegate_background__<name>，之后用 delegate_results 取回：")
-                subAgents.forEach { agent ->
-                    appendLine("  - `delegate__${agent.name}`: ${agent.description}")
-                }
-                appendLine("子代理看不到你的对话历史，任务要自包含；只返回摘要。")
+                appendLine("**Sub-Agent（delegate_task）**")
+                appendLine("需要时用 `delegate_task` 把任务派给子代理，它在独立上下文运行、只回摘要，你看不到它的中间过程。")
+                appendLine("- 单任务：`delegate_task(goal=..., context=...)`")
+                appendLine("- 并行批处理：`delegate_task(tasks=[{goal, context}, ...])`")
+                appendLine("- 结构化输出：加 `output_schema`（JSON Schema），子代理最终回复必须是符合它的 JSON")
+                appendLine("- 换模型：加 `model`（模型 id）")
+                appendLine("- 后台：加 `background=true` 立即返回，之后用 `delegate_results` 取回结果")
+                appendLine("任务要自包含，因为子代理不知道你们之前聊了什么。")
             }
         },
         parameters = {
             InputSchema.Obj(
                 properties = buildJsonObject {
-                    put("task", buildJsonObject {
+                    put("goal", buildJsonObject {
                         put("type", "string")
-                        put("description", "单个任务。与 tasks 二选一。")
+                        put("description", "单个任务目标。与 tasks 二选一。")
+                    })
+                    put("context", buildJsonObject {
+                        put("type", "string")
+                        put("description", "给子代理的补充上下文（配合 goal 使用）。")
                     })
                     put("tasks", buildJsonObject {
                         put("type", "array")
-                        put("items", buildJsonObject { put("type", "string") })
-                        put("description", "并行执行的多个任务，各自独立上下文。与 task 二选一。")
+                        put("description", "并行执行的多个任务，每项形如 {goal, context}。与 goal 二选一。")
+                        put("items", buildJsonObject {
+                            put("type", "object")
+                            put("properties", buildJsonObject {
+                                put("goal", buildJsonObject { put("type", "string") })
+                                put("context", buildJsonObject { put("type", "string") })
+                            })
+                            put("required", buildJsonObject {})
+                        })
                     })
-                    put("shared_context", buildJsonObject {
+                    put("output_schema", buildJsonObject {
+                        put("type", "object")
+                        put("description", "可选 JSON Schema，约束子代理最终输出（仅单任务生效）。")
+                    })
+                    put("model", buildJsonObject {
                         put("type", "string")
-                        put("description", "可选，给子代理的补充上下文，保持简洁。")
+                        put("description", "可选，子代理使用的模型 id。省略则复用主代理模型。")
+                    })
+                    put("background", buildJsonObject {
+                        put("type", "boolean")
+                        put("description", "为 true 时后台执行并立即返回，之后用 delegate_results 取回（仅单任务）。")
                     })
                 }
             )
         },
         execute = {
             val obj = it.jsonObject
-            val sharedContext = (obj["shared_context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
-            val tasks = (obj["tasks"] as? JsonArray)
-                ?.mapNotNull { e -> (e as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() } }
-                .orEmpty()
-            val singleTask = (obj["task"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
-            val target = effectiveTarget(subAgent, ctx)
+            val modelId = (obj["model"] as? JsonPrimitive)?.contentOrNull
+            val target = resolveTarget(modelId, ctx)
+            val background = (obj["background"] as? JsonPrimitive)?.contentOrNull?.toBoolean()
+            val outputSchema = obj["output_schema"] as? JsonObject
+            val context = (obj["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
+            val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
+
+            val taskList = parseTasks(obj["tasks"])
 
             when {
-                tasks.isNotEmpty() -> {
-                    val results = runner.spawnBatch(subAgent, tasks, target, sharedContext)
-                    listOf(UIMessagePart.Text(formatBatch(tasks, results)))
+                taskList.isNotEmpty() -> {
+                    val subAgent = genericSubAgent(null)
+                    val results = runner.spawnBatch(subAgent, taskList, target)
+                    listOf(UIMessagePart.Text(formatBatch(taskList, results)))
                 }
-                singleTask != null -> {
-                    val result = runner.spawn(subAgent, singleTask, target, sharedContext)
-                    listOf(UIMessagePart.Text(formatResult(subAgent.name, result)))
+                goal != null && background == true -> {
+                    val fullTask = taskWithContext(goal, context)
+                    runner.spawnBackground(
+                        conversationId = ctx.conversationId,
+                        subAgent = genericSubAgent(outputSchema),
+                        task = fullTask,
+                        target = target,
+                    )
+                    listOf(UIMessagePart.Text("已在后台启动子代理，完成后可用 delegate_results 取回结果。"))
                 }
-                else -> listOf(UIMessagePart.Text("错误：task 或 tasks 至少提供一个"))
-            }
-        },
-    )
-
-    private fun createBackgroundTool(subAgent: SubAgent, ctx: Context): Tool = Tool(
-        name = "delegate_background__${subAgent.name}",
-        description = "在后台启动 '${subAgent.name}' 子代理执行任务，立即返回。完成后用 delegate_results 取回结果。",
-        parameters = {
-            InputSchema.Obj(
-                properties = buildJsonObject {
-                    put("task", buildJsonObject {
-                        put("type", "string")
-                        put("description", "要在后台执行的任务。")
-                    })
-                    put("shared_context", buildJsonObject {
-                        put("type", "string")
-                        put("description", "可选补充上下文。")
-                    })
-                },
-                required = listOf("task")
-            )
-        },
-        execute = {
-            val obj = it.jsonObject
-            val task = (obj["task"] as? JsonPrimitive)?.contentOrNull
-            if (task.isNullOrBlank()) {
-                listOf(UIMessagePart.Text("错误：task 必填"))
-            } else {
-                val sharedContext = (obj["shared_context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
-                runner.spawnBackground(
-                    conversationId = ctx.conversationId,
-                    subAgent = subAgent,
-                    task = task,
-                    target = effectiveTarget(subAgent, ctx),
-                    sharedContext = sharedContext,
-                )
-                listOf(UIMessagePart.Text("已在后台启动子代理 '${subAgent.name}'，完成后可用 delegate_results 取回结果。"))
+                goal != null -> {
+                    val fullTask = taskWithContext(goal, context)
+                    val result = runner.spawn(genericSubAgent(outputSchema), fullTask, target)
+                    listOf(UIMessagePart.Text(formatResult(result)))
+                }
+                else -> listOf(UIMessagePart.Text("错误：需要 goal 或 tasks 之一"))
             }
         },
     )
@@ -173,12 +173,12 @@ class SubAgentToolFactory(
             } else {
                 buildString {
                     results.forEach { r ->
-                        appendLine("### 后台子代理 ${r.subAgentName}")
+                        appendLine("### 后台子代理")
                         appendLine("任务：${r.task}")
                         if (r.error != null) {
                             appendLine("失败：${r.error}")
                         } else if (r.result != null) {
-                            appendLine(formatResult(r.subAgentName, r.result))
+                            appendLine(formatResult(r.result))
                         }
                         appendLine()
                     }
@@ -188,8 +188,25 @@ class SubAgentToolFactory(
         },
     )
 
-    private fun formatResult(name: String, result: SubAgentResult): String = buildString {
-        appendLine("### 子代理 $name 结果")
+    private fun parseTasks(element: kotlinx.serialization.json.JsonElement?): List<String> {
+        val arr = element as? JsonArray ?: return emptyList()
+        return arr.mapNotNull { item ->
+            when (item) {
+                is JsonPrimitive -> item.contentOrNull?.takeIf { s -> s.isNotBlank() }
+                is JsonObject -> {
+                    val g = (item["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
+                    val c = (item["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
+                    if (g != null) taskWithContext(g, c) else null
+                }
+                else -> null
+            }
+        }
+    }
+
+    private fun taskWithContext(goal: String, context: String?): String =
+        if (context != null) "$goal\n\n## Context\n$context" else goal
+
+    private fun formatResult(result: SubAgentResult): String = buildString {
         appendLine(result.summary)
         if (result.schemaValid == false) {
             appendLine()
@@ -203,8 +220,7 @@ class SubAgentToolFactory(
         tasks.forEachIndexed { i, task ->
             appendLine()
             appendLine("**[${i + 1}] ${task.take(80)}**")
-            val r = results.getOrNull(i)
-            if (r != null) {
+            results.getOrNull(i)?.let { r ->
                 appendLine(r.summary)
                 if (r.schemaValid == false) {
                     appendLine("[schema 校验未通过]")
@@ -213,4 +229,12 @@ class SubAgentToolFactory(
             }
         }
     }.trimEnd()
+
+    companion object {
+        private val GENERIC_SUBAGENT_PROMPT = """
+            你是一个被委派执行单个任务的子代理。你没有主对话的历史，只能看到这次给你的任务。
+            请独立、专注地把任务做完，然后给出简洁的最终结果。
+            如果任务给了 JSON Schema 输出契约，你的最终回复必须只包含符合该 schema 的 JSON 值，不要有多余文字。
+        """.trimIndent()
+    }
 }

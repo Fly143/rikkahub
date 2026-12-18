@@ -4,14 +4,9 @@ import com.google.firebase.Firebase
 import com.google.firebase.analytics.analytics
 import com.google.firebase.crashlytics.crashlytics
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
 import he.rerere.rikkahub.AppScope
 import he.rerere.rikkahub.data.ai.ChatRequestFactory
 import he.rerere.rikkahub.data.ai.tools.ChatToolFactory
-import me.rerere.ai.agent.SubAgent
 import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
@@ -92,123 +87,17 @@ val appModule = module {
         SubAgentRunner(scope = get<AppScope>(), defaultTimeoutSeconds = 120)
     }
 
-    // 子代理工具工厂：内置一组子代理，可通过 SubAgent 注册更多
+    // 子代理工具工厂：对齐 Hermes 的通用 delegate_task
     single {
         SubAgentToolFactory(
             runner = get(),
-            subAgents = listOf(
-                SubAgent(
-                    name = "researcher",
-                    description = "Researches topics and returns concise findings. Use for fact-checking, gathering information, and exploring unfamiliar domains.",
-                    systemPrompt = """
-                        You are a research assistant. Your job is to thoroughly investigate the given task and return a clear, structured summary.
-                        
-                        Rules:
-                        - Work independently — you don't have access to the main conversation context
-                        - Be thorough but concise in your final summary
-                        - Cite sources when you find them via web search
-                        - If you cannot find information, say so explicitly
-                        - Return your findings as a structured summary, not a narrative
-                    """.trimIndent(),
-                    maxSteps = 32,
-                    maxConcurrent = 2,
-                ),
-                SubAgent(
-                    name = "reviewer",
-                    description = "Reviews content for quality, consistency, and issues. Use for proofreading, continuity checking, and quality assessment.",
-                    systemPrompt = """
-                        You are a content reviewer. Your job is to critically evaluate the given content and return structured feedback.
-                        
-                        Rules:
-                        - Work independently — you don't have access to the main conversation context
-                        - Check for: factual errors, logical inconsistencies, style issues, missing information
-                        - Be constructive and specific in your feedback
-                        - Return findings as a structured list: what's good, what needs fixing, and why
-                    """.trimIndent(),
-                    maxSteps = 32,
-                    maxConcurrent = 2,
-                ),
-                SubAgent(
-                    name = "fact_checker",
-                    description = "Verifies factual claims and returns structured results. Use when you need to verify specific facts or claims with confidence levels.",
-                    systemPrompt = """
-                        You are a fact checker. Your job is to verify factual claims and return structured results.
-                        
-                        Rules:
-                        - Work independently — you don't have access to the main conversation context
-                        - Search the web for each claim
-                        - Assess confidence based on source quality and consensus
-                        - Return ONLY a JSON object with this exact structure:
-                          {
-                            "claims": [
-                              {
-                                "claim": "the claim being checked",
-                                "verdict": "true|false|unverifiable",
-                                "confidence": "high|medium|low",
-                                "sources": ["source1", "source2"],
-                                "explanation": "brief explanation"
-                              }
-                            ]
-                          }
-                        - Do NOT include any text outside the JSON object
-                    """.trimIndent(),
-                    maxSteps = 32,
-                    maxConcurrent = 2,
-                    outputSchema = buildJsonObject {
-                        put("type", "object")
-                        putJsonArray("required") {
-                            add("claims")
-                        }
-                        put("properties", buildJsonObject {
-                            put("claims", buildJsonObject {
-                                put("type", "array")
-                                put("items", buildJsonObject {
-                                    put("type", "object")
-                                    putJsonArray("required") {
-                                        add("claim")
-                                        add("verdict")
-                                        add("confidence")
-                                        add("sources")
-                                        add("explanation")
-                                    }
-                                    put("properties", buildJsonObject {
-                                        put("claim", buildJsonObject { put("type", "string") })
-                                        put("verdict", buildJsonObject {
-                                            put("type", "string")
-                                            putJsonArray("enum") {
-                                                add("true")
-                                                add("false")
-                                                add("unverifiable")
-                                            }
-                                        })
-                                        put("confidence", buildJsonObject {
-                                            put("type", "string")
-                                            putJsonArray("enum") {
-                                                add("high")
-                                                add("medium")
-                                                add("low")
-                                            }
-                                        })
-                                        put("sources", buildJsonObject {
-                                            put("type", "array")
-                                            put("items", buildJsonObject { put("type", "string") })
-                                        })
-                                        put("explanation", buildJsonObject { put("type", "string") })
-                                    })
-                                })
-                            })
-                        })
-                    },
-                ),
-            ),
             providerManager = get(),
             resolveModelById = { modelId ->
                 val settings = get<SettingsStore>().settingsFlow.value
-                val found: Pair<Model, ProviderSetting>? = settings.providers
+                settings.providers
                     .asSequence()
                     .flatMap { p -> p.models.asSequence().map { m -> m to p } }
                     .firstOrNull { (m, _) -> m.id.toString() == modelId || m.modelId == modelId }
-                found
             },
         )
     }
