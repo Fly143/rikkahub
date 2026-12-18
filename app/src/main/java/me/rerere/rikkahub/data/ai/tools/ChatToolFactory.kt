@@ -103,7 +103,7 @@ class ChatToolFactory(
 
         // 子代理工具：用 baseTools（不含 delegate 工具）作为子代理的可用工具，防止循环调用
         val allTools = if (subAgentContext != null && subAgentToolFactory != null) {
-            val ctx = subAgentContext.copy(tools = baseTools)
+            val ctx = subAgentContext.copy(target = subAgentContext.target.copy(tools = baseTools))
             baseTools + subAgentToolFactory.createTools(ctx)
         } else {
             baseTools

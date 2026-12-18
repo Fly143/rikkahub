@@ -13,6 +13,9 @@ import he.rerere.rikkahub.data.ai.ChatRequestFactory
 import he.rerere.rikkahub.data.ai.tools.ChatToolFactory
 import me.rerere.ai.agent.SubAgent
 import me.rerere.ai.agent.SubAgentRunner
+import me.rerere.ai.provider.Model
+import me.rerere.ai.provider.ProviderSetting
+import he.rerere.rikkahub.data.datastore.SettingsStore
 import he.rerere.rikkahub.data.ai.tools.SubAgentToolFactory
 import he.rerere.rikkahub.data.ai.tools.local.LocalTools
 import he.rerere.rikkahub.data.event.AppEventBus
@@ -198,7 +201,15 @@ val appModule = module {
                     },
                 ),
             ),
-            modelResolver = null,
+            providerManager = get(),
+            resolveModelById = { modelId ->
+                val settings = get<SettingsStore>().settingsFlow.value
+                val found: Pair<Model, ProviderSetting>? = settings.providers
+                    .asSequence()
+                    .flatMap { p -> p.models.asSequence().map { m -> m to p } }
+                    .firstOrNull { (m, _) -> m.id.toString() == modelId || m.modelId == modelId }
+                found
+            },
         )
     }
 

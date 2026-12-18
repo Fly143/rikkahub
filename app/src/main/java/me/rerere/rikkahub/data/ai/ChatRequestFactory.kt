@@ -18,6 +18,7 @@ import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.provider.ProviderSetting
+import me.rerere.ai.agent.SubAgentTarget
 import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
@@ -125,10 +126,13 @@ class ChatRequestFactory(
                 conversationId = conversation.id,
                 workspaceCwd = conversation.workspaceCwd,
                 subAgentContext = SubAgentToolFactory.Context(
-                    provider = providerInstance,
-                    providerSetting = provider,
-                    model = model,
-                    tools = emptyList(), // will be filled after baseTools are built
+                    target = SubAgentTarget(
+                        provider = providerInstance,
+                        providerSetting = provider,
+                        model = model,
+                        tools = emptyList(), // 生成 baseTools 后由 ChatToolFactory 填入
+                    ),
+                    conversationId = conversation.id.toString(),
                 ),
             ),
         )

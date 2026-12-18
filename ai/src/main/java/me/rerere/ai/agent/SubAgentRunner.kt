@@ -12,31 +12,28 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
-import me.rerere.ai.provider.Provider
-import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 /**
- * 子代理运行器：管理子代理的 spawn、并发控制、超时和结果回收。
+ * 子代理运行器：管理子代理的 spawn、并发控制、超时、批量并行和后台任务。
  *
  * 对齐 Hermes 的子代理设计：
- * - 并发控制：每种子代理类型独立 Semaphore，防止资源耗尽
+ * - 并发控制：每个子代理类型独立 Semaphore
  * - 超时保护：全局默认超时 + 按需覆盖
  * - 上下文隔离：默认不继承主代理历史，可通过 sharedContext 显式传递
- * - 批量 spawn：一次 spawn 多个子代理
+ * - 批量 spawn：一次 spawn 多个子代理，真正并行
+ * - 后台 spawn：fire-and-forget，完成后把结果放进按对话归档的队列，供主代理稍后取回
  * - outputSchema：JSON Schema 约束输出，校验失败自动重试一次
- * - 后台模式：fire-and-forget spawn
+ *
+ * 线程安全：Semaphore 和 ConcurrentHashMap 保证多协程并发下的正确性。
  */
 class SubAgentRunner(
     private val scope: CoroutineScope,
@@ -47,23 +44,29 @@ class SubAgentRunner(
     private val jobs = ConcurrentHashMap<String, Job>()
     private val activeCounts = ConcurrentHashMap<String, Int>()
 
-    private fun semaphoreFor(subAgent: SubAgent): Semaphore {
-        return semaphores.getOrPut(subAgent.name) {
-            Semaphore(subAgent.maxConcurrent)
-        }
-    }
+    /** conversationId -> 已完成的后台结果队列 */
+    private val backgroundResults = ConcurrentHashMap<String, MutableList<BackgroundResult>>()
 
+    private fun semaphoreFor(subAgent: SubAgent): Semaphore =
+        semaphores.getOrPut(subAgent.name) { Semaphore(subAgent.maxConcurrent) }
+
+    /** 后台子代理的完成结果 */
+    data class BackgroundResult(
+        val subAgentName: String,
+        val task: String,
+        val result: SubAgentResult?,
+        val error: String?,
+    )
+
+    /**
+     * Spawn 一个子代理，返回结构化 [SubAgentResult]。
+     */
     suspend fun spawn(
         subAgent: SubAgent,
         task: String,
-        fallbackProvider: Provider<ProviderSetting>,
-        fallbackProviderSetting: ProviderSetting,
-        fallbackModel: Model,
-        fallbackTools: List<Tool>,
-        fallbackMaxSteps: Int = 256,
+        target: SubAgentTarget,
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
-        modelResolver: ((String) -> Model)? = null,
         onProgress: ((String) -> Unit)? = null,
     ): SubAgentResult {
         val callId = Uuid.random().toString()
@@ -72,72 +75,59 @@ class SubAgentRunner(
 
         val job = scope.async {
             semaphore.withPermit {
-                runSubAgent(
-                    callId = callId,
-                    subAgent = subAgent,
-                    task = task,
-                    fallbackProvider = fallbackProvider,
-                    fallbackProviderSetting = fallbackProviderSetting,
-                    fallbackModel = fallbackModel,
-                    fallbackTools = fallbackTools,
-                    fallbackMaxSteps = fallbackMaxSteps,
-                    sharedContext = sharedContext,
-                    modelResolver = modelResolver,
-                    onProgress = onProgress,
-                )
+                runSubAgent(subAgent, task, target, sharedContext, onProgress)
             }
         }
         jobs[callId] = job
         try {
-            val result = withTimeout(timeout.seconds) { job.await() }
-            return result
+            return withTimeout(timeout.seconds) { job.await() }
         } finally {
             jobs.remove(callId)
-            activeCounts.compute(subAgent.name) { _, count -> maxOf(0, (count ?: 1) - 1) }
         }
     }
 
-    fun spawnBackground(
+    /**
+     * 批量 spawn：一次提交多个任务，真正并行执行，按输入顺序返回结果。
+     */
+    suspend fun spawnBatch(
         subAgent: SubAgent,
-        task: String,
-        fallbackProvider: Provider<ProviderSetting>,
-        fallbackProviderSetting: ProviderSetting,
-        fallbackModel: Model,
-        fallbackTools: List<Tool>,
-        fallbackMaxSteps: Int = 256,
+        tasks: List<String>,
+        target: SubAgentTarget,
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
-        modelResolver: ((String) -> Model)? = null,
-        onComplete: (SubAgentResult) -> Unit,
-        onError: (Throwable) -> Unit = {},
-        onProgress: ((String) -> Unit)? = null,
-    ): Job {
+    ): List<SubAgentResult> = tasks.map { task ->
+        scope.async { spawn(subAgent, task, target, sharedContext, timeoutSeconds) }
+    }.map { it.await() }
+
+    /**
+     * 后台 spawn：立即返回，不阻塞主代理。完成后把结果放进 [conversationId] 对应的队列，
+     * 主代理稍后通过 [takeBackgroundResults] 取回。
+     */
+    fun spawnBackground(
+        conversationId: String,
+        subAgent: SubAgent,
+        task: String,
+        target: SubAgentTarget,
+        sharedContext: String? = null,
+        timeoutSeconds: Long? = null,
+    ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
         val timeout = timeoutSeconds ?: defaultTimeoutSeconds
 
         val job = scope.async {
             semaphore.withPermit {
-                try {
+                val record = try {
                     val result = withTimeout(timeout.seconds) {
-                        runSubAgent(
-                            callId = callId,
-                            subAgent = subAgent,
-                            task = task,
-                            fallbackProvider = fallbackProvider,
-                            fallbackProviderSetting = fallbackProviderSetting,
-                            fallbackModel = fallbackModel,
-                            fallbackTools = fallbackTools,
-                            fallbackMaxSteps = fallbackMaxSteps,
-                            sharedContext = sharedContext,
-                            modelResolver = modelResolver,
-                            onProgress = onProgress,
-                        )
+                        runSubAgent(subAgent, task, target, sharedContext, null)
                     }
-                    onComplete(result)
+                    BackgroundResult(subAgent.name, task, result, null)
                 } catch (e: Throwable) {
-                    onError(e)
+                    BackgroundResult(subAgent.name, task, null, e.message ?: e.javaClass.simpleName)
                 }
+                backgroundResults.computeIfAbsent(conversationId) {
+                    Collections.synchronizedList(mutableListOf<BackgroundResult>())
+                }.add(record)
             }
         }
         jobs[callId] = job
@@ -146,39 +136,19 @@ class SubAgentRunner(
                 job.await()
             } finally {
                 jobs.remove(callId)
-                activeCounts.compute(subAgent.name) { _, count -> maxOf(0, (count ?: 1) - 1) }
             }
         }
-        return job
     }
 
-    suspend fun spawnBatch(
-        subAgent: SubAgent,
-        tasks: List<String>,
-        fallbackProvider: Provider<ProviderSetting>,
-        fallbackProviderSetting: ProviderSetting,
-        fallbackModel: Model,
-        fallbackTools: List<Tool>,
-        fallbackMaxSteps: Int = 256,
-        sharedContext: String? = null,
-        timeoutSeconds: Long? = null,
-        modelResolver: ((String) -> Model)? = null,
-    ): List<SubAgentResult> = tasks.map { task ->
-        scope.async {
-            spawn(
-                subAgent = subAgent,
-                task = task,
-                fallbackProvider = fallbackProvider,
-                fallbackProviderSetting = fallbackProviderSetting,
-                fallbackModel = fallbackModel,
-                fallbackTools = fallbackTools,
-                fallbackMaxSteps = fallbackMaxSteps,
-                sharedContext = sharedContext,
-                timeoutSeconds = timeoutSeconds,
-                modelResolver = modelResolver,
-            )
+    /** 取走并清空指定对话已完成的后台结果 */
+    fun takeBackgroundResults(conversationId: String): List<BackgroundResult> {
+        val list = backgroundResults.remove(conversationId) ?: return emptyList()
+        return synchronized(list) {
+            val copy = list.toList()
+            list.clear()
+            copy
         }
-    }.map { it.await() }
+    }
 
     fun cancel(name: String) {
         jobs.entries.filter { it.key.startsWith(name) }.forEach { it.value.cancel() }
@@ -190,33 +160,19 @@ class SubAgentRunner(
 
     fun activeCount(name: String): Int = activeCounts[name] ?: 0
 
-    fun availablePermits(name: String): Int {
-        val sem = semaphores[name] ?: return 0
-        return sem.availablePermits
-    }
+    fun availablePermits(name: String): Int = semaphores[name]?.availablePermits ?: 0
 
     private suspend fun runSubAgent(
-        callId: String,
         subAgent: SubAgent,
         task: String,
-        fallbackProvider: Provider<ProviderSetting>,
-        fallbackProviderSetting: ProviderSetting,
-        fallbackModel: Model,
-        fallbackTools: List<Tool>,
-        fallbackMaxSteps: Int,
+        target: SubAgentTarget,
         sharedContext: String?,
-        modelResolver: ((String) -> Model)?,
         onProgress: ((String) -> Unit)?,
     ): SubAgentResult {
-        activeCounts.compute(subAgent.name) { _, count -> (count ?: 0) + 1 }
+        activeCounts.compute(subAgent.name) { _, c -> (c ?: 0) + 1 }
         try {
-            val model = if (subAgent.modelId != null && modelResolver != null) {
-                modelResolver.invoke(subAgent.modelId)
-            } else {
-                fallbackModel
-            }
-            val tools = subAgent.tools.ifEmpty { fallbackTools }
-            val maxSteps = subAgent.maxSteps.coerceAtMost(fallbackMaxSteps)
+            val tools = subAgent.tools.ifEmpty { target.tools }
+            val maxSteps = subAgent.maxSteps.coerceAtMost(target.maxSteps)
 
             val taskMessage = if (!sharedContext.isNullOrBlank()) {
                 "$task\n\n## Context\n$sharedContext"
@@ -224,60 +180,29 @@ class SubAgentRunner(
                 task
             }
 
-            val firstResult = executeSubAgentTurn(
-                subAgent = subAgent,
-                model = model,
-                task = taskMessage,
-                fallbackProvider = fallbackProvider,
-                fallbackProviderSetting = fallbackProviderSetting,
-                tools = tools,
-                maxSteps = maxSteps,
-                onProgress = onProgress,
-            )
+            val firstResult = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress)
 
             val schema = subAgent.outputSchema
-            if (schema == null) {
-                return SubAgentResult(
-                    summary = firstResult,
-                    schemaValid = null,
-                    schemaErrors = null,
-                )
-            }
+                ?: return SubAgentResult(firstResult, null, null)
 
             val validation = validateSchema(firstResult, schema)
             if (validation.isValid) {
-                return SubAgentResult(
-                    summary = firstResult,
-                    schemaValid = true,
-                    schemaErrors = null,
-                )
+                return SubAgentResult(firstResult, true, null)
             }
 
             val retryTask = buildString {
                 append(taskMessage)
                 appendLine()
                 appendLine("## Output Contract")
-                append("Your FINAL response must be ONLY the JSON value that validates against this JSON Schema:")
+                appendLine("Your FINAL response must be ONLY the JSON value that validates against this JSON Schema:")
                 appendLine("```json")
-                append(json.encodeToString(schema))
+                append(json.encodeToString(JsonObject.serializer(), schema))
                 appendLine("```")
                 appendLine()
                 appendLine("Previous attempt failed validation:")
-                appendLine("/validation_errors")
                 appendLine(validation.errors ?: "Unknown error")
-                appendLine("/validation_errors")
             }
-            val retryResult = executeSubAgentTurn(
-                subAgent = subAgent,
-                model = model,
-                task = retryTask,
-                fallbackProvider = fallbackProvider,
-                fallbackProviderSetting = fallbackProviderSetting,
-                tools = tools,
-                maxSteps = maxSteps,
-                onProgress = onProgress,
-            )
-
+            val retryResult = executeTurn(subAgent, target, retryTask, tools, maxSteps, onProgress)
             val retryValidation = validateSchema(retryResult, schema)
             return SubAgentResult(
                 summary = retryResult,
@@ -285,35 +210,28 @@ class SubAgentRunner(
                 schemaErrors = if (retryValidation.isValid) null else retryValidation.errors,
             )
         } finally {
-            activeCounts.compute(subAgent.name) { _, count -> maxOf(0, (count ?: 1) - 1) }
+            activeCounts.compute(subAgent.name) { _, c -> maxOf(0, (c ?: 1) - 1) }
         }
     }
 
-    private suspend fun executeSubAgentTurn(
+    private suspend fun executeTurn(
         subAgent: SubAgent,
-        model: Model,
+        target: SubAgentTarget,
         task: String,
-        fallbackProvider: Provider<ProviderSetting>,
-        fallbackProviderSetting: ProviderSetting,
         tools: List<Tool>,
         maxSteps: Int,
         onProgress: ((String) -> Unit)?,
     ): String {
         val userMessage = UIMessage.user(task)
         val request = AgentRequest(
-            provider = fallbackProvider,
-            providerSetting = fallbackProviderSetting,
+            provider = target.provider,
+            providerSetting = target.providerSetting,
             messages = listOf(userMessage),
             tools = tools,
             stream = false,
             maxSteps = maxSteps,
         )
-        val hooks = SubAgentHooks(
-            subAgent = subAgent,
-            model = model,
-            tools = tools,
-            onProgress = onProgress,
-        )
+        val hooks = SubAgentHooks(subAgent, target.model, tools, onProgress)
         val result = StringBuilder()
         runAgent(request, hooks).collect { event ->
             when (event) {
@@ -337,15 +255,11 @@ class SubAgentRunner(
             isValid = false,
             errors = "Output is not valid JSON. Expected JSON matching schema.",
         )
-
         return try {
             val jsonElement = json.parseToJsonElement(jsonText)
             validateAgainstSchema(jsonElement, schema)
         } catch (e: Exception) {
-            SchemaValidation(
-                isValid = false,
-                errors = "JSON parse error: ${e.message}",
-            )
+            SchemaValidation(isValid = false, errors = "JSON parse error: ${e.message}")
         }
     }
 
@@ -356,9 +270,7 @@ class SubAgentRunner(
             if (end >= 0) return trimmed.substring(0, end + 1)
         }
         val fenceMatch = Regex("```(?:json)?\\s*\\n?([\\s\\S]*?)```").find(output)
-        if (fenceMatch != null) {
-            return fenceMatch.groupValues[1].trim()
-        }
+        if (fenceMatch != null) return fenceMatch.groupValues[1].trim()
         val objStart = trimmed.indexOf('{')
         if (objStart >= 0) {
             val end = findJsonEnd(trimmed, objStart)
@@ -417,8 +329,8 @@ class SubAgentRunner(
                     val content = element.content
                     when {
                         content == "true" || content == "false" -> "boolean"
-                        content.toLongOrNull() != null -> "number"
                         content == "null" -> "null"
+                        content.toLongOrNull() != null -> "number"
                         else -> "string"
                     }
                 }
@@ -437,7 +349,6 @@ class SubAgentRunner(
                 return SchemaValidation(false, "Missing required fields: ${missing.joinToString()}")
             }
         }
-
         return SchemaValidation(true, null)
     }
 
@@ -472,10 +383,7 @@ class SubAgentRunner(
             }
             return StepRequest(
                 messages = requestMessages,
-                params = TextGenerationParams(
-                    model = model,
-                    tools = tools,
-                ),
+                params = TextGenerationParams(model = model, tools = tools),
             )
         }
 
