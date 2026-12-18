@@ -81,6 +81,7 @@ class SubAgentRunner(
         timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onProgress: ((String) -> Unit)? = null,
+        onMessage: ((UIMessage) -> Unit)? = null,
     ): SubAgentResult {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
@@ -88,7 +89,7 @@ class SubAgentRunner(
 
         val job = scope.async {
             semaphore.withPermit {
-                runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress)
+                runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress, onMessage)
             }
         }
         jobs[callId] = job
@@ -109,8 +110,9 @@ class SubAgentRunner(
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
+        onMessage: ((UIMessage) -> Unit)? = null,
     ): List<SubAgentResult> = tasks.map { task ->
-        scope.async { spawn(subAgent, task, target, sharedContext, timeoutSeconds, onApproval) }
+        scope.async { spawn(subAgent, task, target, sharedContext, timeoutSeconds, onApproval, null, onMessage) }
     }.map { it.await() }
 
     /**
@@ -125,6 +127,7 @@ class SubAgentRunner(
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
+        onMessage: ((UIMessage) -> Unit)? = null,
     ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
@@ -134,7 +137,7 @@ class SubAgentRunner(
             semaphore.withPermit {
                 val record = try {
                     val result = withTimeout(timeout.seconds) {
-                        runSubAgent(subAgent, task, target, sharedContext, onApproval, null)
+                        runSubAgent(subAgent, task, target, sharedContext, onApproval, null, onMessage)
                     }
                     BackgroundResult(subAgent.name, task, result, null)
                 } catch (e: Throwable) {
@@ -198,6 +201,7 @@ class SubAgentRunner(
         sharedContext: String?,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)?,
         onProgress: ((String) -> Unit)?,
+        onMessage: ((UIMessage) -> Unit)?,
     ): SubAgentResult {
         activeCounts.compute(subAgent.name) { _, c -> (c ?: 0) + 1 }
         try {
@@ -230,7 +234,7 @@ class SubAgentRunner(
                 task
             }
 
-            val firstResult = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress)
+            val firstResult = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
 
             val schema = subAgent.outputSchema
                 ?: return SubAgentResult(firstResult, null, null)
@@ -252,7 +256,7 @@ class SubAgentRunner(
                 appendLine("Previous attempt failed validation:")
                 appendLine(validation.errors ?: "Unknown error")
             }
-            val retryResult = executeTurn(subAgent, target, retryTask, tools, maxSteps, onProgress)
+            val retryResult = executeTurn(subAgent, target, retryTask, tools, maxSteps, onProgress, onMessage)
             val retryValidation = validateSchema(retryResult, schema)
             return SubAgentResult(
                 summary = retryResult,
@@ -271,6 +275,7 @@ class SubAgentRunner(
         tools: List<Tool>,
         maxSteps: Int,
         onProgress: ((String) -> Unit)?,
+        onMessage: ((UIMessage) -> Unit)?,
     ): String {
         val userMessage = UIMessage.user(task)
         val request = AgentRequest(
@@ -287,6 +292,7 @@ class SubAgentRunner(
         runAgent(request, hooks).collect { event ->
             when (event) {
                 is AgentEvent.MessageUpdated -> {
+                    onMessage?.invoke(event.message)
                     val text = event.message.toText()
                     if (text.isNotBlank()) {
                         result.clear()
