@@ -24,9 +24,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
@@ -153,6 +155,7 @@ import he.rerere.rikkahub.utils.openUsageAccessSettings
 import okhttp3.OkHttpClient
 import org.koin.android.ext.android.inject
 import org.koin.compose.koinInject
+import he.rerere.rikkahub.data.ai.SubAgentApprovalBroker
 import kotlin.uuid.Uuid
 
 private const val TAG = "RouteActivity"
@@ -224,6 +227,7 @@ class RouteActivity : ComponentActivity() {
                         .build()
                 }
                 AppRoutes()
+                SubAgentApprovalDialog()
             }
         }
     }
@@ -895,4 +899,29 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object Stats : Screen
+}
+
+/**
+ * 子代理审批弹窗：子代理执行需审批的工具时在此等待用户决定（对齐 Hermes 的子代理审批）。
+ */
+@Composable
+private fun SubAgentApprovalDialog() {
+    val broker = koinInject<SubAgentApprovalBroker>()
+    val requests by broker.requests.collectAsStateWithLifecycle()
+    val req = requests.firstOrNull()
+    if (req != null) {
+        AlertDialog(
+            onDismissRequest = { broker.resolve(req.id, false) },
+            title = { Text("子代理请求执行工具") },
+            text = {
+                Text("工具：${req.toolName}\n\n参数：\n${req.input.take(800)}")
+            },
+            confirmButton = {
+                TextButton(onClick = { broker.resolve(req.id, true) }) { Text("允许") }
+            },
+            dismissButton = {
+                TextButton(onClick = { broker.resolve(req.id, false) }) { Text("拒绝") }
+            },
+        )
+    }
 }

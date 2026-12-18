@@ -6,6 +6,7 @@ import com.google.firebase.crashlytics.crashlytics
 import kotlinx.serialization.json.Json
 import he.rerere.rikkahub.AppScope
 import he.rerere.rikkahub.data.ai.ChatRequestFactory
+import he.rerere.rikkahub.data.ai.SubAgentApprovalBroker
 import he.rerere.rikkahub.data.ai.tools.ChatToolFactory
 import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.provider.Model
@@ -87,6 +88,9 @@ val appModule = module {
         SubAgentRunner(scope = get<AppScope>(), defaultTimeoutSeconds = 120)
     }
 
+    // 子代理审批中介：UI 观察它弹窗，子代理执行需审批工具时在此挂起等待用户决定
+    single { SubAgentApprovalBroker() }
+
     // 子代理工具工厂：对齐 Hermes 的通用 delegate_task
     single {
         SubAgentToolFactory(
@@ -99,6 +103,7 @@ val appModule = module {
                     .flatMap { p -> p.models.asSequence().map { m -> m to p } }
                     .firstOrNull { (m, _) -> m.id.toString() == modelId || m.modelId == modelId }
             },
+            approvalBroker = get(),
         )
     }
 

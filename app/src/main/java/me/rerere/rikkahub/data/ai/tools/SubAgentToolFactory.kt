@@ -17,6 +17,7 @@ import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.UIMessagePart
+import he.rerere.rikkahub.data.ai.SubAgentApprovalBroker
 
 /**
  * 子代理工具工厂，对齐 Hermes 的 delegate_task 模型：**一个通用 `delegate_task`**，
@@ -34,6 +35,7 @@ class SubAgentToolFactory(
     private val providerManager: ProviderManager,
     /** 根据 modelId 解析出 (Model, ProviderSetting)；为 null 或解析不到时复用主代理模型 */
     private val resolveModelById: ((String) -> Pair<Model, ProviderSetting>?)? = null,
+    private val approvalBroker: SubAgentApprovalBroker? = null,
     private val defaultMaxConcurrent: Int = 10,
     private val defaultMaxSteps: Int = 64,
 ) {
@@ -69,6 +71,11 @@ class SubAgentToolFactory(
             providerSetting = providerSetting,
             model = model,
         )
+    }
+
+    private fun approvalHandler(ctx: Context): (suspend (String, String) -> Boolean)? {
+        val broker = approvalBroker ?: return null
+        return { toolName, input -> broker.request(ctx.conversationId, toolName, input) }
     }
 
     private fun createDelegateTaskTool(ctx: Context): Tool = Tool(
@@ -139,7 +146,7 @@ class SubAgentToolFactory(
             when {
                 taskList.isNotEmpty() -> {
                     val subAgent = genericSubAgent(null)
-                    val results = runner.spawnBatch(subAgent, taskList, target)
+                    val results = runner.spawnBatch(subAgent, taskList, target, onApproval = approvalHandler(ctx))
                     listOf(UIMessagePart.Text(formatBatch(taskList, results)))
                 }
                 goal != null && background == true -> {
@@ -149,12 +156,13 @@ class SubAgentToolFactory(
                         subAgent = genericSubAgent(outputSchema),
                         task = fullTask,
                         target = target,
+                        onApproval = approvalHandler(ctx),
                     )
                     listOf(UIMessagePart.Text("已在后台启动子代理，完成后可用 delegate_results 取回结果。"))
                 }
                 goal != null -> {
                     val fullTask = taskWithContext(goal, context)
-                    val result = runner.spawn(genericSubAgent(outputSchema), fullTask, target)
+                    val result = runner.spawn(genericSubAgent(outputSchema), fullTask, target, onApproval = approvalHandler(ctx))
                     listOf(UIMessagePart.Text(formatResult(result)))
                 }
                 else -> listOf(UIMessagePart.Text("错误：需要 goal 或 tasks 之一"))

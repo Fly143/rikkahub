@@ -79,6 +79,7 @@ class SubAgentRunner(
         target: SubAgentTarget,
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
+        onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onProgress: ((String) -> Unit)? = null,
     ): SubAgentResult {
         val callId = Uuid.random().toString()
@@ -87,7 +88,7 @@ class SubAgentRunner(
 
         val job = scope.async {
             semaphore.withPermit {
-                runSubAgent(subAgent, task, target, sharedContext, onProgress)
+                runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress)
             }
         }
         jobs[callId] = job
@@ -107,8 +108,9 @@ class SubAgentRunner(
         target: SubAgentTarget,
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
+        onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
     ): List<SubAgentResult> = tasks.map { task ->
-        scope.async { spawn(subAgent, task, target, sharedContext, timeoutSeconds) }
+        scope.async { spawn(subAgent, task, target, sharedContext, timeoutSeconds, onApproval) }
     }.map { it.await() }
 
     /**
@@ -122,6 +124,7 @@ class SubAgentRunner(
         target: SubAgentTarget,
         sharedContext: String? = null,
         timeoutSeconds: Long? = null,
+        onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
     ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
@@ -131,7 +134,7 @@ class SubAgentRunner(
             semaphore.withPermit {
                 val record = try {
                     val result = withTimeout(timeout.seconds) {
-                        runSubAgent(subAgent, task, target, sharedContext, null)
+                        runSubAgent(subAgent, task, target, sharedContext, onApproval, null)
                     }
                     BackgroundResult(subAgent.name, task, result, null)
                 } catch (e: Throwable) {
@@ -193,14 +196,32 @@ class SubAgentRunner(
         task: String,
         target: SubAgentTarget,
         sharedContext: String?,
+        onApproval: (suspend (toolName: String, input: String) -> Boolean)?,
         onProgress: ((String) -> Unit)?,
     ): SubAgentResult {
         activeCounts.compute(subAgent.name) { _, c -> (c ?: 0) + 1 }
         try {
-            // 子代理在自己的上下文里独立执行工具：这里把工具标记为无需审批直接执行，
-            // 否则需要审批的工具会停在审批前、把活冒泡回主代理，等于子代理没干活、隔离也失效。
-            // 主代理自己的工具调用仍走正常审批，不受影响。
-            val tools = (subAgent.tools.ifEmpty { target.tools }).map { it.copy(needsApproval = { false }) }
+            // 子代理在自己的上下文里执行工具。需审批的工具在执行前通过 onApproval 请求用户批准
+            // （对齐 Hermes 的子代理审批弹窗）；未提供审批通道时一律拒绝，绝不自动执行危险工具。
+            val rawTools = subAgent.tools.ifEmpty { target.tools }
+            val tools = rawTools.map { tool ->
+                tool.copy(
+                    needsApproval = { false }, // 由下面的 execute 自行判断，避免 AgentLoop 停在 Pending
+                    execute = { input ->
+                        val needs = runCatching { tool.needsApproval(input) }.getOrDefault(false)
+                        if (!needs) {
+                            tool.execute(input)
+                        } else {
+                            val approved = onApproval?.invoke(tool.name, input.toString()) ?: false
+                            if (approved) {
+                                tool.execute(input)
+                            } else {
+                                listOf(UIMessagePart.Text("工具 `${tool.name}` 需要用户审批，未获批准，已跳过。"))
+                            }
+                        }
+                    },
+                )
+            }
             val maxSteps = subAgent.maxSteps.coerceAtMost(target.maxSteps)
 
             val taskMessage = if (!sharedContext.isNullOrBlank()) {
