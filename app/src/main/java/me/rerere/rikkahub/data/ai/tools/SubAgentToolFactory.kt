@@ -34,7 +34,7 @@ class SubAgentToolFactory(
     private val providerManager: ProviderManager,
     /** 根据 modelId 解析出 (Model, ProviderSetting)；为 null 或解析不到时复用主代理模型 */
     private val resolveModelById: ((String) -> Pair<Model, ProviderSetting>?)? = null,
-    private val defaultMaxConcurrent: Int = 4,
+    private val defaultMaxConcurrent: Int = 10,
     private val defaultMaxSteps: Int = 64,
 ) {
     /** 运行时上下文：主代理默认 target（工具列表由 ChatToolFactory 填好）+ 当前对话 id */

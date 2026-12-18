@@ -19,6 +19,7 @@ import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
@@ -46,6 +47,17 @@ class SubAgentRunner(
 
     /** conversationId -> 已完成的后台结果队列 */
     private val backgroundResults = ConcurrentHashMap<String, MutableList<BackgroundResult>>()
+
+    /**
+     * 后台结果投递回调：设置后，后台子代理完成后会以 (conversationId, 文本) 回调，
+     * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
+     * 未设置时退回内存队列，由 delegate_results 工具取回。
+     */
+    private val backgroundSink = AtomicReference<((String, String) -> Unit)?>(null)
+
+    fun setBackgroundSink(sink: ((conversationId: String, text: String) -> Unit)?) {
+        backgroundSink.set(sink)
+    }
 
     private fun semaphoreFor(subAgent: SubAgent): Semaphore =
         semaphores.getOrPut(subAgent.name) { Semaphore(subAgent.maxConcurrent) }
@@ -125,9 +137,23 @@ class SubAgentRunner(
                 } catch (e: Throwable) {
                     BackgroundResult(subAgent.name, task, null, e.message ?: e.javaClass.simpleName)
                 }
-                backgroundResults.computeIfAbsent(conversationId) {
-                    Collections.synchronizedList(mutableListOf<BackgroundResult>())
-                }.add(record)
+                val sink = backgroundSink.get()
+                if (sink != null) {
+                    val notice = buildString {
+                        appendLine("【后台子代理完成】")
+                        appendLine("任务：$task")
+                        if (record.error != null) {
+                            append("失败：${record.error}")
+                        } else {
+                            append("结果：${record.result?.summary ?: ""}")
+                        }
+                    }
+                    runCatching { sink.invoke(conversationId, notice) }
+                } else {
+                    backgroundResults.computeIfAbsent(conversationId) {
+                        Collections.synchronizedList(mutableListOf<BackgroundResult>())
+                    }.add(record)
+                }
             }
         }
         jobs[callId] = job

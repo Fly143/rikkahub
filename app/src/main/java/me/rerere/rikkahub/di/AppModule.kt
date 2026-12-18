@@ -208,4 +208,24 @@ val appModule = module {
             filesManager = get()
         )
     }
+
+    // 后台子代理结果自动回投：完成后作为一条新消息投回对话并触发主代理继续（对齐 Hermes）
+    single(createdAtStart = true) {
+        val runner = get<SubAgentRunner>()
+        runner.setBackgroundSink { conversationId, text ->
+            runCatching {
+                val chatService = get<ChatService>()
+                chatService.sendMessage(
+                    conversationId = kotlin.uuid.Uuid.parse(conversationId),
+                    content = listOf(me.rerere.ai.ui.UIMessagePart.Text(text)),
+                    answer = true,
+                )
+            }.onFailure {
+                android.util.Log.w("SubAgent", "deliver background result failed", it)
+            }
+        }
+        BackgroundWiring
+    }
 }
+
+private object BackgroundWiring
