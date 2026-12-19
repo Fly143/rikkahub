@@ -91,6 +91,7 @@ class SubAgentToolFactory(
     private fun createDelegateTaskTool(ctx: Context): Tool = Tool(
         name = "delegate_task",
         description = "把一个自包含的任务委派给一个在独立上下文中运行的子代理。默认后台执行：立即返回，主代理可继续对话，完成后结果会自动发到本对话。" +
+            "返回后立即结束本轮，不要轮询 delegate_results。" +
             "可传 goal 单个任务，或 tasks 数组并行跑多个；子代理看不到你的对话历史。",
         systemPrompt = { _, _ ->
             buildString {
@@ -199,7 +200,7 @@ class SubAgentToolFactory(
                             onMessage = { msg -> onMessage("$runKey#$i", msg) },
                         )
                     }
-                    listOf(UIMessagePart.Text("已派出 ${taskList.size} 个后台子代理，完成后结果会自动发到本对话。"))
+                    listOf(UIMessagePart.Text("已派出 ${taskList.size} 个后台子代理。本轮到此结束即可，不要轮询；结果完成后会自动发到本对话。"))
                 }
                 !wait && goal != null -> {
                     val fullTask = taskWithContext(goal, context)
@@ -213,7 +214,7 @@ class SubAgentToolFactory(
                         inputJson = obj.toString(),
                         toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
                     )
-                    listOf(UIMessagePart.Text("已在后台派出子代理，完成后结果会自动发到本对话（也可用 delegate_results 主动查）。"))
+                    listOf(UIMessagePart.Text("已在后台派出子代理。本轮到此结束即可，不要轮询 delegate_results；结果完成后会自动发到本对话。"))
                 }
                 // wait=true：同步等结果，返回时把工作流快照写进 metadata
                 taskList.isNotEmpty() -> {
@@ -259,7 +260,7 @@ class SubAgentToolFactory(
             val pending = runner.pendingBackgroundCount(ctx.conversationId)
             val text = when {
                 results.isEmpty() && pending > 0 ->
-                    "后台子代理仍在运行（${pending} 个任务未完成）。完成后会自动把结果发送到本对话，无需反复轮询。"
+                    "后台子代理仍在运行（${pending} 个任务未完成）。不要再轮询了，结果完成后会自动发送到本对话。"
                 results.isEmpty() -> "当前没有后台子代理任务。"
                 else -> buildString {
                     results.forEach { r ->

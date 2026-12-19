@@ -308,6 +308,8 @@ class SubAgentRunner(
             tools = tools,
             stream = true,
             maxSteps = maxSteps,
+            // 子代理也要能扛住网络抖动，别一断就整单失败
+            retry = RetryPolicy.NETWORK,
         )
         val hooks = SubAgentHooks(subAgent, target.model, tools, onProgress)
         val result = StringBuilder()
