@@ -1,16 +1,7 @@
 name: Daily Build
 
 on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
-  # 每天 UTC 09:00、18:00 触发（北京时间 17:00、次日 02:00）
-  schedule:
-    - cron: '0 9,18 * * *'
-  # 也支持手动触发
+  # 仅手动触发（避免自动构建被 GitHub 判为滥用导致 Actions 被封）
   workflow_dispatch:
 
 jobs:
