@@ -133,6 +133,10 @@ class SubAgentToolFactory(
                         put("type", "boolean")
                         put("description", "为 true 时后台执行并立即返回，之后用 delegate_results 取回（仅单任务）。")
                     })
+                    put("timeout", buildJsonObject {
+                        put("type", "number")
+                        put("description", "可选，子代理最长运行秒数，默认 600（10 分钟）。")
+                    })
                 }
             )
         },
@@ -141,6 +145,7 @@ class SubAgentToolFactory(
             val modelId = (obj["model"] as? JsonPrimitive)?.contentOrNull
             val target = resolveTarget(modelId, ctx)
             val background = (obj["background"] as? JsonPrimitive)?.contentOrNull?.toBoolean()
+            val timeoutSec = (obj["timeout"] as? JsonPrimitive)?.contentOrNull?.toLongOrNull()
             val outputSchema = obj["output_schema"] as? JsonObject
             val context = (obj["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
             val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
@@ -160,6 +165,7 @@ class SubAgentToolFactory(
                                     subAgent = subAgent,
                                     task = t,
                                     target = target,
+                                    timeoutSeconds = timeoutSec,
                                     onApproval = onApproval,
                                     onMessage = { msg -> SubAgentRunStore.update("$runKey#$i", msg) },
                                 )
@@ -175,6 +181,7 @@ class SubAgentToolFactory(
                         subAgent = genericSubAgent(outputSchema),
                         task = fullTask,
                         target = target,
+                        timeoutSeconds = timeoutSec,
                         onApproval = approvalHandler(ctx),
                         onMessage = { msg -> SubAgentRunStore.update(runKey, msg) },
                     )
@@ -186,6 +193,7 @@ class SubAgentToolFactory(
                         subAgent = genericSubAgent(outputSchema),
                         task = fullTask,
                         target = target,
+                        timeoutSeconds = timeoutSec,
                         onApproval = approvalHandler(ctx),
                         onMessage = { msg -> SubAgentRunStore.update(runKey, msg) },
                     )

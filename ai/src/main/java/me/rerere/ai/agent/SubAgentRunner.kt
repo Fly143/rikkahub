@@ -41,7 +41,7 @@ import kotlin.uuid.Uuid
  */
 class SubAgentRunner(
     private val scope: CoroutineScope,
-    private val defaultTimeoutSeconds: Long = 120,
+    private val defaultTimeoutSeconds: Long = 600,
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
     private val semaphores = ConcurrentHashMap<String, Semaphore>()
