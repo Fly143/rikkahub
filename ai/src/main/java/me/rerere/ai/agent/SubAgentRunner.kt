@@ -131,10 +131,14 @@ class SubAgentRunner(
 
         val job = scope.async {
             semaphore.withPermit {
-                // 收集子代理过程，后台结束时把"工作流摘要"一起回投，结束后也能看到它干了什么
+                // 收集子代理过程，后台结束时把"工作流摘要"一起回投，结束后也能看到它干了什么。
+                // 流式输出时同一个 message 会更新很多次，必须按 id 去重，否则会攒出几千条。
                 val collected = java.util.Collections.synchronizedList(mutableListOf<UIMessage>())
                 val wrappedOnMessage: ((UIMessage) -> Unit)? = { msg ->
-                    synchronized(collected) { collected.add(msg) }
+                    synchronized(collected) {
+                        val idx = collected.indexOfFirst { it.id == msg.id }
+                        if (idx >= 0) collected[idx] = msg else collected.add(msg)
+                    }
                     onMessage?.invoke(msg)
                 }
                 val record = try {
@@ -155,14 +159,15 @@ class SubAgentRunner(
                         }
                         val steps = synchronized(collected) { collected.toList() }
                         if (steps.isNotEmpty()) {
-                            val tools = steps.flatMap { m -> m.parts.filterIsInstance<UIMessagePart.Tool>() }
                             appendLine()
                             appendLine("工作流（共 ${steps.size} 步）：")
-                            steps.forEachIndexed { i, m ->
+                            steps.take(40).forEachIndexed { i, m ->
                                 val toolNames = m.parts.filterIsInstance<UIMessagePart.Tool>().map { it.toolName }
                                 val text = m.parts.filterIsInstance<UIMessagePart.Text>().joinToString(" ") { it.text }.take(120)
-                                appendLine("${i + 1}. ${if (toolNames.isEmpty()) text.ifBlank { "（无内容）" } else toolNames.joinToString("、")}")
+                                val line = if (toolNames.isEmpty()) text.ifBlank { "（思考）" } else toolNames.joinToString("、")
+                                if (line.isNotBlank()) appendLine("${i + 1}. $line")
                             }
+                            if (steps.size > 40) appendLine("… 其余 ${steps.size - 40} 步省略")
                         }
                     }
                     val snapshotJson = synchronized(collected) {
