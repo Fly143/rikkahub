@@ -11,12 +11,14 @@ import me.rerere.ai.agent.SubAgent
 import me.rerere.ai.agent.SubAgentResult
 import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.agent.SubAgentTarget
+import me.rerere.ai.agent.SubAgentRunSnapshot
 import me.rerere.ai.agent.buildRunSnapshot
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.provider.ProviderSetting
+import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import he.rerere.rikkahub.data.ai.SubAgentApprovalBroker
 import he.rerere.rikkahub.data.ai.SubAgentRunStore
@@ -168,7 +170,7 @@ class SubAgentToolFactory(
                 val runs = buildJsonObject {
                     collectors.forEach { (k, list) ->
                         val snapshot = synchronized(list) { buildRunSnapshot(list.toList()) }
-                        put(k, JsonInstant.encodeToJsonElement(snapshot))
+                        put(k, JsonInstant.encodeToJsonElement(SubAgentRunSnapshot.serializer(), snapshot))
                     }
                 }
                 return buildJsonObject { put("subagent_runs", runs) }
