@@ -18,6 +18,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import he.rerere.rikkahub.data.ai.SubAgentRunStore
 import he.rerere.rikkahub.ui.components.message.MessagePartsBlock
+import he.rerere.rikkahub.utils.JsonInstant
+import kotlinx.serialization.json.JsonObject
+import me.rerere.ai.agent.SubAgentRunSnapshot
+import me.rerere.ai.agent.snapshotToMessages
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 
@@ -32,11 +36,31 @@ object DelegateTaskToolUI : ToolUIRenderer {
 
     private fun messages(context: ToolUIContext, runs: Map<String, UIMessage>): List<UIMessage> {
         val key = runKey(context)
-        runs[key]?.let { return listOf(it) }
-        return runs.entries
-            .filter { it.key.startsWith("$key#") }
-            .sortedBy { it.key.substringAfterLast('#').toIntOrNull() ?: 0 }
-            .map { it.value }
+        val live = buildList {
+            runs[key]?.let { add(it) }
+            runs.entries
+                .filter { it.key.startsWith("$key#") }
+                .sortedBy { it.key.substringAfterLast('#').toIntOrNull() ?: 0 }
+                .forEach { add(it.value) }
+        }
+        if (live.isNotEmpty()) return live
+        // 实时缓存为空（重开对话/重启 App）时，从工具输出里的快照还原
+        return snapshotMessages(context)
+    }
+
+    private fun snapshotMessages(context: ToolUIContext): List<UIMessage> {
+        val meta = context.tool.output.filterIsInstance<UIMessagePart.Text>().firstOrNull()?.metadata
+            ?: return emptyList()
+        val runsObj = meta["subagent_runs"] as? JsonObject ?: return emptyList()
+        val key = runKey(context)
+        val keys = runsObj.keys.filter { it == key || it.startsWith("$key#") }
+            .sortedBy { if (it == key) -1 else it.substringAfterLast('#').toIntOrNull() ?: 0 }
+        return keys.flatMap { k ->
+            val el = runsObj[k] ?: return@flatMap emptyList()
+            runCatching {
+                JsonInstant.decodeFromJsonElement(SubAgentRunSnapshot.serializer(), el)
+            }.map { snapshotToMessages(it) }.getOrDefault(emptyList())
+        }
     }
 
     @Composable

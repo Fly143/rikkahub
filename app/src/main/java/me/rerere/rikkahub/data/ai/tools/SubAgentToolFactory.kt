@@ -11,6 +11,7 @@ import me.rerere.ai.agent.SubAgent
 import me.rerere.ai.agent.SubAgentResult
 import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.agent.SubAgentTarget
+import me.rerere.ai.agent.buildRunSnapshot
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
@@ -19,6 +20,7 @@ import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.UIMessagePart
 import he.rerere.rikkahub.data.ai.SubAgentApprovalBroker
 import he.rerere.rikkahub.data.ai.SubAgentRunStore
+import he.rerere.rikkahub.utils.JsonInstant
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -149,6 +151,29 @@ class SubAgentToolFactory(
             // 子代理工作流缓存 key：工具入参与渲染器 arguments 都是同一份解析结果，toString 一致即可对上
             val runKey = obj.toString().hashCode().toString()
 
+            // 收集子代理每一步消息，结束后序列化成快照写进工具 metadata，重开对话也能看到工作流
+            val collectors = java.util.Collections.synchronizedMap(LinkedHashMap<String, MutableList<UIMessage>>())
+            fun collector(key: String): MutableList<UIMessage> =
+                collectors.computeIfAbsent(key) { java.util.Collections.synchronizedList(mutableListOf()) }
+            fun onMessage(key: String, msg: UIMessage) {
+                SubAgentRunStore.update(key, msg)
+                val list = collector(key)
+                synchronized(list) {
+                    val idx = list.indexOfFirst { it.id == msg.id }
+                    if (idx >= 0) list[idx] = msg else list.add(msg)
+                }
+            }
+            fun snapshotMetadata(): JsonObject? {
+                if (collectors.isEmpty()) return null
+                val runs = buildJsonObject {
+                    collectors.forEach { (k, list) ->
+                        val snapshot = synchronized(list) { buildRunSnapshot(list.toList()) }
+                        put(k, JsonInstant.encodeToJsonElement(snapshot))
+                    }
+                }
+                return buildJsonObject { put("subagent_runs", runs) }
+            }
+
             when {
                 taskList.isNotEmpty() -> {
                     val subAgent = genericSubAgent(null)
@@ -161,12 +186,12 @@ class SubAgentToolFactory(
                                     task = t,
                                     target = target,
                                     onApproval = onApproval,
-                                    onMessage = { msg -> SubAgentRunStore.update("$runKey#$i", msg) },
+                                    onMessage = { msg -> onMessage("$runKey#$i", msg) },
                                 )
                             }
                         }.awaitAll()
                     }
-                    listOf(UIMessagePart.Text(formatBatch(taskList, results)))
+                    listOf(UIMessagePart.Text(formatBatch(taskList, results), metadata = snapshotMetadata()))
                 }
                 goal != null && background == true -> {
                     val fullTask = taskWithContext(goal, context)
@@ -176,7 +201,7 @@ class SubAgentToolFactory(
                         task = fullTask,
                         target = target,
                         onApproval = approvalHandler(ctx),
-                        onMessage = { msg -> SubAgentRunStore.update(runKey, msg) },
+                        onMessage = { msg -> onMessage(runKey, msg) },
                     )
                     listOf(UIMessagePart.Text("已在后台启动子代理，完成后可用 delegate_results 取回结果。"))
                 }
@@ -187,9 +212,9 @@ class SubAgentToolFactory(
                         task = fullTask,
                         target = target,
                         onApproval = approvalHandler(ctx),
-                        onMessage = { msg -> SubAgentRunStore.update(runKey, msg) },
+                        onMessage = { msg -> onMessage(runKey, msg) },
                     )
-                    listOf(UIMessagePart.Text(formatResult(result)))
+                    listOf(UIMessagePart.Text(formatResult(result), metadata = snapshotMetadata()))
                 }
                 else -> listOf(UIMessagePart.Text("错误：需要 goal 或 tasks 之一"))
             }
