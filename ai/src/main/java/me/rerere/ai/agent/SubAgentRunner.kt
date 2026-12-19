@@ -283,7 +283,7 @@ class SubAgentRunner(
             providerSetting = target.providerSetting,
             messages = listOf(userMessage),
             tools = tools,
-            stream = false,
+            stream = true,
             maxSteps = maxSteps,
         )
         val hooks = SubAgentHooks(subAgent, target.model, tools, onProgress)
