@@ -3,6 +3,8 @@ package me.rerere.ai.agent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -83,20 +85,14 @@ class SubAgentRunner(
         onProgress: ((String) -> Unit)? = null,
         onMessage: ((UIMessage) -> Unit)? = null,
     ): SubAgentResult {
-        val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
         val timeout = timeoutSeconds ?: defaultTimeoutSeconds
-
-        val job = scope.async {
+        // 在调用方（主代理工具执行）的协程里跑：主代理被取消/重试时子代理一起被取消，
+        // 避免「中断后重试」导致旧的还在跑、又起一个，出现多个并行子代理。
+        return withTimeout(timeout.seconds) {
             semaphore.withPermit {
                 runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress, onMessage)
             }
-        }
-        jobs[callId] = job
-        try {
-            return withTimeout(timeout.seconds) { job.await() }
-        } finally {
-            jobs.remove(callId)
         }
     }
 
@@ -111,9 +107,11 @@ class SubAgentRunner(
         timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onMessage: ((UIMessage) -> Unit)? = null,
-    ): List<SubAgentResult> = tasks.map { task ->
-        scope.async { spawn(subAgent, task, target, sharedContext, timeoutSeconds, onApproval, null, onMessage) }
-    }.map { it.await() }
+    ): List<SubAgentResult> = coroutineScope {
+        tasks.map { task ->
+            async { spawn(subAgent, task, target, sharedContext, timeoutSeconds, onApproval, null, onMessage) }
+        }.awaitAll()
+    }
 
     /**
      * 后台 spawn：立即返回，不阻塞主代理。完成后把结果放进 [conversationId] 对应的队列，
