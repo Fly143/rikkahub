@@ -51,10 +51,12 @@ import me.rerere.hugeicons.stroke.ViewOff
 import he.rerere.rikkahub.BuildConfig
 import he.rerere.rikkahub.R
 import he.rerere.rikkahub.data.remote.toProxyOrNull
+import he.rerere.rikkahub.di.FORCE_HTTP1_PREFERENCE
 import he.rerere.rikkahub.ui.components.nav.BackButton
 import he.rerere.rikkahub.ui.components.ui.CardGroup
 import he.rerere.rikkahub.ui.components.ui.switchItem
 import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.hooks.rememberSharedPreferenceBoolean
 import he.rerere.rikkahub.ui.theme.CustomColors
 import he.rerere.rikkahub.utils.plus
 import okhttp3.OkHttpClient
@@ -92,6 +94,7 @@ fun SettingPreferencesNetworkPage(vm: SettingVM = koinViewModel()) {
     val resources = LocalResources.current
     val toaster = LocalToaster.current
     var proxyTesting by remember { mutableStateOf(false) }
+    var forceHttp1 by rememberSharedPreferenceBoolean(FORCE_HTTP1_PREFERENCE, false)
 
     fun updateUserAgent(value: String) {
         userAgent = value
@@ -294,6 +297,16 @@ fun SettingPreferencesNetworkPage(vm: SettingVM = koinViewModel()) {
                         },
                         headlineContent = {
                             Text(stringResource(R.string.setting_page_preferences_network_auto_retry))
+                        },
+                    )
+                    switchItem(
+                        checked = forceHttp1,
+                        onCheckedChange = { forceHttp1 = it },
+                        supportingContent = {
+                            Text(stringResource(R.string.setting_page_preferences_network_force_http1_desc))
+                        },
+                        headlineContent = {
+                            Text(stringResource(R.string.setting_page_preferences_network_force_http1))
                         },
                     )
                 }
