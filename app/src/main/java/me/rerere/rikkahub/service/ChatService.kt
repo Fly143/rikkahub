@@ -81,7 +81,7 @@ import he.rerere.rikkahub.data.model.toMessageNode
 import he.rerere.rikkahub.data.model.withAssistantUpdate
 import he.rerere.rikkahub.data.model.withNodeFavorite
 import he.rerere.rikkahub.data.model.withToolApproval
-import he.rerere.rikkahub.data.model.withToolSnapshotByInput
+import he.rerere.rikkahub.data.model.withToolSnapshot
 import he.rerere.rikkahub.data.model.withTranslation
 import he.rerere.rikkahub.data.model.withoutConversationFields
 import he.rerere.rikkahub.data.model.withoutUnresumableToolCalls
@@ -499,13 +499,16 @@ class ChatService(
      * 后台子代理完成后，把工作流快照回填到原 delegate_task 工具消息的 metadata，
      * 这样重开对话/重启 App 后点开原工具气泡仍能看到子代理工作流。
      */
-    fun attachSubAgentSnapshot(conversationId: Uuid, inputJson: String?, snapshotJson: String?) {
-        if (inputJson.isNullOrBlank() || snapshotJson.isNullOrBlank()) return
+    fun attachSubAgentSnapshot(conversationId: Uuid, toolCallId: String?, inputJson: String?, snapshotJson: String?) {
+        if (snapshotJson.isNullOrBlank()) return
+        if (toolCallId.isNullOrBlank() && inputJson.isNullOrBlank()) return
         val snapshot = runCatching { JsonInstant.parseToJsonElement(snapshotJson).jsonObject }.getOrNull() ?: return
         val session = sessionManager.get(conversationId) ?: return
         synchronized(session) {
             if (!session.isInitialized) return
-            val updated = session.tryUpdate { it.withToolSnapshotByInput("delegate_task", inputJson, snapshot) } ?: return
+            val updated = session.tryUpdate {
+                it.withToolSnapshot("delegate_task", toolCallId, inputJson, snapshot)
+            } ?: return
             appScope.launch { runCatching { session.flush() } }
         }
     }

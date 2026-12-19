@@ -92,13 +92,13 @@ internal fun Conversation.withToolApproval(toolCallId: String, approvalState: To
 }
 
 /**
- * 后台子代理完成后，把工作流快照回填到原 delegate_task 工具消息的 metadata 上，
- * 这样重开对话/重启 App 后，点开原工具气泡仍能看到子代理工作流。
- * 按工具入参 JSON 匹配（工具执行时拿不到 toolCallId）。
+ * 后台子代理完成后，把工作流快照回填到原 delegate_task 工具消息的 metadata 上。
+ * 优先按 toolCallId 精确定位（同一入参重复调用也不会串），退化为按入参 JSON 匹配。
  */
-internal fun Conversation.withToolSnapshotByInput(
+internal fun Conversation.withToolSnapshot(
     toolName: String,
-    inputJson: String,
+    toolCallId: String?,
+    inputJson: String?,
     snapshot: JsonObject,
 ): Conversation? {
     fun sameJson(a: String, b: String): Boolean {
@@ -111,14 +111,23 @@ internal fun Conversation.withToolSnapshotByInput(
         messageNodes = messageNodes.map { node ->
             node.copy(messages = node.messages.map { message ->
                 message.copy(parts = message.parts.map { part ->
-                    if (part is UIMessagePart.Tool && part.toolName == toolName && sameJson(part.input, inputJson)) {
-                        matched = true
-                        val meta = (part.metadata ?: JsonObject(emptyMap())) + ("subagent_runs" to snapshot)
-                        part.copy(metadata = meta)
+                    if (part is UIMessagePart.Tool && part.toolName == toolName) {
+                        val hit = when {
+                            !toolCallId.isNullOrBlank() -> part.toolCallId == toolCallId
+                            !inputJson.isNullOrBlank() -> sameJson(part.input, inputJson)
+                            else -> false
+                        }
+                        if (hit) {
+                            matched = true
+                            val meta = (part.metadata ?: JsonObject(emptyMap())) + ("subagent_runs" to snapshot)
+                            part.copy(metadata = meta)
+                        } else {
+                            part
+                        }
                     } else {
                         part
+}
 
-                    }
                 })
             })
         }

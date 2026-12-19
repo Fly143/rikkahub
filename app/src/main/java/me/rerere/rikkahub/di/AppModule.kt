@@ -218,7 +218,7 @@ val appModule = module {
     // 后台子代理结果自动回投：完成后作为一条新消息投回对话并触发主代理继续（对齐 Hermes）
     single(createdAtStart = true) {
         val runner = get<SubAgentRunner>()
-        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson ->
+        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson, toolCallId ->
             runCatching {
                 val chatService = get<ChatService>()
                 val uid = kotlin.uuid.Uuid.parse(conversationId)
@@ -227,8 +227,8 @@ val appModule = module {
                     content = listOf(me.rerere.ai.ui.UIMessagePart.Text(text)),
                     answer = true,
                 )
-                // 把工作流快照回填到原 delegate_task 工具气泡，重开/重启后仍可查看
-                chatService.attachSubAgentSnapshot(uid, inputJson, snapshotJson)
+                // 把工作流快照回填到原 delegate_task 工具气泡（按 toolCallId 精确定位），重开/重启后仍可查看
+                chatService.attachSubAgentSnapshot(uid, toolCallId, inputJson, snapshotJson)
             }.onFailure {
                 android.util.Log.w("SubAgent", "deliver background result failed", it)
             }

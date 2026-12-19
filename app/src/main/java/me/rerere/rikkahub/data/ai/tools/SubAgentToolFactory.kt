@@ -15,6 +15,8 @@ import me.rerere.ai.agent.SubAgentRunSnapshot
 import me.rerere.ai.agent.buildRunSnapshot
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
+import me.rerere.ai.core.ToolCallIdContext
+import me.rerere.ai.core.toolCallIdOrNull
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.provider.ProviderSetting
@@ -209,6 +211,7 @@ class SubAgentToolFactory(
                         onApproval = approvalHandler(ctx),
                         onMessage = { msg -> onMessage(runKey, msg) },
                         inputJson = obj.toString(),
+                        toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
                     )
                     listOf(UIMessagePart.Text("已在后台派出子代理，完成后结果会自动发到本对话（也可用 delegate_results 主动查）。"))
                 }
