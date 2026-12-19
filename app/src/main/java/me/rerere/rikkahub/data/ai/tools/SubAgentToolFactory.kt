@@ -88,8 +88,8 @@ class SubAgentToolFactory(
 
     private fun createDelegateTaskTool(ctx: Context): Tool = Tool(
         name = "delegate_task",
-        description = "把一个自包含的任务委派给一个在独立上下文中运行的子代理，只返回最终结果。" +
-            "可传 goal 单个任务，或 tasks 数组并行跑多个。子代理看不到你的对话历史。",
+        description = "把一个自包含的任务委派给一个在独立上下文中运行的子代理。默认后台执行：立即返回，主代理可继续对话，完成后结果会自动发到本对话。" +
+            "可传 goal 单个任务，或 tasks 数组并行跑多个；子代理看不到你的对话历史。",
         systemPrompt = { _, _ ->
             buildString {
                 appendLine("**Sub-Agent（delegate_task）**")
@@ -135,7 +135,11 @@ class SubAgentToolFactory(
                     })
                     put("background", buildJsonObject {
                         put("type", "boolean")
-                        put("description", "为 true 时后台执行并立即返回，之后用 delegate_results 取回（仅单任务）。")
+                        put("description", "（已默认后台，可忽略）")
+                    })
+                    put("wait", buildJsonObject {
+                        put("type", "boolean")
+                        put("description", "默认 false：后台执行并立即返回，结果稍后自动发到对话。传 true 则同步等待结果并返回完整工作流。")
                     })
                 }
             )
@@ -176,7 +180,38 @@ class SubAgentToolFactory(
                 return buildJsonObject { put("subagent_runs", runs) }
             }
 
+            val wait = (obj["wait"] as? JsonPrimitive)?.contentOrNull?.toBoolean() ?: false
+
             when {
+                // 默认后台（对齐 Hermes）：立即返回 handle，主代理可以继续对话，完成后自动回投
+                !wait && taskList.isNotEmpty() -> {
+                    val subAgent = genericSubAgent(null)
+                    val onApproval = approvalHandler(ctx)
+                    taskList.forEachIndexed { i, t ->
+                        runner.spawnBackground(
+                            conversationId = ctx.conversationId,
+                            subAgent = subAgent,
+                            task = t,
+                            target = target,
+                            onApproval = onApproval,
+                            onMessage = { msg -> onMessage("$runKey#$i", msg) },
+                        )
+                    }
+                    listOf(UIMessagePart.Text("已派出 ${taskList.size} 个后台子代理，完成后结果会自动发到本对话。"))
+                }
+                !wait && goal != null -> {
+                    val fullTask = taskWithContext(goal, context)
+                    runner.spawnBackground(
+                        conversationId = ctx.conversationId,
+                        subAgent = genericSubAgent(outputSchema),
+                        task = fullTask,
+                        target = target,
+                        onApproval = approvalHandler(ctx),
+                        onMessage = { msg -> onMessage(runKey, msg) },
+                    )
+                    listOf(UIMessagePart.Text("已在后台派出子代理，完成后结果会自动发到本对话（也可用 delegate_results 主动查）。"))
+                }
+                // wait=true：同步等结果，返回时把工作流快照写进 metadata
                 taskList.isNotEmpty() -> {
                     val subAgent = genericSubAgent(null)
                     val onApproval = approvalHandler(ctx)
@@ -194,18 +229,6 @@ class SubAgentToolFactory(
                         }.awaitAll()
                     }
                     listOf(UIMessagePart.Text(formatBatch(taskList, results), metadata = snapshotMetadata()))
-                }
-                goal != null && background == true -> {
-                    val fullTask = taskWithContext(goal, context)
-                    runner.spawnBackground(
-                        conversationId = ctx.conversationId,
-                        subAgent = genericSubAgent(outputSchema),
-                        task = fullTask,
-                        target = target,
-                        onApproval = approvalHandler(ctx),
-                        onMessage = { msg -> onMessage(runKey, msg) },
-                    )
-                    listOf(UIMessagePart.Text("已在后台启动子代理，完成后可用 delegate_results 取回结果。"))
                 }
                 goal != null -> {
                     val fullTask = taskWithContext(goal, context)
