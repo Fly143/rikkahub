@@ -1,5 +1,6 @@
 package he.rerere.rikkahub.data.model
 
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import me.rerere.ai.ui.ToolApprovalState
 import me.rerere.ai.ui.UIMessage
@@ -119,7 +120,8 @@ internal fun Conversation.withToolSnapshot(
                         }
                         if (hit) {
                             matched = true
-                            val meta = (part.metadata ?: JsonObject(emptyMap())) + ("subagent_runs" to snapshot)
+                            val existing: Map<String, JsonElement> = part.metadata ?: emptyMap()
+                            val meta = JsonObject(existing + ("subagent_runs" to snapshot))
                             part.copy(metadata = meta)
                         } else {
                             part
