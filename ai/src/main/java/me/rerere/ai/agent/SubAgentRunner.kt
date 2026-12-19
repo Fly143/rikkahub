@@ -8,8 +8,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -23,7 +21,6 @@ import me.rerere.ai.ui.UIMessagePart
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
-import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 /**
@@ -41,7 +38,6 @@ import kotlin.uuid.Uuid
  */
 class SubAgentRunner(
     private val scope: CoroutineScope,
-    private val defaultTimeoutSeconds: Long = 600,
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
     private val semaphores = ConcurrentHashMap<String, Semaphore>()
@@ -84,30 +80,15 @@ class SubAgentRunner(
         task: String,
         target: SubAgentTarget,
         sharedContext: String? = null,
-        timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onProgress: ((String) -> Unit)? = null,
         onMessage: ((UIMessage) -> Unit)? = null,
     ): SubAgentResult {
         val semaphore = semaphoreFor(subAgent)
-        val timeout = timeoutSeconds ?: defaultTimeoutSeconds
-        // 在调用方（主代理工具执行）的协程里跑：主代理被取消/重试时子代理一起被取消，
-        // 避免「中断后重试」导致旧的还在跑、又起一个，出现多个并行子代理。
-        // 子代理自己的超时不能冒充"用户取消"上抛，否则会把主生成一起干掉；
-        // 因此这里单独把 TimeoutCancellationException 转成普通错误结果，
-        // 而真正的用户取消（普通 CancellationException）仍原样传播。
-        return try {
-            withTimeout(timeout.seconds) {
-                semaphore.withPermit {
-                    runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress, onMessage)
-                }
-            }
-        } catch (e: TimeoutCancellationException) {
-            SubAgentResult(
-                summary = "子代理执行超时（${timeout}s），已中止。",
-                schemaValid = null,
-                schemaErrors = null,
-            )
+        // 不设时间上限：子代理跑到自然结束（模型报错、步数用完、或用户停止）。
+        // 防挂靠 maxSteps 步数上限 + provider 自身的读写超时 + 用户手动停止。
+        return semaphore.withPermit {
+            runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress, onMessage)
         }
     }
 
@@ -119,12 +100,11 @@ class SubAgentRunner(
         tasks: List<String>,
         target: SubAgentTarget,
         sharedContext: String? = null,
-        timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onMessage: ((UIMessage) -> Unit)? = null,
     ): List<SubAgentResult> = coroutineScope {
         tasks.map { task ->
-            async { spawn(subAgent, task, target, sharedContext, timeoutSeconds, onApproval, null, onMessage) }
+            async { spawn(subAgent, task, target, sharedContext, onApproval, null, onMessage) }
         }.awaitAll()
     }
 
@@ -138,21 +118,17 @@ class SubAgentRunner(
         task: String,
         target: SubAgentTarget,
         sharedContext: String? = null,
-        timeoutSeconds: Long? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onMessage: ((UIMessage) -> Unit)? = null,
     ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
-        val timeout = timeoutSeconds ?: defaultTimeoutSeconds
         backgroundPending.merge(conversationId, 1, Int::plus)
 
         val job = scope.async {
             semaphore.withPermit {
                 val record = try {
-                    val result = withTimeout(timeout.seconds) {
-                        runSubAgent(subAgent, task, target, sharedContext, onApproval, null, onMessage)
-                    }
+                    val result = runSubAgent(subAgent, task, target, sharedContext, onApproval, null, onMessage)
                     BackgroundResult(subAgent.name, task, result, null)
                 } catch (e: Throwable) {
                     BackgroundResult(subAgent.name, task, null, e.message ?: e.javaClass.simpleName)
