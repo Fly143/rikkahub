@@ -198,14 +198,16 @@ class SubAgentToolFactory(
 
     private fun createResultsTool(ctx: Context): Tool = Tool(
         name = "delegate_results",
-        description = "取回并清空所有已完成的后台子代理结果。没有已完成结果时返回提示。",
+        description = "取回已完成的后台子代理结果；若仍有任务在运行会报告进度。注意：后台结果完成后也会自动发送到本对话。",
         parameters = { InputSchema.Obj(properties = buildJsonObject {}) },
         execute = {
             val results = runner.takeBackgroundResults(ctx.conversationId)
-            val text = if (results.isEmpty()) {
-                "当前没有已完成的后台子代理结果。"
-            } else {
-                buildString {
+            val pending = runner.pendingBackgroundCount(ctx.conversationId)
+            val text = when {
+                results.isEmpty() && pending > 0 ->
+                    "后台子代理仍在运行（${pending} 个任务未完成）。完成后会自动把结果发送到本对话，无需反复轮询。"
+                results.isEmpty() -> "当前没有后台子代理任务。"
+                else -> buildString {
                     results.forEach { r ->
                         appendLine("### 后台子代理")
                         appendLine("任务：${r.task}")
@@ -217,6 +219,10 @@ class SubAgentToolFactory(
                             appendLine(formatResult(res))
                         }
                         appendLine()
+                    }
+                    if (pending > 0) {
+                        appendLine()
+                        appendLine("（另有 $pending 个后台子代理仍在运行，完成后会自动发送。）")
                     }
                 }.trimEnd()
             }

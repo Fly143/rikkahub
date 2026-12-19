@@ -8,6 +8,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -50,6 +51,9 @@ class SubAgentRunner(
     /** conversationId -> 已完成的后台结果队列 */
     private val backgroundResults = ConcurrentHashMap<String, MutableList<BackgroundResult>>()
 
+    /** conversationId -> 仍在运行中的后台子代理数量（供 delegate_results 回报进度） */
+    private val backgroundPending = ConcurrentHashMap<String, Int>()
+
     /**
      * 后台结果投递回调：设置后，后台子代理完成后会以 (conversationId, 文本) 回调，
      * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
@@ -89,10 +93,21 @@ class SubAgentRunner(
         val timeout = timeoutSeconds ?: defaultTimeoutSeconds
         // 在调用方（主代理工具执行）的协程里跑：主代理被取消/重试时子代理一起被取消，
         // 避免「中断后重试」导致旧的还在跑、又起一个，出现多个并行子代理。
-        return withTimeout(timeout.seconds) {
-            semaphore.withPermit {
-                runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress, onMessage)
+        // 子代理自己的超时不能冒充"用户取消"上抛，否则会把主生成一起干掉；
+        // 因此这里单独把 TimeoutCancellationException 转成普通错误结果，
+        // 而真正的用户取消（普通 CancellationException）仍原样传播。
+        return try {
+            withTimeout(timeout.seconds) {
+                semaphore.withPermit {
+                    runSubAgent(subAgent, task, target, sharedContext, onApproval, onProgress, onMessage)
+                }
             }
+        } catch (e: TimeoutCancellationException) {
+            SubAgentResult(
+                summary = "子代理执行超时（${timeout}s），已中止。",
+                schemaValid = null,
+                schemaErrors = null,
+            )
         }
     }
 
@@ -130,6 +145,7 @@ class SubAgentRunner(
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
         val timeout = timeoutSeconds ?: defaultTimeoutSeconds
+        backgroundPending.merge(conversationId, 1, Int::plus)
 
         val job = scope.async {
             semaphore.withPermit {
@@ -166,9 +182,13 @@ class SubAgentRunner(
                 job.await()
             } finally {
                 jobs.remove(callId)
+                backgroundPending.compute(conversationId) { _, c -> (c ?: 1) - 1 }
             }
         }
     }
+
+    /** 指定对话里仍在运行的后台子代理数量 */
+    fun pendingBackgroundCount(conversationId: String): Int = backgroundPending[conversationId] ?: 0
 
     /** 取走并清空指定对话已完成的后台结果 */
     fun takeBackgroundResults(conversationId: String): List<BackgroundResult> {
