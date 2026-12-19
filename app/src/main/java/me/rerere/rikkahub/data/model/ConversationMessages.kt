@@ -1,9 +1,11 @@
 package he.rerere.rikkahub.data.model
 
+import kotlinx.serialization.json.JsonObject
 import me.rerere.ai.ui.ToolApprovalState
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.ui.finishPendingTools
+import he.rerere.rikkahub.utils.JsonInstant
 import kotlin.time.Clock
 import kotlin.uuid.Uuid
 
@@ -87,6 +89,41 @@ internal fun Conversation.withToolApproval(toolCallId: String, approvalState: To
             })
         }
     )
+}
+
+/**
+ * 后台子代理完成后，把工作流快照回填到原 delegate_task 工具消息的 metadata 上，
+ * 这样重开对话/重启 App 后，点开原工具气泡仍能看到子代理工作流。
+ * 按工具入参 JSON 匹配（工具执行时拿不到 toolCallId）。
+ */
+internal fun Conversation.withToolSnapshotByInput(
+    toolName: String,
+    inputJson: String,
+    snapshot: JsonObject,
+): Conversation? {
+    fun sameJson(a: String, b: String): Boolean {
+        val x = runCatching { JsonInstant.parseToJsonElement(a) }.getOrNull() ?: return false
+        val y = runCatching { JsonInstant.parseToJsonElement(b) }.getOrNull() ?: return false
+        return x == y
+    }
+    var matched = false
+    val updated = copy(
+        messageNodes = messageNodes.map { node ->
+            node.copy(messages = node.messages.map { message ->
+                message.copy(parts = message.parts.map { part ->
+                    if (part is UIMessagePart.Tool && part.toolName == toolName && sameJson(part.input, inputJson)) {
+                        matched = true
+                        val meta = (part.metadata ?: JsonObject(emptyMap())) + ("subagent_runs" to snapshot)
+                        part.copy(metadata = meta)
+                    } else {
+                        part
+
+                    }
+                })
+            })
+        }
+    )
+    return if (matched) updated else null
 }
 
 /**

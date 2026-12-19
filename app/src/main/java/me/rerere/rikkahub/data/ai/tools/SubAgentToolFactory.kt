@@ -208,6 +208,7 @@ class SubAgentToolFactory(
                         target = target,
                         onApproval = approvalHandler(ctx),
                         onMessage = { msg -> onMessage(runKey, msg) },
+                        inputJson = obj.toString(),
                     )
                     listOf(UIMessagePart.Text("已在后台派出子代理，完成后结果会自动发到本对话（也可用 delegate_results 主动查）。"))
                 }

@@ -55,9 +55,9 @@ class SubAgentRunner(
      * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
      * 未设置时退回内存队列，由 delegate_results 工具取回。
      */
-    private val backgroundSink = AtomicReference<((String, String) -> Unit)?>(null)
+    private val backgroundSink = AtomicReference<((String, String, String?, String?) -> Unit)?>(null)
 
-    fun setBackgroundSink(sink: ((conversationId: String, text: String) -> Unit)?) {
+    fun setBackgroundSink(sink: ((conversationId: String, text: String, inputJson: String?, snapshotJson: String?) -> Unit)?) {
         backgroundSink.set(sink)
     }
 
@@ -120,6 +120,7 @@ class SubAgentRunner(
         sharedContext: String? = null,
         onApproval: (suspend (toolName: String, input: String) -> Boolean)? = null,
         onMessage: ((UIMessage) -> Unit)? = null,
+        inputJson: String? = null,
     ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
@@ -161,7 +162,10 @@ class SubAgentRunner(
                             }
                         }
                     }
-                    runCatching { sink.invoke(conversationId, notice) }
+                    val snapshotJson = synchronized(collected) {
+                        runCatching { json.encodeToString(SubAgentRunSnapshot.serializer(), buildRunSnapshot(collected.toList())) }.getOrNull()
+                    }
+                    runCatching { sink.invoke(conversationId, notice, inputJson, snapshotJson) }
                 } else {
                     backgroundResults.computeIfAbsent(conversationId) {
                         Collections.synchronizedList(mutableListOf<BackgroundResult>())

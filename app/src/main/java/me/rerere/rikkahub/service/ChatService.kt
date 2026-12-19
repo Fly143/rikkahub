@@ -39,9 +39,11 @@ import me.rerere.ai.ui.ToolApprovalState
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.ui.isEmptyInputMessage
+import kotlinx.serialization.json.jsonObject
 import me.rerere.common.android.Logging
 import he.rerere.rikkahub.AppScope
 import he.rerere.rikkahub.R
+import he.rerere.rikkahub.utils.JsonInstant
 import he.rerere.rikkahub.data.ai.ChatRequestFactory
 import he.rerere.rikkahub.data.ai.ChatTurnContext
 import he.rerere.rikkahub.data.ai.ConversationMetaGenerator
@@ -79,6 +81,7 @@ import he.rerere.rikkahub.data.model.toMessageNode
 import he.rerere.rikkahub.data.model.withAssistantUpdate
 import he.rerere.rikkahub.data.model.withNodeFavorite
 import he.rerere.rikkahub.data.model.withToolApproval
+import he.rerere.rikkahub.data.model.withToolSnapshotByInput
 import he.rerere.rikkahub.data.model.withTranslation
 import he.rerere.rikkahub.data.model.withoutConversationFields
 import he.rerere.rikkahub.data.model.withoutUnresumableToolCalls
@@ -490,6 +493,21 @@ class ChatService(
     fun postNotice(conversationId: Uuid, key: String, notice: UIMessagePart.Notice) {
         sessionManager.getOrCreate(conversationId).inbox.post(key, notice)
         dispatchInbox(conversationId)
+    }
+
+    /**
+     * 后台子代理完成后，把工作流快照回填到原 delegate_task 工具消息的 metadata，
+     * 这样重开对话/重启 App 后点开原工具气泡仍能看到子代理工作流。
+     */
+    fun attachSubAgentSnapshot(conversationId: Uuid, inputJson: String?, snapshotJson: String?) {
+        if (inputJson.isNullOrBlank() || snapshotJson.isNullOrBlank()) return
+        val snapshot = runCatching { JsonInstant.parseToJsonElement(snapshotJson).jsonObject }.getOrNull() ?: return
+        val session = sessionManager.get(conversationId) ?: return
+        synchronized(session) {
+            if (!session.isInitialized) return
+            val updated = session.tryUpdate { it.withToolSnapshotByInput("delegate_task", inputJson, snapshot) } ?: return
+            appScope.launch { runCatching { session.flush() } }
+        }
     }
 
     /** 会话空闲时从收件箱开始下一轮：先发用户输入，只剩通知时单独开一轮 */
