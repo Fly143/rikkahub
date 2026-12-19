@@ -127,8 +127,14 @@ class SubAgentRunner(
 
         val job = scope.async {
             semaphore.withPermit {
+                // 收集子代理过程，后台结束时把"工作流摘要"一起回投，结束后也能看到它干了什么
+                val collected = java.util.Collections.synchronizedList(mutableListOf<UIMessage>())
+                val wrappedOnMessage: ((UIMessage) -> Unit)? = { msg ->
+                    synchronized(collected) { collected.add(msg) }
+                    onMessage?.invoke(msg)
+                }
                 val record = try {
-                    val result = runSubAgent(subAgent, task, target, sharedContext, onApproval, null, onMessage)
+                    val result = runSubAgent(subAgent, task, target, sharedContext, onApproval, null, wrappedOnMessage)
                     BackgroundResult(subAgent.name, task, result, null)
                 } catch (e: Throwable) {
                     BackgroundResult(subAgent.name, task, null, e.message ?: e.javaClass.simpleName)
@@ -139,9 +145,20 @@ class SubAgentRunner(
                         appendLine("【后台子代理完成】")
                         appendLine("任务：$task")
                         if (record.error != null) {
-                            append("失败：${record.error}")
+                            appendLine("失败：${record.error}")
                         } else {
-                            append("结果：${record.result?.summary ?: ""}")
+                            appendLine("结果：${record.result?.summary ?: ""}")
+                        }
+                        val steps = synchronized(collected) { collected.toList() }
+                        if (steps.isNotEmpty()) {
+                            val tools = steps.flatMap { m -> m.parts.filterIsInstance<UIMessagePart.Tool>() }
+                            appendLine()
+                            appendLine("工作流（共 ${steps.size} 步）：")
+                            steps.forEachIndexed { i, m ->
+                                val toolNames = m.parts.filterIsInstance<UIMessagePart.Tool>().map { it.toolName }
+                                val text = m.parts.filterIsInstance<UIMessagePart.Text>().joinToString(" ") { it.text }.take(120)
+                                appendLine("${i + 1}. ${if (toolNames.isEmpty()) text.ifBlank { "（无内容）" } else toolNames.joinToString("、")}")
+                            }
                         }
                     }
                     runCatching { sink.invoke(conversationId, notice) }
