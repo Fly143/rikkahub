@@ -29,7 +29,7 @@ data class SubAgent(
     val systemPrompt: String,
     val modelId: String? = null,
     val tools: List<Tool> = emptyList(),
-    val maxSteps: Int = 64,
+    val maxSteps: Int = 256,
     val maxConcurrent: Int = 4,
     val outputSchema: JsonObject? = null,
 )

@@ -41,7 +41,7 @@ class SubAgentToolFactory(
     private val resolveModelById: ((String) -> Pair<Model, ProviderSetting>?)? = null,
     private val approvalBroker: SubAgentApprovalBroker? = null,
     private val defaultMaxConcurrent: Int = 10,
-    private val defaultMaxSteps: Int = 64,
+    private val defaultMaxSteps: Int = 256,
 ) {
     /** 运行时上下文：主代理默认 target（工具列表由 ChatToolFactory 填好）+ 当前对话 id */
     data class Context(
