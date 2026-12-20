@@ -82,8 +82,7 @@ val appModule = module {
         WorkspaceTerminalSessionManager(get(), get(), get(), get())
     }
 
-    // 子代理运行器：管理子代理的 spawn、并发控制和结果回收
-    // 默认超时 120 秒，防止子代理挂起
+    // 子代理运行器：管理子代理的 spawn、并发控制和结果回收（后台任务跑在 AppScope，不随对话协程取消）
     single {
         SubAgentRunner(scope = get<AppScope>())
     }
@@ -218,7 +217,7 @@ val appModule = module {
     // 后台子代理结果自动回投：完成后作为一条新消息投回对话并触发主代理继续（对齐 Hermes）
     single(createdAtStart = true) {
         val runner = get<SubAgentRunner>()
-        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson, toolCallId ->
+        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson, toolCallId, _ ->
             runCatching {
                 val chatService = get<ChatService>()
                 val uid = kotlin.uuid.Uuid.parse(conversationId)

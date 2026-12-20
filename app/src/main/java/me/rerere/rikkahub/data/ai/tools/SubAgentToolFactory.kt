@@ -34,11 +34,11 @@ import kotlinx.coroutines.coroutineScope
  * 而不是预定义一堆命名专家。模型每次调用现传 goal/context，派一个全新通用子代理。
  *
  * 支持：
- * - `delegate_task(goal, context)`：单任务
- * - `delegate_task(tasks=[{goal, context}])`：批量并行
+ * - `delegate_task(goal, context)`：单任务，**一律后台**执行，立即返回，完成后自动回投对话
+ * - `delegate_task(tasks=[{goal, context}])`：批量并行，同样后台
  * - `delegate_task(..., output_schema=...)`：结构化输出契约（校验失败自动重试）
  * - `delegate_task(..., model=...)`：指定子代理用的模型
- * - `delegate_task(..., background=true)`：后台 fire-and-forget，稍后用 `delegate_results` 取回
+ * - `delegate_task_sync(...)`：同步版，前台等结果（仅在后续步骤必须马上用到结果时用）
  */
 class SubAgentToolFactory(
     private val runner: SubAgentRunner,
@@ -57,6 +57,7 @@ class SubAgentToolFactory(
 
     fun createTools(ctx: Context): List<Tool> = listOf(
         createDelegateTaskTool(ctx),
+        createDelegateTaskSyncTool(ctx),
         createResultsTool(ctx),
     )
 
@@ -90,7 +91,7 @@ class SubAgentToolFactory(
 
     private fun createDelegateTaskTool(ctx: Context): Tool = Tool(
         name = "delegate_task",
-        description = "把一个自包含的任务委派给一个在独立上下文中运行的子代理。默认后台执行：立即返回，主代理可继续对话，完成后结果会自动发到本对话。" +
+        description = "把一个自包含的任务委派给一个在独立上下文中运行的子代理。**一律后台执行**：立即返回，主代理可继续对话，完成后结果会自动发到本对话。" +
             "返回后立即结束本轮，不要轮询 delegate_results。" +
             "可传 goal 单个任务，或 tasks 数组并行跑多个；子代理看不到你的对话历史。",
         systemPrompt = { _, _ ->
@@ -101,7 +102,8 @@ class SubAgentToolFactory(
                 appendLine("- 并行批处理：`delegate_task(tasks=[{goal, context}, ...])`")
                 appendLine("- 结构化输出：加 `output_schema`（JSON Schema），子代理最终回复必须是符合它的 JSON")
                 appendLine("- 换模型：加 `model`（模型 id）")
-                appendLine("- 后台：加 `background=true` 立即返回，之后用 `delegate_results` 取回结果")
+                appendLine("`delegate_task` 一律后台执行，立即返回，完成后结果自动发到本对话；" +
+                    "只有后续步骤必须马上拿到结果时才用 `delegate_task_sync`。")
                 appendLine("任务要自包含，因为子代理不知道你们之前聊了什么。")
             }
         },
@@ -136,14 +138,6 @@ class SubAgentToolFactory(
                         put("type", "string")
                         put("description", "可选，子代理使用的模型 id。省略则复用主代理模型。")
                     })
-                    put("background", buildJsonObject {
-                        put("type", "boolean")
-                        put("description", "（已默认后台，可忽略）")
-                    })
-                    put("wait", buildJsonObject {
-                        put("type", "boolean")
-                        put("description", "默认 false：后台执行并立即返回，结果稍后自动发到对话。传 true 则同步等待结果并返回完整工作流。")
-                    })
                 }
             )
         },
@@ -151,7 +145,6 @@ class SubAgentToolFactory(
             val obj = it.jsonObject
             val modelId = (obj["model"] as? JsonPrimitive)?.contentOrNull
             val target = resolveTarget(modelId, ctx)
-            val background = (obj["background"] as? JsonPrimitive)?.contentOrNull?.toBoolean()
             val outputSchema = obj["output_schema"] as? JsonObject
             val context = (obj["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
             val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
@@ -160,7 +153,113 @@ class SubAgentToolFactory(
             // 子代理工作流缓存 key：工具入参与渲染器 arguments 都是同一份解析结果，toString 一致即可对上
             val runKey = obj.toString().hashCode().toString()
 
-            // 收集子代理每一步消息，结束后序列化成快照写进工具 metadata，重开对话也能看到工作流
+            fun onMessage(key: String, msg: UIMessage) = SubAgentRunStore.update(key, msg)
+
+            when {
+                // 批量：每个任务一个后台子代理，key 形如 runKey#i，与渲染器对齐
+                taskList.isNotEmpty() -> {
+                    val subAgent = genericSubAgent(null)
+                    val onApproval = approvalHandler(ctx)
+                    taskList.forEachIndexed { i, t ->
+                        runner.spawnBackground(
+                            conversationId = ctx.conversationId,
+                            subAgent = subAgent,
+                            task = t,
+                            target = target,
+                            onApproval = onApproval,
+                            onMessage = { msg -> onMessage("$runKey#$i", msg) },
+                            inputJson = obj.toString(),
+                            toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
+                            runKey = "$runKey#$i",
+                        )
+                    }
+                    listOf(UIMessagePart.Text("已派出 ${taskList.size} 个后台子代理。本轮到此结束即可，不要轮询；结果完成后会自动发到本对话。"))
+                }
+                goal != null -> {
+                    val fullTask = taskWithContext(goal, context)
+                    runner.spawnBackground(
+                        conversationId = ctx.conversationId,
+                        subAgent = genericSubAgent(outputSchema),
+                        task = fullTask,
+                        target = target,
+                        onApproval = approvalHandler(ctx),
+                        onMessage = { msg -> onMessage(runKey, msg) },
+                        inputJson = obj.toString(),
+                        toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
+                        runKey = runKey,
+                    )
+                    listOf(UIMessagePart.Text("已在后台派出子代理。本轮到此结束即可，不要轮询 delegate_results；结果完成后会自动发到本对话。"))
+                }
+                else -> listOf(UIMessagePart.Text("错误：需要 goal 或 tasks 之一"))
+            }
+        },
+    )
+
+    /**
+     * 同步版委派：前台等子代理跑完再返回完整结果，并把工作流快照直接写进工具输出 metadata。
+     * 仅在"后续步骤必须马上用到结果"时才用；默认请用 delegate_task（后台）。
+     */
+    private fun createDelegateTaskSyncTool(ctx: Context): Tool = Tool(
+        name = "delegate_task_sync",
+        description = "同步委派：派一个子代理并**在当前回合内等它跑完**再返回完整结果，会阻塞主代理。" +
+            "只有后续步骤必须马上用到结果时才用它；否则用 delegate_task（后台，立即返回，完成后自动回投）。" +
+            "可传 goal 单个任务，或 tasks 数组并行跑多个；子代理看不到你的对话历史。",
+        systemPrompt = { _, _ ->
+            buildString {
+                appendLine("**Sub-Agent（delegate_task_sync，同步）**")
+                appendLine("同步版委派：阻塞当前回合直到子代理结束。默认请用 `delegate_task`（后台）。")
+                appendLine("- 单任务：`delegate_task_sync(goal=..., context=...)`")
+                appendLine("- 并行批处理：`delegate_task_sync(tasks=[{goal, context}, ...])`")
+                appendLine("- 结构化输出：加 `output_schema`（JSON Schema）")
+                appendLine("- 换模型：加 `model`（模型 id）")
+            }
+        },
+        parameters = {
+            InputSchema.Obj(
+                properties = buildJsonObject {
+                    put("goal", buildJsonObject {
+                        put("type", "string")
+                        put("description", "单个任务目标。与 tasks 二选一。")
+                    })
+                    put("context", buildJsonObject {
+                        put("type", "string")
+                        put("description", "给子代理的补充上下文（配合 goal 使用）。")
+                    })
+                    put("tasks", buildJsonObject {
+                        put("type", "array")
+                        put("description", "并行执行的多个任务，每项形如 {goal, context}。与 goal 二选一。")
+                        put("items", buildJsonObject {
+                            put("type", "object")
+                            put("properties", buildJsonObject {
+                                put("goal", buildJsonObject { put("type", "string") })
+                                put("context", buildJsonObject { put("type", "string") })
+                            })
+                            put("required", buildJsonObject {})
+                        })
+                    })
+                    put("output_schema", buildJsonObject {
+                        put("type", "object")
+                        put("description", "可选 JSON Schema，约束子代理最终输出（仅单任务生效）。")
+                    })
+                    put("model", buildJsonObject {
+                        put("type", "string")
+                        put("description", "可选，子代理使用的模型 id。省略则复用主代理模型。")
+                    })
+                }
+            )
+        },
+        execute = {
+            val obj = it.jsonObject
+            val modelId = (obj["model"] as? JsonPrimitive)?.contentOrNull
+            val target = resolveTarget(modelId, ctx)
+            val outputSchema = obj["output_schema"] as? JsonObject
+            val context = (obj["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
+            val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
+
+            val taskList = parseTasks(obj["tasks"])
+            val runKey = obj.toString().hashCode().toString()
+
+            // 收集每一步消息：结束后序列化成快照写进工具 metadata，重开对话也能看到工作流
             val collectors = java.util.Collections.synchronizedMap(LinkedHashMap<String, MutableList<UIMessage>>())
             fun collector(key: String): MutableList<UIMessage> =
                 collectors.computeIfAbsent(key) { java.util.Collections.synchronizedList(mutableListOf()) }
@@ -183,41 +282,7 @@ class SubAgentToolFactory(
                 return buildJsonObject { put("subagent_runs", runs) }
             }
 
-            val wait = (obj["wait"] as? JsonPrimitive)?.contentOrNull?.toBoolean() ?: false
-
             when {
-                // 默认后台（对齐 Hermes）：立即返回 handle，主代理可以继续对话，完成后自动回投
-                !wait && taskList.isNotEmpty() -> {
-                    val subAgent = genericSubAgent(null)
-                    val onApproval = approvalHandler(ctx)
-                    taskList.forEachIndexed { i, t ->
-                        runner.spawnBackground(
-                            conversationId = ctx.conversationId,
-                            subAgent = subAgent,
-                            task = t,
-                            target = target,
-                            onApproval = onApproval,
-                            onMessage = { msg -> onMessage("$runKey#$i", msg) },
-                        )
-                    }
-                    listOf(UIMessagePart.Text("已派出 ${taskList.size} 个后台子代理。本轮到此结束即可，不要轮询；结果完成后会自动发到本对话。"))
-                }
-                !wait && goal != null -> {
-                    val fullTask = taskWithContext(goal, context)
-                    runner.spawnBackground(
-                        conversationId = ctx.conversationId,
-                        subAgent = genericSubAgent(outputSchema),
-                        task = fullTask,
-                        target = target,
-                        onApproval = approvalHandler(ctx),
-                        onMessage = { msg -> onMessage(runKey, msg) },
-                        inputJson = obj.toString(),
-                        toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
-                        runKey = runKey,
-                    )
-                    listOf(UIMessagePart.Text("已在后台派出子代理。本轮到此结束即可，不要轮询 delegate_results；结果完成后会自动发到本对话。"))
-                }
-                // wait=true：同步等结果，返回时把工作流快照写进 metadata
                 taskList.isNotEmpty() -> {
                     val subAgent = genericSubAgent(null)
                     val onApproval = approvalHandler(ctx)

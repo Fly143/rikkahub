@@ -31,10 +31,32 @@ import org.koin.compose.koinInject
  * delegate_task 的渲染器：把子代理的工作流（每步推理/文本/工具调用与输出）展示出来，
  * 让子代理像主代理一样可见，而不是只有一个转圈的 delegate_task。
  */
-object DelegateTaskToolUI : ToolUIRenderer {
-    override val toolName: String = "delegate_task"
+object DelegateTaskToolUI {
+    /** 后台 delegate_task 的渲染器 */
+    val Background = DelegateTaskToolRenderer("delegate_task")
+    /** 同步 delegate_task_sync 的渲染器 */
+    val Sync = DelegateTaskToolRenderer("delegate_task_sync")
+}
+
+class DelegateTaskToolRenderer(
+    override val toolName: String,
+) : ToolUIRenderer {
 
     private fun runKey(context: ToolUIContext): String = context.arguments.toString().hashCode().toString()
+
+    /** 后台状态按 runKey（批量是 runKey#i）聚合：任一在跑就算在跑 */
+    private fun aggregateState(
+        states: Map<String, SubAgentRunner.BackgroundState>,
+        key: String,
+    ): SubAgentRunner.BackgroundState? {
+        val own = states[key]
+        val batch = states.entries.filter { it.key.startsWith("$key#") }.map { it.value }
+        val all = listOfNotNull(own) + batch
+        if (all.isEmpty()) return null
+        return all.firstOrNull { it.status == "running" }
+            ?: all.firstOrNull { it.status == "failed" }
+            ?: all.maxByOrNull { it.lastUpdateMs }
+    }
 
     private fun messages(context: ToolUIContext, runs: Map<String, UIMessage>): List<UIMessage> {
         val key = runKey(context)
@@ -80,7 +102,7 @@ object DelegateTaskToolUI : ToolUIRenderer {
         val states by runner.backgroundStates.collectAsStateWithLifecycle()
         val msgs = messages(context, runs)
         val toolCount = msgs.sumOf { m -> m.parts.count { it is UIMessagePart.Tool } }
-        val st = states[runKey(context)]
+        val st = aggregateState(states, runKey(context))
         val text = when {
             st?.status == "running" -> "子代理运行中 · ${st.stepCount} 步 · 已调用工具 $toolCount 次"
             st?.status == "failed" -> "子代理失败：${st.error ?: "未知错误"}"
@@ -103,7 +125,7 @@ object DelegateTaskToolUI : ToolUIRenderer {
         val runner = koinInject<SubAgentRunner>()
         val states by runner.backgroundStates.collectAsStateWithLifecycle()
         val msgs = messages(context, runs)
-        val st = states[runKey(context)]
+        val st = aggregateState(states, runKey(context))
         Column(
             modifier = Modifier
                 .fillMaxHeight(0.8f)

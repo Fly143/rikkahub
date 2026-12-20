@@ -121,7 +121,10 @@ internal fun Conversation.withToolSnapshot(
                         if (hit) {
                             matched = true
                             val existing: Map<String, JsonElement> = part.metadata ?: emptyMap()
-                            val meta = JsonObject(existing + ("subagent_runs" to snapshot))
+                            // subagent_runs 是 { runKey: snapshot } 的映射：后台批量任务会分批回填，必须合并而不是覆盖
+                            val existingRuns = (existing["subagent_runs"] as? JsonObject) ?: JsonObject(emptyMap())
+                            val mergedRuns = JsonObject(existingRuns + snapshot)
+                            val meta = JsonObject(existing + ("subagent_runs" to mergedRuns))
                             part.copy(metadata = meta)
                         } else {
                             part

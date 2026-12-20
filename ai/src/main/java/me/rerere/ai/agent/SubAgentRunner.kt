@@ -13,6 +13,8 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.TextGenerationParams
@@ -76,10 +78,10 @@ class SubAgentRunner(
      * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
      * 未设置时退回内存队列，由 delegate_results 工具取回。
      */
-    private val backgroundSink = AtomicReference<((String, String, String?, String?, String?) -> Unit)?>(null)
+    private val backgroundSink = AtomicReference<((String, String, String?, String?, String?, String?) -> Unit)?>(null)
 
     fun setBackgroundSink(
-        sink: ((conversationId: String, text: String, inputJson: String?, snapshotJson: String?, toolCallId: String?) -> Unit)?,
+        sink: ((conversationId: String, text: String, inputJson: String?, snapshotJson: String?, toolCallId: String?, runKey: String?) -> Unit)?,
     ) {
         backgroundSink.set(sink)
     }
@@ -194,16 +196,22 @@ class SubAgentRunner(
                             if (steps.size > 40) appendLine("… 其余 ${steps.size - 40} 步省略")
                         }
                     }
-                    val snapshotJson = synchronized(collected) {
-                        runCatching { json.encodeToString(SubAgentRunSnapshot.serializer(), buildRunSnapshot(collected.toList())) }.getOrNull()
-                    }
+                    // 快照包成 { runKey: snapshot }，ChatService 会按 key 合并进工具 metadata 的 subagent_runs，
+                    // 渲染器再按同一 runKey 取回（批量任务用 runKey#i 区分）。
+                    val runSnapshot = synchronized(collected) { buildRunSnapshot(collected.toList()) }
+                    val snapshotJson = if (runKey == null) null else runCatching {
+                        val wrapped = buildJsonObject {
+                            put(runKey, json.encodeToJsonElement(SubAgentRunSnapshot.serializer(), runSnapshot))
+                        }
+                        json.encodeToString(JsonObject.serializer(), wrapped)
+                    }.getOrNull()
                     updateBackgroundState(
                         runKey,
                         if (record.error != null) "failed" else "done",
                         synchronized(collected) { collected.size },
                         record.error,
                     )
-                    runCatching { sink.invoke(conversationId, notice, inputJson, snapshotJson, toolCallId) }
+                    runCatching { sink.invoke(conversationId, notice, inputJson, snapshotJson, toolCallId, runKey) }
                 } else {
                     backgroundResults.computeIfAbsent(conversationId) {
                         Collections.synchronizedList(mutableListOf<BackgroundResult>())
