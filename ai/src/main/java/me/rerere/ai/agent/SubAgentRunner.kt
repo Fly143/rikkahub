@@ -44,6 +44,27 @@ class SubAgentRunner(
     private val jobs = ConcurrentHashMap<String, Job>()
     private val activeCounts = ConcurrentHashMap<String, Int>()
 
+    /** 后台子代理运行状态，供 UI 显示"运行中/已完成/失败" */
+    data class BackgroundState(
+        val status: String,
+        val stepCount: Int,
+        val lastUpdateMs: Long,
+        val error: String?,
+    )
+
+    private val _backgroundStates = kotlinx.coroutines.flow.MutableStateFlow<Map<String, BackgroundState>>(emptyMap())
+    val backgroundStates: kotlinx.coroutines.flow.StateFlow<Map<String, BackgroundState>> = _backgroundStates
+
+    private fun updateBackgroundState(runKey: String?, status: String, steps: Int, error: String? = null) {
+        if (runKey == null) return
+        _backgroundStates.value = _backgroundStates.value + (runKey to BackgroundState(
+            status = status,
+            stepCount = steps,
+            lastUpdateMs = System.currentTimeMillis(),
+            error = error,
+        ))
+    }
+
     /** conversationId -> 已完成的后台结果队列 */
     private val backgroundResults = ConcurrentHashMap<String, MutableList<BackgroundResult>>()
 
@@ -124,10 +145,12 @@ class SubAgentRunner(
         onMessage: ((UIMessage) -> Unit)? = null,
         inputJson: String? = null,
         toolCallId: String? = null,
+        runKey: String? = null,
     ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
         backgroundPending.merge(conversationId, 1, Int::plus)
+        updateBackgroundState(runKey, "running", 0)
 
         val job = scope.async {
             semaphore.withPermit {
@@ -139,6 +162,7 @@ class SubAgentRunner(
                         val idx = collected.indexOfFirst { it.id == msg.id }
                         if (idx >= 0) collected[idx] = msg else collected.add(msg)
                     }
+                    updateBackgroundState(runKey, "running", synchronized(collected) { collected.size })
                     onMessage?.invoke(msg)
                 }
                 val record = try {
@@ -173,6 +197,12 @@ class SubAgentRunner(
                     val snapshotJson = synchronized(collected) {
                         runCatching { json.encodeToString(SubAgentRunSnapshot.serializer(), buildRunSnapshot(collected.toList())) }.getOrNull()
                     }
+                    updateBackgroundState(
+                        runKey,
+                        if (record.error != null) "failed" else "done",
+                        synchronized(collected) { collected.size },
+                        record.error,
+                    )
                     runCatching { sink.invoke(conversationId, notice, inputJson, snapshotJson, toolCallId) }
                 } else {
                     backgroundResults.computeIfAbsent(conversationId) {

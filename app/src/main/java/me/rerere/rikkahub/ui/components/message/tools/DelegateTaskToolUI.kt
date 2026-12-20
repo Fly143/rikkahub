@@ -21,9 +21,11 @@ import he.rerere.rikkahub.ui.components.message.MessagePartsBlock
 import he.rerere.rikkahub.utils.JsonInstant
 import kotlinx.serialization.json.JsonObject
 import me.rerere.ai.agent.SubAgentRunSnapshot
+import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.agent.snapshotToMessages
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
+import org.koin.compose.koinInject
 
 /**
  * delegate_task 的渲染器：把子代理的工作流（每步推理/文本/工具调用与输出）展示出来，
@@ -74,12 +76,17 @@ object DelegateTaskToolUI : ToolUIRenderer {
     @Composable
     override fun Summary(context: ToolUIContext) {
         val runs by SubAgentRunStore.runs.collectAsStateWithLifecycle()
+        val runner = koinInject<SubAgentRunner>()
+        val states by runner.backgroundStates.collectAsStateWithLifecycle()
         val msgs = messages(context, runs)
         val toolCount = msgs.sumOf { m -> m.parts.count { it is UIMessagePart.Tool } }
-        val text = if (context.loading) {
-            "子代理工作中… 已调用工具 $toolCount 次"
-        } else {
-            "子代理已完成 · 共调用工具 $toolCount 次"
+        val st = states[runKey(context)]
+        val text = when {
+            st?.status == "running" -> "子代理运行中 · ${st.stepCount} 步 · 已调用工具 $toolCount 次"
+            st?.status == "failed" -> "子代理失败：${st.error ?: "未知错误"}"
+            st?.status == "done" -> "子代理已完成 · ${st.stepCount} 步"
+            context.loading -> "子代理工作中 · 已调用工具 $toolCount 次"
+            else -> "子代理已完成 · 共调用工具 $toolCount 次"
         }
         Text(
             text = text,
@@ -93,7 +100,10 @@ object DelegateTaskToolUI : ToolUIRenderer {
     @Composable
     override fun Preview(context: ToolUIContext, onDismissRequest: () -> Unit) {
         val runs by SubAgentRunStore.runs.collectAsStateWithLifecycle()
+        val runner = koinInject<SubAgentRunner>()
+        val states by runner.backgroundStates.collectAsStateWithLifecycle()
         val msgs = messages(context, runs)
+        val st = states[runKey(context)]
         Column(
             modifier = Modifier
                 .fillMaxHeight(0.8f)
@@ -103,6 +113,15 @@ object DelegateTaskToolUI : ToolUIRenderer {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(text = "子代理工作流", style = MaterialTheme.typography.headlineSmall)
+
+            val statusText = when {
+                st?.status == "running" -> "● 运行中 · ${st.stepCount} 步 · 最后更新 ${((System.currentTimeMillis() - st.lastUpdateMs) / 1000)}s 前"
+                st?.status == "failed" -> "✕ 失败：${st.error ?: "未知错误"}"
+                st?.status == "done" -> "✓ 已完成 · ${st.stepCount} 步"
+                context.loading -> "● 运行中"
+                else -> "✓ 已完成"
+            }
+            Text(text = statusText, style = MaterialTheme.typography.bodySmall)
 
             val goal = context.arguments.getStringContent("goal")
             val ctxText = context.arguments.getStringContent("context")

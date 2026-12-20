@@ -213,6 +213,7 @@ class SubAgentToolFactory(
                         onMessage = { msg -> onMessage(runKey, msg) },
                         inputJson = obj.toString(),
                         toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
+                        runKey = runKey,
                     )
                     listOf(UIMessagePart.Text("已在后台派出子代理。本轮到此结束即可，不要轮询 delegate_results；结果完成后会自动发到本对话。"))
                 }
