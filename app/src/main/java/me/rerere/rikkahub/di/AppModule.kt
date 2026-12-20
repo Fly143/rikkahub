@@ -214,17 +214,23 @@ val appModule = module {
         )
     }
 
-    // 后台子代理结果自动回投：完成后作为一条新消息投回对话并触发主代理继续（对齐 Hermes）
+    // 后台子代理结果自动回投：完成后以「通知气泡」投回对话并触发主代理继续（对齐 Hermes）。
+    // 不用 sendMessage 是因为它会写成用户消息，看起来像用户自己发了一条。
     single(createdAtStart = true) {
         val runner = get<SubAgentRunner>()
-        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson, toolCallId, _ ->
+        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson, toolCallId, runKey ->
             runCatching {
                 val chatService = get<ChatService>()
                 val uid = kotlin.uuid.Uuid.parse(conversationId)
-                chatService.sendMessage(
+                // 用通知气泡回投，而不是 sendMessage：sendMessage 会写成用户消息，看起来像你自己发了条消息。
+                // 通知节点在请求时由 expandNotices 展开成一条合成 user 消息，模型照样能收到结果。
+                chatService.postNotice(
                     conversationId = uid,
-                    content = listOf(me.rerere.ai.ui.UIMessagePart.Text(text)),
-                    answer = true,
+                    key = "subagent-${runKey ?: toolCallId ?: text.hashCode()}",
+                    notice = me.rerere.ai.ui.UIMessagePart.Notice(
+                        title = "后台子代理完成",
+                        text = text,
+                    ),
                 )
                 // 把工作流快照回填到原 delegate_task 工具气泡（按 toolCallId 精确定位），重开/重启后仍可查看
                 chatService.attachSubAgentSnapshot(uid, toolCallId, inputJson, snapshotJson)

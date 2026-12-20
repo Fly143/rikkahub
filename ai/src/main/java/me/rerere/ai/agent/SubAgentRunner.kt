@@ -176,12 +176,12 @@ class SubAgentRunner(
                 val sink = backgroundSink.get()
                 if (sink != null) {
                     val notice = buildString {
-                        appendLine("【后台子代理完成】")
+                        appendLine("后台子代理已完成。")
                         appendLine("任务：$task")
                         if (record.error != null) {
                             appendLine("失败：${record.error}")
                         } else {
-                            appendLine("结果：${record.result?.summary ?: ""}")
+                            appendLine("结果：${record.result?.summary ?: \"\"}")
                         }
                         val steps = synchronized(collected) { collected.toList() }
                         if (steps.isNotEmpty()) {
