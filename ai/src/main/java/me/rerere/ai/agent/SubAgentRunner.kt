@@ -348,32 +348,14 @@ class SubAgentRunner(
             }
             val maxSteps = subAgent.maxSteps.coerceAtMost(target.maxSteps)
 
-            val schema = subAgent.outputSchema
+            // 子代理想怎么输出就怎么输出：不塞输出契约/偏好、不校验、不重试，只跑一轮。
+            // 结构化是 app 层的事（SubAgentFormat 负责把 JSON 结果展开成可读文本）。
+            val taskMessage = (if (!sharedContext.isNullOrBlank()) {
+                "$task\n\n## Context\n$sharedContext"
+            } else {
+                task
+            }).trim()
 
-            // outputSchema 只是「如果方便」的偏好：不强制、不校验、不重试。
-            // 子代理想怎么输出就怎么输出（写小说就写正文、调研就写要点、改代码就改文件），
-            // 结构化是 app 层的事 —— SubAgentFormat 负责把 JSON 结果展开成可读文本。
-            val taskMessage = buildString {
-                append(task)
-                if (!sharedContext.isNullOrBlank()) {
-                    appendLine()
-                    appendLine("## Context")
-                    append(sharedContext)
-                }
-                if (schema != null) {
-                    appendLine()
-                    appendLine("## Output Preference (optional)")
-                    appendLine(
-                        "If it fits the task, returning the result as a JSON object matching this schema " +
-                            "makes it easier to present. If it doesn't fit, just answer naturally."
-                    )
-                    appendLine("```json")
-                    append(json.encodeToString(JsonObject.serializer(), schema))
-                    appendLine("```")
-                }
-            }.trim()
-
-            // 只跑一轮：模型输出什么就是什么，绝不因为「不符合 schema」再写一遍
             val result = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
             SubAgentResult(result, null, null)
         } finally {

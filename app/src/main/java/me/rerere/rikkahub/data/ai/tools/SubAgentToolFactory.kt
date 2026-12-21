@@ -36,7 +36,6 @@ import kotlinx.coroutines.coroutineScope
  * 支持：
  * - `delegate_task(goal, context)`：单任务，**一律后台**执行，立即返回，完成后自动回投对话
  * - `delegate_task(tasks=[{goal, context}])`：批量并行，同样后台
- * - `delegate_task(..., output_schema=...)`：输出偏好（不强制，app 层负责把结果格式化）
  * - `delegate_task(..., model=...)`：指定子代理用的模型
  * - `delegate_task_sync(...)`：同步版，前台等结果（仅在后续步骤必须马上用到结果时用）
  */
@@ -62,7 +61,7 @@ class SubAgentToolFactory(
     )
 
     /** 每次调用现造一个通用子代理配置（无固定人格） */
-    private fun genericSubAgent(outputSchema: JsonObject?): SubAgent = SubAgent(
+    private fun genericSubAgent(): SubAgent = SubAgent(
         name = "delegate",
         description = "",
         systemPrompt = GENERIC_SUBAGENT_PROMPT,
@@ -70,7 +69,6 @@ class SubAgentToolFactory(
         tools = emptyList(),
         maxSteps = defaultMaxSteps,
         maxConcurrent = defaultMaxConcurrent,
-        outputSchema = outputSchema,
     )
 
     private fun resolveTarget(modelId: String?, ctx: Context): SubAgentTarget {
@@ -100,7 +98,6 @@ class SubAgentToolFactory(
                 appendLine("需要时用 `delegate_task` 把任务派给子代理，它在独立上下文运行、只回摘要，你看不到它的中间过程。")
                 appendLine("- 单任务：`delegate_task(goal=..., context=...)`")
                 appendLine("- 并行批处理：`delegate_task(tasks=[{goal, context}, ...])`")
-                appendLine("- 输出偏好：加 `output_schema`（JSON Schema），方便时按它输出 JSON（不强制）")
                 appendLine("- 换模型：加 `model`（模型 id）")
                 appendLine("`delegate_task` 一律后台执行，立即返回，完成后结果自动发到本对话；" +
                     "只有后续步骤必须马上拿到结果时才用 `delegate_task_sync`。")
@@ -130,10 +127,6 @@ class SubAgentToolFactory(
                             put("required", buildJsonObject {})
                         })
                     })
-                    put("output_schema", buildJsonObject {
-                        put("type", "object")
-                        put("description", "可选 JSON Schema，作为输出偏好（不强制）：子代理方便时按它输出 JSON，不方便就自由输出；结果由 app 层格式化。")
-                    })
                     put("model", buildJsonObject {
                         put("type", "string")
                         put("description", "可选，子代理使用的模型 id。省略则复用主代理模型。")
@@ -145,7 +138,6 @@ class SubAgentToolFactory(
             val obj = it.jsonObject
             val modelId = (obj["model"] as? JsonPrimitive)?.contentOrNull
             val target = resolveTarget(modelId, ctx)
-            val outputSchema = obj["output_schema"] as? JsonObject
             val context = (obj["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
             val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
 
@@ -159,7 +151,7 @@ class SubAgentToolFactory(
             when {
                 // 批量：每个任务一个后台子代理，key 形如 runKey#i，与渲染器对齐
                 taskList.isNotEmpty() -> {
-                    val subAgent = genericSubAgent(null)
+                    val subAgent = genericSubAgent()
                     val onApproval = approvalHandler(ctx)
                     taskList.forEachIndexed { i, t ->
                         runner.spawnBackground(
@@ -180,7 +172,7 @@ class SubAgentToolFactory(
                     val fullTask = taskWithContext(goal, context)
                     runner.spawnBackground(
                         conversationId = ctx.conversationId,
-                        subAgent = genericSubAgent(outputSchema),
+                        subAgent = genericSubAgent(),
                         task = fullTask,
                         target = target,
                         onApproval = approvalHandler(ctx),
@@ -211,7 +203,6 @@ class SubAgentToolFactory(
                 appendLine("同步版委派：阻塞当前回合直到子代理结束。默认请用 `delegate_task`（后台）。")
                 appendLine("- 单任务：`delegate_task_sync(goal=..., context=...)`")
                 appendLine("- 并行批处理：`delegate_task_sync(tasks=[{goal, context}, ...])`")
-                appendLine("- 输出偏好：加 `output_schema`（JSON Schema，不强制）")
                 appendLine("- 换模型：加 `model`（模型 id）")
             }
         },
@@ -238,10 +229,6 @@ class SubAgentToolFactory(
                             put("required", buildJsonObject {})
                         })
                     })
-                    put("output_schema", buildJsonObject {
-                        put("type", "object")
-                        put("description", "可选 JSON Schema，作为输出偏好（不强制）：子代理方便时按它输出 JSON，不方便就自由输出；结果由 app 层格式化。")
-                    })
                     put("model", buildJsonObject {
                         put("type", "string")
                         put("description", "可选，子代理使用的模型 id。省略则复用主代理模型。")
@@ -253,7 +240,6 @@ class SubAgentToolFactory(
             val obj = it.jsonObject
             val modelId = (obj["model"] as? JsonPrimitive)?.contentOrNull
             val target = resolveTarget(modelId, ctx)
-            val outputSchema = obj["output_schema"] as? JsonObject
             val context = (obj["context"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
             val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
 
@@ -286,7 +272,7 @@ class SubAgentToolFactory(
 
             when {
                 taskList.isNotEmpty() -> {
-                    val subAgent = genericSubAgent(null)
+                    val subAgent = genericSubAgent()
                     val onApproval = approvalHandler(ctx)
                     val results = coroutineScope {
                         taskList.mapIndexed { i, t ->
@@ -306,7 +292,7 @@ class SubAgentToolFactory(
                 goal != null -> {
                     val fullTask = taskWithContext(goal, context)
                     val result = runner.spawn(
-                        subAgent = genericSubAgent(outputSchema),
+                        subAgent = genericSubAgent(),
                         task = fullTask,
                         target = target,
                         onApproval = approvalHandler(ctx),
