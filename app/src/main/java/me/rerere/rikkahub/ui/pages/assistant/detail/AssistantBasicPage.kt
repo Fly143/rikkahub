@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.ai.provider.ModelType
 import he.rerere.rikkahub.R
 import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.datastore.findModelById
 import he.rerere.rikkahub.data.model.Assistant
 import he.rerere.rikkahub.ui.components.ai.ModelField
 import he.rerere.rikkahub.ui.components.ai.ModelListSheet
@@ -130,6 +131,18 @@ internal fun AssistantBasicContent(
         state = subAgentModelListState,
         onSelect = { onUpdate(assistant.copy(subAgentModelId = it.id)) },
     )
+
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    // 子代理模型的实际落点：本助手 → 全局子代理模型 → 聊天模型
+    val effectiveSubAgentModel = (assistant.subAgentModelId ?: settings.subAgentModelId)
+        ?.let { providers.findModelById(it) }
+        ?: providers.findModelById(assistant.chatModelId ?: settings.chatModelId)
+    // 没单独设时，把「实际会用哪个模型」直接写出来，别只说"跟随"让人猜
+    val subAgentPlaceholder = when {
+        effectiveSubAgentModel == null -> "跟随全局设置"
+        settings.subAgentModelId != null -> "跟随全局：${effectiveSubAgentModel.displayName}"
+        else -> "跟随聊天模型：${effectiveSubAgentModel.displayName}"
+    }
 
     Column(
         modifier = Modifier
@@ -239,12 +252,14 @@ internal fun AssistantBasicContent(
             }
             formItem(
                 headlineContent = { Text("子代理模型") },
-                supportingContent = { Text("子代理被委派任务时使用的模型；留空则跟随全局子代理模型（设置 → 默认模型和提示词）") },
+                supportingContent = {
+                    Text("子代理被委派任务时使用的模型。优先级：本助手 → 全局子代理模型（设置 → 默认模型和提示词）→ 聊天模型")
+                },
             ) {
                 ModelField(
                     model = subAgentModelListState.currentModel,
                     onClick = { subAgentModelListState.open() },
-                    placeholder = "跟随主模型",
+                    placeholder = subAgentPlaceholder,
                     onClear = if (assistant.subAgentModelId != null) {
                         { onUpdate(assistant.copy(subAgentModelId = null)) }
                     } else {

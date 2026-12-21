@@ -26,7 +26,7 @@ import he.rerere.rikkahub.data.datastore.Settings
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-private const val API_URL = "https://api.github.com/repos/Fly143/rikkahub/releases/tags/nightly"
+private const val API_URL = "https://api.github.com/repos/Fly143/rikkahub/releases/latest"
 
 class UpdateChecker(
     private val client: OkHttpClient,
