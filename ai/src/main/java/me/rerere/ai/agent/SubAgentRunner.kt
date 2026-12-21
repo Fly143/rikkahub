@@ -11,8 +11,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -352,6 +350,9 @@ class SubAgentRunner(
 
             val schema = subAgent.outputSchema
 
+            // outputSchema 只是「如果方便」的偏好：不强制、不校验、不重试。
+            // 子代理想怎么输出就怎么输出（写小说就写正文、调研就写要点、改代码就改文件），
+            // 结构化是 app 层的事 —— SubAgentFormat 负责把 JSON 结果展开成可读文本。
             val taskMessage = buildString {
                 append(task)
                 if (!sharedContext.isNullOrBlank()) {
@@ -359,53 +360,25 @@ class SubAgentRunner(
                     appendLine("## Context")
                     append(sharedContext)
                 }
-                // 输出契约第一轮就带上：否则子代理会先把正文写一遍、schema 校验失败再重写一遍，
-                // 工作流里就是同一篇小说写了两遍，白烧一倍 token
                 if (schema != null) {
                     appendLine()
-                    append(outputContractBlock(schema))
+                    appendLine("## Output Preference (optional)")
+                    appendLine(
+                        "If it fits the task, returning the result as a JSON object matching this schema " +
+                            "makes it easier to present. If it doesn't fit, just answer naturally."
+                    )
+                    appendLine("```json")
+                    append(json.encodeToString(JsonObject.serializer(), schema))
+                    appendLine("```")
                 }
             }.trim()
 
-            val firstResult =
-                executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
-
-            if (schema == null) {
-                return SubAgentResult(firstResult, null, null)
-            }
-
-            val validation = validateSchema(firstResult, schema)
-            if (validation.isValid) {
-                return SubAgentResult(firstResult, true, null)
-            }
-
-            val retryTask = buildString {
-                append(taskMessage)
-                appendLine()
-                append(outputContractBlock(schema))
-                appendLine()
-                appendLine("Previous attempt failed validation:")
-                appendLine(validation.errors ?: "Unknown error")
-            }
-            val retryResult = executeTurn(subAgent, target, retryTask, tools, maxSteps, onProgress, onMessage)
-            val retryValidation = validateSchema(retryResult, schema)
-            return SubAgentResult(
-                summary = retryResult,
-                schemaValid = retryValidation.isValid,
-                schemaErrors = if (retryValidation.isValid) null else retryValidation.errors,
-            )
+            // 只跑一轮：模型输出什么就是什么，绝不因为「不符合 schema」再写一遍
+            val result = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
+            SubAgentResult(result, null, null)
         } finally {
             activeCounts.compute(subAgent.name) { _, c -> maxOf(0, (c ?: 1) - 1) }
         }
-    }
-
-    /** 输出契约块：告诉子代理最终回复只能是符合该 JSON Schema 的 JSON 值 */
-    private fun outputContractBlock(schema: JsonObject): String = buildString {
-        appendLine("## Output Contract")
-        appendLine("Your FINAL response must be ONLY the JSON value that validates against this JSON Schema:")
-        appendLine("```json")
-        append(json.encodeToString(JsonObject.serializer(), schema))
-        appendLine("```")
     }
 
     private suspend fun executeTurn(
@@ -467,108 +440,6 @@ class SubAgentRunner(
         }
     }
 
-    private fun validateSchema(output: String, schema: JsonObject): SchemaValidation {
-        val jsonText = extractJson(output) ?: return SchemaValidation(
-            isValid = false,
-            errors = "Output is not valid JSON. Expected JSON matching schema.",
-        )
-        return try {
-            val jsonElement = json.parseToJsonElement(jsonText)
-            validateAgainstSchema(jsonElement, schema)
-        } catch (e: Exception) {
-            SchemaValidation(isValid = false, errors = "JSON parse error: ${e.message}")
-        }
-    }
-
-    private fun extractJson(output: String): String? {
-        val trimmed = output.trim()
-        if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-            val end = findJsonEnd(trimmed, 0)
-            if (end >= 0) return trimmed.substring(0, end + 1)
-        }
-        val fenceMatch = Regex("```(?:json)?\\s*\\n?([\\s\\S]*?)```").find(output)
-        if (fenceMatch != null) return fenceMatch.groupValues[1].trim()
-        val objStart = trimmed.indexOf('{')
-        if (objStart >= 0) {
-            val end = findJsonEnd(trimmed, objStart)
-            if (end >= 0) return trimmed.substring(objStart, end + 1)
-        }
-        val arrStart = trimmed.indexOf('[')
-        if (arrStart >= 0) {
-            val end = findJsonEnd(trimmed, arrStart)
-            if (end >= 0) return trimmed.substring(arrStart, end + 1)
-        }
-        return null
-    }
-
-    private fun findJsonEnd(s: String, start: Int): Int {
-        val open = if (start < s.length) s[start] else return -1
-        val close = when (open) {
-            '{' -> '}'
-            '[' -> ']'
-            else -> return -1
-        }
-        var depth = 0
-        var inString = false
-        var escaped = false
-        for (i in start until s.length) {
-            val c = s[i]
-            if (escaped) { escaped = false; continue }
-            if (c == '\\') { escaped = true; continue }
-            if (c == '"') { inString = !inString; continue }
-            if (inString) continue
-            when (c) {
-                open -> depth++
-                close -> {
-                    depth--
-                    if (depth == 0) return i
-                }
-            }
-        }
-        return -1
-    }
-
-    private fun validateAgainstSchema(element: JsonElement, schema: JsonObject): SchemaValidation {
-        val typeElement = schema["type"]
-        val type = if (typeElement is JsonPrimitive) typeElement.content else null
-        val requiredElement = schema["required"]
-        val required = if (requiredElement is JsonArray) {
-            requiredElement.mapNotNull { (it as? JsonPrimitive)?.content }
-        } else {
-            null
-        }
-
-        if (type != null) {
-            val actualType = when (element) {
-                is JsonObject -> "object"
-                is JsonArray -> "array"
-                is JsonPrimitive -> {
-                    val content = element.content
-                    when {
-                        content == "true" || content == "false" -> "boolean"
-                        content == "null" -> "null"
-                        content.toLongOrNull() != null -> "number"
-                        else -> "string"
-                    }
-                }
-                else -> "unknown"
-            }
-            if (actualType != type) {
-                return SchemaValidation(false, "Expected type '$type' but got '$actualType'")
-            }
-        }
-
-        if (type == "object" && required != null) {
-            val obj = element as? JsonObject
-                ?: return SchemaValidation(false, "Expected object for required check")
-            val missing = required.filter { it !in obj }
-            if (missing.isNotEmpty()) {
-                return SchemaValidation(false, "Missing required fields: ${missing.joinToString()}")
-            }
-        }
-        return SchemaValidation(true, null)
-    }
-
     private class SubAgentHooks(
         private val subAgent: SubAgent,
         private val target: SubAgentTarget,
@@ -621,8 +492,3 @@ class SubAgentRunner(
         override suspend fun shouldPause(message: UIMessage) = false
     }
 }
-
-private data class SchemaValidation(
-    val isValid: Boolean,
-    val errors: String?,
-)

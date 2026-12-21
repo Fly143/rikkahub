@@ -36,7 +36,7 @@ import kotlinx.coroutines.coroutineScope
  * 支持：
  * - `delegate_task(goal, context)`：单任务，**一律后台**执行，立即返回，完成后自动回投对话
  * - `delegate_task(tasks=[{goal, context}])`：批量并行，同样后台
- * - `delegate_task(..., output_schema=...)`：结构化输出契约（校验失败自动重试）
+ * - `delegate_task(..., output_schema=...)`：输出偏好（不强制，app 层负责把结果格式化）
  * - `delegate_task(..., model=...)`：指定子代理用的模型
  * - `delegate_task_sync(...)`：同步版，前台等结果（仅在后续步骤必须马上用到结果时用）
  */
@@ -100,7 +100,7 @@ class SubAgentToolFactory(
                 appendLine("需要时用 `delegate_task` 把任务派给子代理，它在独立上下文运行、只回摘要，你看不到它的中间过程。")
                 appendLine("- 单任务：`delegate_task(goal=..., context=...)`")
                 appendLine("- 并行批处理：`delegate_task(tasks=[{goal, context}, ...])`")
-                appendLine("- 结构化输出：加 `output_schema`（JSON Schema），子代理最终回复必须是符合它的 JSON")
+                appendLine("- 输出偏好：加 `output_schema`（JSON Schema），方便时按它输出 JSON（不强制）")
                 appendLine("- 换模型：加 `model`（模型 id）")
                 appendLine("`delegate_task` 一律后台执行，立即返回，完成后结果自动发到本对话；" +
                     "只有后续步骤必须马上拿到结果时才用 `delegate_task_sync`。")
@@ -132,7 +132,7 @@ class SubAgentToolFactory(
                     })
                     put("output_schema", buildJsonObject {
                         put("type", "object")
-                        put("description", "可选 JSON Schema，约束子代理最终输出（仅单任务生效）。")
+                        put("description", "可选 JSON Schema，作为输出偏好（不强制）：子代理方便时按它输出 JSON，不方便就自由输出；结果由 app 层格式化。")
                     })
                     put("model", buildJsonObject {
                         put("type", "string")
@@ -211,7 +211,7 @@ class SubAgentToolFactory(
                 appendLine("同步版委派：阻塞当前回合直到子代理结束。默认请用 `delegate_task`（后台）。")
                 appendLine("- 单任务：`delegate_task_sync(goal=..., context=...)`")
                 appendLine("- 并行批处理：`delegate_task_sync(tasks=[{goal, context}, ...])`")
-                appendLine("- 结构化输出：加 `output_schema`（JSON Schema）")
+                appendLine("- 输出偏好：加 `output_schema`（JSON Schema，不强制）")
                 appendLine("- 换模型：加 `model`（模型 id）")
             }
         },
@@ -240,7 +240,7 @@ class SubAgentToolFactory(
                     })
                     put("output_schema", buildJsonObject {
                         put("type", "object")
-                        put("description", "可选 JSON Schema，约束子代理最终输出（仅单任务生效）。")
+                        put("description", "可选 JSON Schema，作为输出偏好（不强制）：子代理方便时按它输出 JSON，不方便就自由输出；结果由 app 层格式化。")
                     })
                     put("model", buildJsonObject {
                         put("type", "string")
