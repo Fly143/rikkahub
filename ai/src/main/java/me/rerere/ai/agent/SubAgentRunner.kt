@@ -358,7 +358,7 @@ class SubAgentRunner(
             }
 
             val result = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
-            SubAgentResult(result, null, null)
+            return SubAgentResult(result, null, null)
         } finally {
             activeCounts.compute(subAgent.name) { _, c -> maxOf(0, (c ?: 1) - 1) }
         }
