@@ -14,6 +14,30 @@ Click to join our Discord server 👉 [【RikkaHub】](https://discord.gg/9weBqx
   <img src="docs/img/poster.png" alt="RikkaHub" width="800" />
 </div>
 
+## 🛠️ About this fork
+
+> This repository is a fork of [rikkahub/rikkahub](https://github.com/rikkahub/rikkahub).
+>
+> **The package name is `he.rerere.rikkahub`**, so it installs **side by side with upstream** — separate data, settings and notifications. No need to switch back and forth between two builds.
+
+### Sub-agents
+
+Modelled on [Hermes Agent](https://github.com/NousResearch/hermes-agent): the main agent can delegate a task to a sub-agent running in an **isolated context**. The sub-agent never sees the main conversation — only the task it was given — and hands back its result.
+
+- **`delegate_task` (background by default)**: returns immediately, the main agent keeps chatting; when the sub-agent finishes, its result is posted back into the conversation — no polling, no nudging
+- **`delegate_task_sync`**: for when the next step needs the result right away; blocks the current turn
+- **Batch parallelism**: `tasks=[{goal, context}, ...]` spawns several at once
+- **Visible workflow**: the tool bubble streams every sub-agent step (reasoning / text / tool calls); the finished workflow is snapshotted into the message, so it survives reopening the conversation or restarting the app
+- **Unified approval**: dangerous tools go through the same approval dialog; nothing runs unattended
+- **Per-task model**: set globally (Settings → Default Model and Prompt → Subagent Model) or per assistant; `delegate_task` can also override it per call
+- **Context isolation**: `CONTEXT:` / `TASK:` two-part input, and the system prompt carries no per-task content (prefix-cache friendly)
+- **Robustness**: automatic retries on network/DNS failures, a no-output watchdog that stops a sub-agent silent for 180s, concurrency capped at 10
+
+### Other
+
+- GitHub Actions builds the APK (manual trigger)
+- In-app "check for updates" points at this repository's releases
+
 ## 🚀 Download
 
 🔗 [Download from Website](https://rikka-ai.com/download) (Recommended)
@@ -56,29 +80,6 @@ Click to join our Discord server 👉 [【RikkaHub】](https://discord.gg/9weBqx
 - 🌐 Custom HTTP request headers and request bodies
 - 💌 Silly Tavern character card import
 - 👥 Sub-agents: delegate tasks in the background, watch the workflow, results posted back automatically
-
-## 🛠️ What this fork adds
-
-> This repository is a fork of [rikkahub/rikkahub](https://github.com/rikkahub/rikkahub). The package name is `he.rerere.rikkahub`, and it adds a sub-agent system on top of upstream.
-
-### Sub-agents
-
-Modelled on [Hermes Agent](https://github.com/NousResearch/hermes-agent): the main agent can delegate a task to a sub-agent running in an **isolated context**. The sub-agent never sees the main conversation — only the task it was given — and hands back its result.
-
-- **`delegate_task` (background by default)**: returns immediately, the main agent keeps chatting; when the sub-agent finishes, its result is posted back into the conversation — no polling, no nudging
-- **`delegate_task_sync`**: for when the next step needs the result right away; blocks the current turn
-- **Batch parallelism**: `tasks=[{goal, context}, ...]` spawns several at once
-- **Visible workflow**: the tool bubble streams every sub-agent step (reasoning / text / tool calls); the finished workflow is snapshotted into the message, so it survives reopening the conversation or restarting the app
-- **Unified approval**: dangerous tools go through the same approval dialog; nothing runs unattended
-- **Per-task model**: set globally (Settings → Default Model and Prompt → Subagent Model) or per assistant; `delegate_task` can also override it per call
-- **Context isolation**: `CONTEXT:` / `TASK:` two-part input, and the system prompt carries no per-task content (prefix-cache friendly)
-- **Robustness**: automatic retries on network/DNS failures, a no-output watchdog that stops a sub-agent silent for 180s, concurrency capped at 10
-
-### Other
-
-- Package / applicationId: `me.rerere.rikkahub` → **`he.rerere.rikkahub`**
-- GitHub Actions builds the APK (manual trigger)
-- In-app "check for updates" points at this repository's releases
 
 ## ✨ Development
 
