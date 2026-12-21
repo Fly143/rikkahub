@@ -241,6 +241,8 @@ val appModule = module {
                         },
                         text = text,
                     ),
+                    // 队列被暂停（上一轮失败）时也要投递，别让用户去点"继续发送"
+                    force = true,
                 )
                 // 把工作流快照回填到原 delegate_task 工具气泡（按 toolCallId 精确定位），重开/重启后仍可查看
                 chatService.attachSubAgentSnapshot(uid, toolCallId, inputJson, snapshotJson)

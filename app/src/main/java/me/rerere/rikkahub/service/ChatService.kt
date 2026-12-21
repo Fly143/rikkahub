@@ -232,7 +232,12 @@ class ChatService(
         appScope.launch {
             backgroundShellManager.noticeEvents.collect { event ->
                 when (event) {
-                    is BackgroundShellNoticeEvent.Posted -> postNotice(event.conversationId, event.key, event.notice)
+                    is BackgroundShellNoticeEvent.Posted -> postNotice(
+                        event.conversationId,
+                        event.key,
+                        event.notice,
+                        force = true,
+                    )
                     is BackgroundShellNoticeEvent.Withdrawn ->
                         sessionManager.get(event.conversationId)?.inbox?.withdraw(event.key)
                 }
@@ -489,9 +494,19 @@ class ChatService(
     /**
      * 放入一条运行时通知，例如后台命令结束。
      * 正在生成时这一轮在下一步请求模型前取走；空闲时主动开一轮，不用等用户再发消息。
+     *
+     * [force] 为 true 时，队列处于暂停（上一轮失败/用户停止）也会投递：
+     * 暂停本来是为了挡住用户输入，后台任务完成这种运行时事件不该被它卡住。
      */
-    fun postNotice(conversationId: Uuid, key: String, notice: UIMessagePart.Notice) {
-        sessionManager.getOrCreate(conversationId).inbox.post(key, notice)
+    fun postNotice(
+        conversationId: Uuid,
+        key: String,
+        notice: UIMessagePart.Notice,
+        force: Boolean = false,
+    ) {
+        val session = sessionManager.getOrCreate(conversationId)
+        if (force && session.inbox.state.value.paused) session.inbox.resume()
+        session.inbox.post(key, notice)
         dispatchInbox(conversationId)
     }
 
