@@ -218,27 +218,18 @@ val appModule = module {
     // 不用 sendMessage 是因为它会写成用户消息，看起来像用户自己发了一条。
     single(createdAtStart = true) {
         val runner = get<SubAgentRunner>()
-        runner.setBackgroundSink { conversationId, text, inputJson, snapshotJson, toolCallId, runKey ->
+        runner.setBackgroundSink { conversationId, title, text, inputJson, snapshotJson, toolCallId, runKey ->
             runCatching {
                 val chatService = get<ChatService>()
                 val uid = kotlin.uuid.Uuid.parse(conversationId)
                 // 用通知气泡回投，而不是 sendMessage：sendMessage 会写成用户消息，看起来像你自己发了条消息。
                 // 通知节点在请求时由 expandNotices 展开成一条合成 user 消息，模型照样能收到结果。
-                val resultLine = text.lineSequence()
-                    .firstOrNull { it.startsWith("结果：") }
-                    ?.removePrefix("结果：")
-                    ?.trim()
-                    ?.takeIf { it.isNotBlank() }
+                // 标题和正文都由 runner 格式化好（JSON 结果会挑 title 字段、按字段展开），这里不再二次解析。
                 chatService.postNotice(
                     conversationId = uid,
-                    key = "subagent-${runKey ?: toolCallId ?: text.hashCode()}",
+                    key = "subagent-${runKey ?: toolCallId ?: title.hashCode()}",
                     notice = me.rerere.ai.ui.UIMessagePart.Notice(
-                        // 标题带一句结果摘要，折叠状态下也能看出子代理产出了什么
-                        title = if (resultLine != null) {
-                            "后台子代理完成 · ${resultLine.take(40)}"
-                        } else {
-                            "后台子代理完成"
-                        },
+                        title = title,
                         text = text,
                     ),
                     // 队列被暂停（上一轮失败）时也要投递，别让用户去点"继续发送"

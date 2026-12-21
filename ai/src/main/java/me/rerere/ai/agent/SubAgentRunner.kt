@@ -87,10 +87,18 @@ class SubAgentRunner(
      * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
      * 未设置时退回内存队列，由 delegate_results 工具取回。
      */
-    private val backgroundSink = AtomicReference<((String, String, String?, String?, String?, String?) -> Unit)?>(null)
+    private val backgroundSink = AtomicReference<((String, String, String, String?, String?, String?, String) -> Unit)?>(null)
 
     fun setBackgroundSink(
-        sink: ((conversationId: String, text: String, inputJson: String?, snapshotJson: String?, toolCallId: String?, runKey: String?) -> Unit)?,
+        sink: ((
+            conversationId: String,
+            title: String,
+            text: String,
+            inputJson: String?,
+            snapshotJson: String?,
+            toolCallId: String?,
+            runKey: String?,
+        ) -> Unit)?,
     ) {
         backgroundSink.set(sink)
     }
@@ -190,21 +198,37 @@ class SubAgentRunner(
                 }
                 val sink = backgroundSink.get()
                 if (sink != null) {
+                    val resultText = record.result?.summary.orEmpty()
+                    val headline = subAgentResultHeadline(resultText)
+                    val noticeTitle = when {
+                        record.error != null -> "后台子代理失败"
+                        !headline.isNullOrBlank() -> "后台子代理完成 · $headline"
+                        else -> "后台子代理完成"
+                    }
                     val notice = buildString {
-                        appendLine("后台子代理已完成。")
-                        appendLine("任务：$task")
+                        appendLine(noticeTitle)
                         if (record.error != null) {
+                            appendLine()
                             appendLine("失败：${record.error}")
                         } else {
-                            appendLine("结果：${record.result?.summary ?: ""}")
+                            // 结果是 JSON（配了 outputSchema）时按字段展开，别把转义换行的原文甩给用户
+                            val display = subAgentResultForDisplay(resultText)
+                            if (display.isNotBlank()) {
+                                appendLine()
+                                append(display)
+                            }
                         }
+                        appendLine()
+                        appendLine("任务：$task")
                         val steps = synchronized(collected) { collected.toList() }
                         if (steps.isNotEmpty()) {
                             appendLine()
                             appendLine("工作流（共 ${steps.size} 步）：")
                             steps.take(40).forEachIndexed { i, m ->
                                 val toolNames = m.parts.filterIsInstance<UIMessagePart.Tool>().map { it.toolName }
-                                val text = m.parts.filterIsInstance<UIMessagePart.Text>().joinToString(" ") { it.text }.take(120)
+                                val text = subAgentResultForDisplay(
+                                    m.parts.filterIsInstance<UIMessagePart.Text>().joinToString(" ") { it.text }
+                                ).replace("\n", " ").trim().take(120)
                                 val line = if (toolNames.isEmpty()) text.ifBlank { "（思考）" } else toolNames.joinToString("、")
                                 if (line.isNotBlank()) appendLine("${i + 1}. $line")
                             }
@@ -226,7 +250,9 @@ class SubAgentRunner(
                         synchronized(collected) { collected.size },
                         record.error,
                     )
-                    runCatching { sink.invoke(conversationId, notice, inputJson, snapshotJson, toolCallId, runKey) }
+                    runCatching {
+                        sink.invoke(conversationId, noticeTitle, notice, inputJson, snapshotJson, toolCallId, runKey)
+                    }
                 } else {
                     backgroundResults.computeIfAbsent(conversationId) {
                         Collections.synchronizedList(mutableListOf<BackgroundResult>())

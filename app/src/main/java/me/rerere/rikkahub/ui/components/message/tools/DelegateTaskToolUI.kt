@@ -23,6 +23,8 @@ import kotlinx.serialization.json.JsonObject
 import me.rerere.ai.agent.SubAgentRunSnapshot
 import me.rerere.ai.agent.SubAgentRunner
 import me.rerere.ai.agent.snapshotToMessages
+import me.rerere.ai.agent.subAgentResultForDisplay
+import me.rerere.ai.agent.subAgentResultHeadline
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import org.koin.compose.koinInject
@@ -108,12 +110,14 @@ class DelegateTaskToolRenderer(
         val toolCount = msgs.sumOf { m -> m.parts.count { it is UIMessagePart.Tool } }
         val st = aggregateState(states, runKey(context))
         // 内联也带一段子代理最新正文，别只看到"运行中"却看不到它在写什么
+        // 结果是 JSON（配了 outputSchema）时挑标题字段，别把转义换行的原文甩出来
         val latestText = msgs.lastOrNull()
             ?.parts
             ?.filterIsInstance<UIMessagePart.Text>()
-            ?.joinToString(" ") { it.text }
+            ?.joinToString("\n") { it.text }
             ?.trim()
             ?.takeIf { it.isNotBlank() }
+            ?.let { raw -> subAgentResultHeadline(raw) ?: raw.replace("\n", " ").trim() }
         val text = when {
             st?.status == "failed" -> "子代理失败：${st.error ?: "未知错误"}"
             st?.status == "done" -> "子代理已完成 · ${st.stepCount} 步" +
@@ -171,6 +175,20 @@ class DelegateTaskToolRenderer(
                 Text(text = "等待子代理输出…", style = MaterialTheme.typography.bodySmall)
             }
 
+            // 结果是 JSON（配了 outputSchema）时单独用可读形式展示一份，
+            // 别让工作流里躺着一坨带转义换行的原文
+            val resultRaw = msgs.lastOrNull()
+                ?.parts
+                ?.filterIsInstance<UIMessagePart.Text>()
+                ?.joinToString("\n") { it.text }
+                ?.trim()
+                ?.takeIf { it.isNotBlank() }
+            val resultDisplay = resultRaw?.let { subAgentResultForDisplay(it) }
+            if (resultDisplay != null && resultDisplay != resultRaw) {
+                Text(text = "结果", style = MaterialTheme.typography.titleSmall)
+                Text(text = resultDisplay, style = MaterialTheme.typography.bodySmall)
+            }
+
             msgs.forEachIndexed { idx, msg ->
                 if (msgs.size > 1) {
                     Text(text = "任务 ${idx + 1}", style = MaterialTheme.typography.titleSmall)
@@ -180,7 +198,14 @@ class DelegateTaskToolRenderer(
                     assistant = context.assistant,
                     role = msg.role,
                     model = null,
-                    parts = msg.parts,
+                    parts = msg.parts.map { part ->
+                        if (part is UIMessagePart.Text) {
+                            val formatted = subAgentResultForDisplay(part.text)
+                            if (formatted != part.text) part.copy(text = formatted) else part
+                        } else {
+                            part
+                        }
+                    },
                     annotations = msg.annotations,
                     loading = context.loading,
                 )
