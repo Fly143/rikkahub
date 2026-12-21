@@ -85,7 +85,8 @@ class SubAgentRunner(
      * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
      * 未设置时退回内存队列，由 delegate_results 工具取回。
      */
-    private val backgroundSink = AtomicReference<((String, String, String, String?, String?, String?, String) -> Unit)?>(null)
+    private val backgroundSink =
+        AtomicReference<((String, String, String, String?, String?, String?, String?) -> Unit)?>(null)
 
     fun setBackgroundSink(
         sink: ((
