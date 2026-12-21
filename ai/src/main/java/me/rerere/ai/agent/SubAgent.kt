@@ -53,6 +53,10 @@ data class SubAgentTarget(
      * 生成参数：默认继承主代理的设置（温度、maxTokens、思考级别、自定义请求头/体）。
      * 子代理不能只给 model + tools，否则会退回全默认值（reasoningLevel=OFF 等），
      * 请求体和主代理不一致，某些 provider 会拒绝或表现异常。
+     *
+     * 注意 [customHeaders] / [customBody] 只放**助手级**的；模型级的在请求时按 [model] 现取
+     * （见 SubAgentHooks.prepareStep）。这样换模型——助手里配的子代理模型，或 delegate_task 的
+     * model 参数——不会把主模型的自定义头/体发到另一个供应商。
      */
     val temperature: Float? = null,
     val topP: Float? = null,

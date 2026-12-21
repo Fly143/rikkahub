@@ -463,8 +463,9 @@ class SubAgentRunner(
                     maxTokens = target.maxTokens,
                     tools = tools,
                     reasoningLevel = target.reasoningLevel,
-                    customHeaders = target.customHeaders,
-                    customBody = target.customBody,
+                    // 助手级的在 target 里，模型级的按当前模型现取：换模型时不会带错头
+                    customHeaders = target.customHeaders + target.model.customHeaders,
+                    customBody = target.customBody + target.model.customBodies,
                 ),
             )
         }

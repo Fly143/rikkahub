@@ -121,6 +121,15 @@ internal fun AssistantBasicContent(
         state = modelListState,
         onSelect = { onUpdate(assistant.copy(chatModelId = it.id)) },
     )
+    val subAgentModelListState = rememberModelListState(
+        modelId = assistant.subAgentModelId,
+        providers = providers,
+        type = ModelType.CHAT,
+    )
+    ModelListSheet(
+        state = subAgentModelListState,
+        onSelect = { onUpdate(assistant.copy(subAgentModelId = it.id)) },
+    )
 
     Column(
         modifier = Modifier
@@ -226,6 +235,21 @@ internal fun AssistantBasicContent(
                 ModelField(
                     model = modelListState.currentModel,
                     onClick = { modelListState.open() },
+                )
+            }
+            formItem(
+                headlineContent = { Text("子代理模型") },
+                supportingContent = { Text("子代理被委派任务时使用的模型；留空则跟随主模型") },
+            ) {
+                ModelField(
+                    model = subAgentModelListState.currentModel,
+                    onClick = { subAgentModelListState.open() },
+                    placeholder = "跟随主模型",
+                    onClear = if (assistant.subAgentModelId != null) {
+                        { onUpdate(assistant.copy(subAgentModelId = null)) }
+                    } else {
+                        null
+                    },
                 )
             }
             item(

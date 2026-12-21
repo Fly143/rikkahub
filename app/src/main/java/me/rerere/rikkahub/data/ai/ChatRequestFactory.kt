@@ -40,6 +40,7 @@ import he.rerere.rikkahub.data.ai.transformers.ThinkTagTransformer
 import he.rerere.rikkahub.data.ai.transformers.TimeReminderTransformer
 import he.rerere.rikkahub.data.ai.transformers.WorkspaceReminderTransformer
 import he.rerere.rikkahub.data.ai.transformers.onGenerationFinish
+import he.rerere.rikkahub.data.datastore.findModelById
 import he.rerere.rikkahub.data.ai.transformers.transformThinkTags
 import he.rerere.rikkahub.data.ai.transformers.transforms
 import he.rerere.rikkahub.data.ai.transformers.visualTransforms
@@ -110,6 +111,22 @@ class ChatRequestFactory(
             ?: throw IllegalStateException("No chat model selected")
         val provider = model.findProvider(settings.providers) ?: error("Provider not found")
         val providerInstance = providerManager.getProviderByType(provider)
+
+        // 子代理模型：助手单独配了就用它，没配就跟随主模型（对齐 Hermes 的 delegation.model）
+        val subAgentModel = assistant.subAgentModelId
+            ?.let { settings.findModelById(it) }
+            ?.takeIf { it.id != model.id }
+            ?: model
+        val subAgentProvider = if (subAgentModel.id == model.id) {
+            provider
+        } else {
+            subAgentModel.findProvider(settings.providers) ?: provider
+        }
+        val subAgentProviderInstance = if (subAgentProvider == provider) {
+            providerInstance
+        } else {
+            providerManager.getProviderByType(subAgentProvider)
+        }
         return ChatTurnContext(
             settings = settings,
             assistant = assistant,
@@ -127,23 +144,19 @@ class ChatRequestFactory(
                 workspaceCwd = conversation.workspaceCwd,
                 subAgentContext = SubAgentToolFactory.Context(
                     target = SubAgentTarget(
-                        provider = providerInstance,
-                        providerSetting = provider,
-                        model = model,
+                        provider = subAgentProviderInstance,
+                        providerSetting = subAgentProvider,
+                        model = subAgentModel,
                         tools = emptyList(), // 生成 baseTools 后由 ChatToolFactory 填入
                         // 子代理继承主代理的生成参数，别用一套默认值
                         temperature = assistant.temperature,
                         topP = assistant.topP,
                         maxTokens = assistant.maxTokens,
                         reasoningLevel = assistant.reasoningLevel,
-                        customHeaders = buildList {
-                            addAll(assistant.customHeaders)
-                            addAll(model.customHeaders)
-                        },
-                        customBody = buildList {
-                            addAll(assistant.customBodies)
-                            addAll(model.customBodies)
-                        },
+                        // 只放助手级的自定义头/体；模型级的在请求时按 target.model 现取，
+                        // 这样换模型（助手配置或 delegate_task 的 model 参数）不会把主模型的头发到别的供应商
+                        customHeaders = assistant.customHeaders,
+                        customBody = assistant.customBodies,
                     ),
                     conversationId = conversation.id.toString(),
                 ),
