@@ -26,7 +26,7 @@ import he.rerere.rikkahub.data.datastore.Settings
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-private const val API_URL = "https://updates.rikka-ai.com/"
+private const val API_URL = "https://api.github.com/repos/Fly143/rikkahub/releases/tags/nightly"
 
 class UpdateChecker(
     private val client: OkHttpClient,
@@ -63,6 +63,7 @@ class UpdateChecker(
                         Request.Builder()
                             .url(API_URL)
                             .get()
+                            .addHeader("Accept", "application/vnd.github+json")
                             .addHeader(
                                 "User-Agent",
                                 "RikkaHub ${BuildConfig.VERSION_NAME} #${BuildConfig.VERSION_CODE}"
@@ -70,9 +71,10 @@ class UpdateChecker(
                             .build()
                     ).await()
                     if (response.isSuccessful) {
-                        json.decodeFromString<UpdateInfo>(response.body.string())
+                        // 上游用的是自有更新服务，这里换成本仓库的 GitHub Release（tag 固定为 nightly）
+                        json.decodeFromString<GithubRelease>(response.body.string()).toUpdateInfo()
                     } else {
-                        throw Exception("Failed to fetch update info")
+                        throw Exception("Failed to fetch update info: HTTP ${response.code}")
                     }
                 } catch (e: Exception) {
                     throw Exception("Failed to fetch update info", e)
@@ -121,6 +123,45 @@ data class UpdateInfo(
     val changelog: String,
     val downloads: List<UpdateDownload>
 )
+
+/** GitHub Releases API 的返回结构（只取用得到的字段） */
+@Serializable
+private data class GithubRelease(
+    val tag_name: String = "",
+    val name: String = "",
+    val body: String = "",
+    val published_at: String = "",
+    val assets: List<GithubAsset> = emptyList(),
+)
+
+@Serializable
+private data class GithubAsset(
+    val name: String = "",
+    val browser_download_url: String = "",
+    val size: Long = 0,
+)
+
+private fun GithubRelease.toUpdateInfo(): UpdateInfo = UpdateInfo(
+    // 发布时 name 写成 v<version>，兼容老格式时退回 tag
+    version = name.removePrefix("v").ifBlank { tag_name.removePrefix("v") },
+    publishedAt = published_at,
+    changelog = body,
+    downloads = assets
+        .filter { it.name.endsWith(".apk", ignoreCase = true) }
+        .map {
+            UpdateDownload(
+                name = it.name,
+                url = it.browser_download_url,
+                size = formatBytes(it.size),
+            )
+        },
+)
+
+private fun formatBytes(bytes: Long): String = when {
+    bytes >= 1024L * 1024 -> "%.1f MB".format(bytes / 1024.0 / 1024.0)
+    bytes >= 1024L -> "%.1f KB".format(bytes / 1024.0)
+    else -> "$bytes B"
+}
 
 /**
  * 版本号值类，封装版本号字符串并提供比较功能

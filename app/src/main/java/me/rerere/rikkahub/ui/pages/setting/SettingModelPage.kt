@@ -286,6 +286,9 @@ private fun ModelSettingsPage(settings: Settings, vm: SettingVM, contentPadding:
     ModelListSheet(state = chatModel) {
         vm.updateSettings { latest -> latest.copy(chatModelId = it.id) }
     }
+    ModelListSheet(state = subAgentModel) {
+        vm.updateSettings { latest -> latest.copy(subAgentModelId = it.id) }
+    }
     ModelListSheet(state = fastModel) {
         vm.updateSettings { latest -> latest.copy(fastModelId = it.id) }
     }

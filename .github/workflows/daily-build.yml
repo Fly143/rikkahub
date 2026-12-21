@@ -152,12 +152,19 @@ jobs:
           ./gradlew assembleGithubRelease -x uploadCrashlyticsMappingFileGithubRelease
 
       # 把 APK 直接发布为 Prerelease，用户点链接即可下载单个 apk，无需登录、无需解压
+      - name: Resolve version
+        id: ver
+        run: |
+          VERSION=$(grep -m1 -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Publish nightly prerelease
         uses: softprops/action-gh-release@v2
         if: success()
         with:
           tag_name: nightly            # 固定 tag，每晚覆盖同一个「最新每日构建」
-          name: Nightly Build
+          # name 写成 v<version>，App 内的更新检查会拿它跟当前版本比较
+          name: v${{ steps.ver.outputs.version }}
           prerelease: true
           body: |
             自动每日构建（commit `${{ github.sha }}`）
