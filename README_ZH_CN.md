@@ -56,6 +56,30 @@
 - 📝 AI翻译
 - 🌐 自定义HTTP请求头和请求体
 - 💌 SillyTavern 角色卡导入
+- 👥 子代理（Sub-Agent）：后台委派任务、工作流可见、结果自动回投
+
+## 🛠️ 本 Fork 的增加
+
+> 本仓库是 [rikkahub/rikkahub](https://github.com/rikkahub/rikkahub) 的 fork，包名改为 `he.rerere.rikkahub`，在上游基础上加了子代理系统。
+
+### 子代理（Sub-Agent）
+
+对齐 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 的委派模型：主代理可以把任务派给一个**独立上下文**的子代理。子代理看不到主对话历史，只拿到这次派给它的任务，做完把结果交回来。
+
+- **`delegate_task`（默认后台）**：立即返回，主代理继续跟你对话；子代理跑完后结果自动回到本对话，不用轮询、不用催
+- **`delegate_task_sync`**：后续步骤必须当场拿到结果时用，阻塞当前回合
+- **批量并行**：`tasks=[{goal, context}, ...]` 一次派多个，真正并行
+- **工作流可见**：工具气泡里实时显示子代理每一步（思考 / 文本 / 工具调用），结束后快照写进消息，重开对话、重启 App 都还能看
+- **统一审批**：子代理要执行危险工具时走同一个审批弹窗，不会自动执行
+- **可换模型**：全局（设置 → 默认模型和提示词 → 子代理模型）或按助手单独配；`delegate_task` 也能临时指定
+- **上下文隔离**：`CONTEXT:` / `TASK:` 两段式输入，system prompt 不含任何 per-task 内容（前缀缓存友好）
+- **健壮性**：网络抖动自动重试（含 DNS 解析失败）、180 秒无输出判定无响应并停止、并发上限 10
+
+### 其他
+
+- 包名 / applicationId：`me.rerere.rikkahub` → **`he.rerere.rikkahub`**
+- GitHub Actions 自动构建 APK（手动触发）
+- App 内「检查更新」指向本仓库的 Release
 
 ## ✨ 开发
 
