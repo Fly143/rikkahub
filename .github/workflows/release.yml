@@ -80,16 +80,12 @@ jobs:
           # 写入Google Services配置
           echo '${{ secrets.GOOGLE_SERVICES_JSON }}' > app/google-services.json
 
-      # 两个渠道必须分开跑：splits.abi 按命令里是否含 bundle 任务决定是否拆分，
-      # 放在同一条命令里 APK 就不会按 ABI 拆分了
+      # 本 fork 不做 Google Play 分发，只出 GitHub Release 的 APK
       - name: Build GitHub APK
         run: |
           chmod +x gradlew
           # 本 fork 用假的 google-services.json，Crashlytics 上传会失败，跳过
           ./gradlew assembleGithubRelease -x uploadCrashlyticsMappingFileGithubRelease
-
-      - name: Build Play AAB
-        run: ./gradlew bundlePlayRelease -x uploadCrashlyticsMappingFilePlayRelease
 
       # 只发 arm64 APK，文件名带版本号；mapping 压缩成 zip，解压后用 retrace 还原崩溃堆栈
       - name: Prepare release assets
@@ -110,14 +106,3 @@ jobs:
           name: ${{ steps.version.outputs.version }}
           draft: true
           files: dist/*
-
-      - name: Upload to Google Play
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: he.rerere.rikkahub
-          releaseFiles: app/build/outputs/bundle/playRelease/*.aab
-          mappingFile: app/build/outputs/mapping/playRelease/mapping.txt
-          releaseName: ${{ steps.version.outputs.version }}
-          track: ${{ env.PLAY_TRACK }}
-          status: ${{ env.PLAY_STATUS }}
