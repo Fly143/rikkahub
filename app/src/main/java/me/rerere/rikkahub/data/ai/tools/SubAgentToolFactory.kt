@@ -385,7 +385,7 @@ class SubAgentToolFactory(
         private val GENERIC_SUBAGENT_PROMPT = """
             你是一个被委派执行单个任务的子代理。你没有主对话的历史，只能看到这次给你的任务。
             请独立、专注地把任务做完，然后给出简洁的最终结果。
-            如果任务给了 JSON Schema 输出契约，你的最终回复必须只包含符合该 schema 的 JSON 值，不要有多余文字。
+            输出什么形态由你自己判断：该给正文就给正文，该给要点就给要点，该改文件就改文件。
         """.trimIndent()
     }
 }
