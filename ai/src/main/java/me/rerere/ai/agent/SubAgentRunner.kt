@@ -181,7 +181,7 @@ class SubAgentRunner(
                         if (record.error != null) {
                             appendLine("失败：${record.error}")
                         } else {
-                            appendLine("结果：${record.result?.summary ?: \"\"}")
+                            appendLine("结果：${record.result?.summary ?: ""}")
                         }
                         val steps = synchronized(collected) { collected.toList() }
                         if (steps.isNotEmpty()) {
