@@ -23,6 +23,12 @@ data class RetryPolicy(
 
         /** 网络自动重试：最多 3 次，间隔 1s、2s、4s */
         val NETWORK = RetryPolicy(maxRetries = 3)
+
+        /**
+         * 子代理用：网络抖动（含 DNS 解析失败、VPN 切换）时多重试几次，间隔拉长到 1s/2s/4s/8s/16s。
+         * 子代理在后台跑，用户不盯着，宁可多等一会也别直接失败。
+         */
+        val SUBAGENT = RetryPolicy(maxRetries = 5, initialDelay = 1.seconds)
     }
 }
 
