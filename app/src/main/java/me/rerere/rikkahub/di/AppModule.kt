@@ -224,11 +224,21 @@ val appModule = module {
                 val uid = kotlin.uuid.Uuid.parse(conversationId)
                 // 用通知气泡回投，而不是 sendMessage：sendMessage 会写成用户消息，看起来像你自己发了条消息。
                 // 通知节点在请求时由 expandNotices 展开成一条合成 user 消息，模型照样能收到结果。
+                val resultLine = text.lineSequence()
+                    .firstOrNull { it.startsWith("结果：") }
+                    ?.removePrefix("结果：")
+                    ?.trim()
+                    ?.takeIf { it.isNotBlank() }
                 chatService.postNotice(
                     conversationId = uid,
                     key = "subagent-${runKey ?: toolCallId ?: text.hashCode()}",
                     notice = me.rerere.ai.ui.UIMessagePart.Notice(
-                        title = "后台子代理完成",
+                        // 标题带一句结果摘要，折叠状态下也能看出子代理产出了什么
+                        title = if (resultLine != null) {
+                            "后台子代理完成 · ${resultLine.take(40)}"
+                        } else {
+                            "后台子代理完成"
+                        },
                         text = text,
                     ),
                 )

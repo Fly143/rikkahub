@@ -150,8 +150,9 @@ class SubAgentToolFactory(
             val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
 
             val taskList = parseTasks(obj["tasks"])
-            // 子代理工作流缓存 key：工具入参与渲染器 arguments 都是同一份解析结果，toString 一致即可对上
-            val runKey = obj.toString().hashCode().toString()
+            // 用 toolCallId 做 key：同一份入参被调用两次（主代理重试）时，两个子代理不会串到同一份状态/工作流上
+            val toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull
+            val runKey = toolCallId ?: obj.toString().hashCode().toString()
 
             fun onMessage(key: String, msg: UIMessage) = SubAgentRunStore.update(key, msg)
 
@@ -169,7 +170,7 @@ class SubAgentToolFactory(
                             onApproval = onApproval,
                             onMessage = { msg -> onMessage("$runKey#$i", msg) },
                             inputJson = obj.toString(),
-                            toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
+                            toolCallId = toolCallId,
                             runKey = "$runKey#$i",
                         )
                     }
@@ -185,7 +186,7 @@ class SubAgentToolFactory(
                         onApproval = approvalHandler(ctx),
                         onMessage = { msg -> onMessage(runKey, msg) },
                         inputJson = obj.toString(),
-                        toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull,
+                        toolCallId = toolCallId,
                         runKey = runKey,
                     )
                     listOf(UIMessagePart.Text("已在后台派出子代理。本轮到此结束即可，不要轮询 delegate_results；结果完成后会自动发到本对话。"))
@@ -257,7 +258,8 @@ class SubAgentToolFactory(
             val goal = (obj["goal"] as? JsonPrimitive)?.contentOrNull?.takeIf { s -> s.isNotBlank() }
 
             val taskList = parseTasks(obj["tasks"])
-            val runKey = obj.toString().hashCode().toString()
+            val toolCallId = kotlin.coroutines.coroutineContext.toolCallIdOrNull
+            val runKey = toolCallId ?: obj.toString().hashCode().toString()
 
             // 收集每一步消息：结束后序列化成快照写进工具 metadata，重开对话也能看到工作流
             val collectors = java.util.Collections.synchronizedMap(LinkedHashMap<String, MutableList<UIMessage>>())

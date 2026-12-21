@@ -44,7 +44,9 @@ class DelegateTaskToolRenderer(
     // 工作流从工具 metadata 的 subagent_runs 还原，不依赖 JSON 输出，别被退回默认 JSON 详情
     override val needsJsonOutput: Boolean = false
 
-    private fun runKey(context: ToolUIContext): String = context.arguments.toString().hashCode().toString()
+    private fun runKey(context: ToolUIContext): String =
+        // 和工具侧一致：优先用 toolCallId，同一份入参被调用两次也不会串
+        context.tool.toolCallId ?: context.arguments.toString().hashCode().toString()
 
     /** 后台状态按 runKey（批量是 runKey#i）聚合：任一在跑就算在跑 */
     private fun aggregateState(
