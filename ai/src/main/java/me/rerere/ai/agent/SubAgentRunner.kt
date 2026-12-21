@@ -350,11 +350,12 @@ class SubAgentRunner(
 
             // 子代理想怎么输出就怎么输出：不塞输出契约/偏好、不校验、不重试，只跑一轮。
             // 结构化是 app 层的事（SubAgentFormat 负责把 JSON 结果展开成可读文本）。
-            val taskMessage = (if (!sharedContext.isNullOrBlank()) {
-                "$task\n\n## Context\n$sharedContext"
+            // 对齐 Hermes 的 child_task_message：context 在前、goal 在后（见 SubAgentToolFactory.taskWithContext）
+            val taskMessage = if (!sharedContext.isNullOrBlank()) {
+                "CONTEXT:\n$sharedContext\n\nTASK:\n$task"
             } else {
                 task
-            }).trim()
+            }
 
             val result = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
             SubAgentResult(result, null, null)

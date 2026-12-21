@@ -354,8 +354,15 @@ class SubAgentToolFactory(
         }
     }
 
+    /**
+     * 子代理的第一条 user turn，对齐 Hermes 的 `child_task_message`：
+     * **context 在前、goal 在后**，用 `CONTEXT:` / `TASK:` 两个显式分段。
+     *
+     * context 放前面不是随便排的：同一个 brief 派给多个子代理时，前面的字节完全一致，
+     * 前缀缓存才能命中；goal 每次都不一样，放后面才不会打断前缀。
+     */
     private fun taskWithContext(goal: String, context: String?): String =
-        if (context != null) "$goal\n\n## Context\n$context" else goal
+        if (!context.isNullOrBlank()) "CONTEXT:\n$context\n\nTASK:\n$goal" else goal
 
     private fun formatResult(result: SubAgentResult): String = buildString {
         appendLine(result.summary)
@@ -382,10 +389,24 @@ class SubAgentToolFactory(
     }.trimEnd()
 
     companion object {
+        /**
+         * 子代理的 system prompt，参考 Hermes 的 `_build_child_system_prompt`。
+         *
+         * 关键约束：**这里不放任何 per-task 的内容**（goal/context 都在第一条 user turn 里）。
+         * 这样同一批派出去的子代理 system prompt 逐字节相同，前缀缓存才能复用。
+         */
         private val GENERIC_SUBAGENT_PROMPT = """
-            你是一个被委派执行单个任务的子代理。你没有主对话的历史，只能看到这次给你的任务。
-            请独立、专注地把任务做完，然后给出简洁的最终结果。
-            输出什么形态由你自己判断：该给正文就给正文，该给要点就给要点，该改文件就改文件。
+            你是一个专注执行单个委派任务的子代理。
+
+            用你可用的工具完成任务。完成后，用简洁的结果回复：
+            - 你做了什么
+            - 你发现或产出了什么
+            - 创建或修改了哪些文件
+            - 遇到了什么问题
+
+            如果任务要的是交付物（一篇文章、一份方案、一段代码），就交交付物本身，不要只给交付物的摘要。
+
+            保持精简：先给结论，优先用短条目而不是长段落，不要复述你的过程。你的回复会作为父代理了解你这次工作的唯一途径返回给它，冗长的回复会挤占父代理的上下文。
         """.trimIndent()
     }
 }
