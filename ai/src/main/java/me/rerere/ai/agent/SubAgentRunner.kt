@@ -1,10 +1,12 @@
 package me.rerere.ai.agent
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -22,8 +24,15 @@ import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.uuid.Uuid
+
+/** 后台子代理多久没有任何输出就判定为无响应（流式生成时 chunk 是连续到达的，这个阈值足够宽松） */
+private const val STALL_TIMEOUT_MS = 180_000L
+
+/** 看门狗检查间隔 */
+private const val STALL_CHECK_INTERVAL_MS = 20_000L
 
 /**
  * 子代理运行器：管理子代理的 spawn、并发控制、超时、批量并行和后台任务。
@@ -153,6 +162,7 @@ class SubAgentRunner(
         val semaphore = semaphoreFor(subAgent)
         backgroundPending.merge(conversationId, 1, Int::plus)
         updateBackgroundState(runKey, "running", 0)
+        val stalled = AtomicBoolean(false)
 
         val job = scope.async {
             semaphore.withPermit {
@@ -171,7 +181,12 @@ class SubAgentRunner(
                     val result = runSubAgent(subAgent, task, target, sharedContext, onApproval, null, wrappedOnMessage)
                     BackgroundResult(subAgent.name, task, result, null)
                 } catch (e: Throwable) {
-                    BackgroundResult(subAgent.name, task, null, e.message ?: e.javaClass.simpleName)
+                    val message = when {
+                        stalled.get() -> "无响应已停止"
+                        e is CancellationException -> "已取消"
+                        else -> e.message ?: e.javaClass.simpleName
+                    }
+                    BackgroundResult(subAgent.name, task, null, message)
                 }
                 val sink = backgroundSink.get()
                 if (sink != null) {
@@ -220,6 +235,26 @@ class SubAgentRunner(
             }
         }
         jobs[callId] = job
+        // 无输出看门狗：流式请求卡住时不能永远停在"运行中"，超过阈值就判定无响应并停掉
+        if (runKey != null) {
+            scope.launch {
+                while (true) {
+                    delay(STALL_CHECK_INTERVAL_MS)
+                    val st = _backgroundStates.value[runKey] ?: break
+                    if (st.status != "running") break
+                    if (System.currentTimeMillis() - st.lastUpdateMs < STALL_TIMEOUT_MS) continue
+                    stalled.set(true)
+                    job.cancel()
+                    updateBackgroundState(
+                        runKey,
+                        "failed",
+                        st.stepCount,
+                        "子代理 ${STALL_TIMEOUT_MS / 1000} 秒没有任何输出，已判定为无响应并停止",
+                    )
+                    break
+                }
+            }
+        }
         scope.launch {
             try {
                 job.await()
@@ -349,7 +384,7 @@ class SubAgentRunner(
             // 子代理也要能扛住网络抖动，别一断就整单失败
             retry = RetryPolicy.NETWORK,
         )
-        val hooks = SubAgentHooks(subAgent, target.model, tools, onProgress)
+        val hooks = SubAgentHooks(subAgent, target, tools, onProgress)
         val result = StringBuilder()
         var finishedTools: List<UIMessagePart.Tool> = emptyList()
         runAgent(request, hooks).collect { event ->
@@ -492,10 +527,11 @@ class SubAgentRunner(
 
     private class SubAgentHooks(
         private val subAgent: SubAgent,
-        private val model: Model,
+        private val target: SubAgentTarget,
         private val tools: List<Tool>,
         private val onProgress: ((String) -> Unit)?,
     ) : AgentHooks {
+        private val model: Model get() = target.model
         private val systemPrompt: String get() = subAgent.systemPrompt
         private val toolSystemPrompts: Map<String, String> get() = tools.associate { tool ->
             tool.name to tool.systemPrompt(model, emptyList())
@@ -521,7 +557,17 @@ class SubAgentRunner(
             }
             return StepRequest(
                 messages = requestMessages,
-                params = TextGenerationParams(model = model, tools = tools),
+                // 继承主代理的生成参数，别退回全默认值（否则 reasoning_effort/max_tokens/自定义头体都和主代理不一致）
+                params = TextGenerationParams(
+                    model = target.model,
+                    temperature = target.temperature,
+                    topP = target.topP,
+                    maxTokens = target.maxTokens,
+                    tools = tools,
+                    reasoningLevel = target.reasoningLevel,
+                    customHeaders = target.customHeaders,
+                    customBody = target.customBody,
+                ),
             )
         }
 

@@ -131,6 +131,19 @@ class ChatRequestFactory(
                         providerSetting = provider,
                         model = model,
                         tools = emptyList(), // 生成 baseTools 后由 ChatToolFactory 填入
+                        // 子代理继承主代理的生成参数，别用一套默认值
+                        temperature = assistant.temperature,
+                        topP = assistant.topP,
+                        maxTokens = assistant.maxTokens,
+                        reasoningLevel = assistant.reasoningLevel,
+                        customHeaders = buildList {
+                            addAll(assistant.customHeaders)
+                            addAll(model.customHeaders)
+                        },
+                        customBody = buildList {
+                            addAll(assistant.customBodies)
+                            addAll(model.customBodies)
+                        },
                     ),
                     conversationId = conversation.id.toString(),
                 ),

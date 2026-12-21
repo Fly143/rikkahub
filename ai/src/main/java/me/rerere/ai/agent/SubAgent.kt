@@ -1,6 +1,9 @@
 package me.rerere.ai.agent
 
+import me.rerere.ai.core.ReasoningLevel
 import me.rerere.ai.core.Tool
+import me.rerere.ai.provider.CustomBody
+import me.rerere.ai.provider.CustomHeader
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.Provider
 import me.rerere.ai.provider.ProviderSetting
@@ -46,6 +49,17 @@ data class SubAgentTarget(
     val model: Model,
     val tools: List<Tool>,
     val maxSteps: Int = 256,
+    /**
+     * 生成参数：默认继承主代理的设置（温度、maxTokens、思考级别、自定义请求头/体）。
+     * 子代理不能只给 model + tools，否则会退回全默认值（reasoningLevel=OFF 等），
+     * 请求体和主代理不一致，某些 provider 会拒绝或表现异常。
+     */
+    val temperature: Float? = null,
+    val topP: Float? = null,
+    val maxTokens: Int? = null,
+    val reasoningLevel: ReasoningLevel = ReasoningLevel.OFF,
+    val customHeaders: List<CustomHeader> = emptyList(),
+    val customBody: List<CustomBody> = emptyList(),
 )
 
 /**
