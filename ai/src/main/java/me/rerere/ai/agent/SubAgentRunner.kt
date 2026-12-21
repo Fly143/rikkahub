@@ -324,16 +324,29 @@ class SubAgentRunner(
             }
             val maxSteps = subAgent.maxSteps.coerceAtMost(target.maxSteps)
 
-            val taskMessage = if (!sharedContext.isNullOrBlank()) {
-                "$task\n\n## Context\n$sharedContext"
-            } else {
-                task
-            }
-
-            val firstResult = executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
-
             val schema = subAgent.outputSchema
-                ?: return SubAgentResult(firstResult, null, null)
+
+            val taskMessage = buildString {
+                append(task)
+                if (!sharedContext.isNullOrBlank()) {
+                    appendLine()
+                    appendLine("## Context")
+                    append(sharedContext)
+                }
+                // 输出契约第一轮就带上：否则子代理会先把正文写一遍、schema 校验失败再重写一遍，
+                // 工作流里就是同一篇小说写了两遍，白烧一倍 token
+                if (schema != null) {
+                    appendLine()
+                    append(outputContractBlock(schema))
+                }
+            }.trim()
+
+            val firstResult =
+                executeTurn(subAgent, target, taskMessage, tools, maxSteps, onProgress, onMessage)
+
+            if (schema == null) {
+                return SubAgentResult(firstResult, null, null)
+            }
 
             val validation = validateSchema(firstResult, schema)
             if (validation.isValid) {
@@ -343,11 +356,7 @@ class SubAgentRunner(
             val retryTask = buildString {
                 append(taskMessage)
                 appendLine()
-                appendLine("## Output Contract")
-                appendLine("Your FINAL response must be ONLY the JSON value that validates against this JSON Schema:")
-                appendLine("```json")
-                append(json.encodeToString(JsonObject.serializer(), schema))
-                appendLine("```")
+                append(outputContractBlock(schema))
                 appendLine()
                 appendLine("Previous attempt failed validation:")
                 appendLine(validation.errors ?: "Unknown error")
@@ -362,6 +371,15 @@ class SubAgentRunner(
         } finally {
             activeCounts.compute(subAgent.name) { _, c -> maxOf(0, (c ?: 1) - 1) }
         }
+    }
+
+    /** 输出契约块：告诉子代理最终回复只能是符合该 JSON Schema 的 JSON 值 */
+    private fun outputContractBlock(schema: JsonObject): String = buildString {
+        appendLine("## Output Contract")
+        appendLine("Your FINAL response must be ONLY the JSON value that validates against this JSON Schema:")
+        appendLine("```json")
+        append(json.encodeToString(JsonObject.serializer(), schema))
+        appendLine("```")
     }
 
     private suspend fun executeTurn(
