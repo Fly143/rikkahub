@@ -85,10 +85,11 @@ jobs:
       - name: Build GitHub APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleGithubRelease
+          # 本 fork 用假的 google-services.json，Crashlytics 上传会失败，跳过
+          ./gradlew assembleGithubRelease -x uploadCrashlyticsMappingFileGithubRelease
 
       - name: Build Play AAB
-        run: ./gradlew bundlePlayRelease
+        run: ./gradlew bundlePlayRelease -x uploadCrashlyticsMappingFilePlayRelease
 
       # 只发 arm64 APK，文件名带版本号；mapping 压缩成 zip，解压后用 retrace 还原崩溃堆栈
       - name: Prepare release assets
