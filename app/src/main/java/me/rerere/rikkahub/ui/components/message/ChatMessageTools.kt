@@ -169,7 +169,8 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
         }
     }
     // 输出不是 JSON (例如超长被截断后只剩文本预览) 时, 定制渲染器读不到任何字段, 详情改用默认渲染展示原文
-    val outputUnparsable = tool.isExecuted && outputJson == null
+    // 但只读 metadata / 入参的渲染器（delegate_task 的工作流快照）不依赖 JSON 输出，仍用自己的详情
+    val outputUnparsable = renderer.needsJsonOutput && tool.isExecuted && outputJson == null
     val context = remember(tool, loading, assistant) {
         ToolUIContext(
             tool = tool,

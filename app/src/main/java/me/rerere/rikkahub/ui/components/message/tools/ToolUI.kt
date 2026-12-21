@@ -60,6 +60,13 @@ interface ToolUIRenderer {
     /** 渲染器对应的工具名 */
     val toolName: String
 
+    /**
+     * 详情是否依赖解析后的 JSON 输出。
+     * 输出不是 JSON 时 [ChatMessageTools] 会退回默认渲染展示原文；如果渲染器只读 metadata / 入参
+     * （例如 delegate_task 从工具 metadata 里还原工作流），返回 false 即可继续用自己的详情。
+     */
+    val needsJsonOutput: Boolean get() = true
+
     /** 折叠步骤的图标 */
     fun icon(context: ToolUIContext): ImageVector = HugeIcons.Tools
 

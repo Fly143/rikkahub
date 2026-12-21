@@ -41,6 +41,8 @@ object DelegateTaskToolUI {
 class DelegateTaskToolRenderer(
     override val toolName: String,
 ) : ToolUIRenderer {
+    // 工作流从工具 metadata 的 subagent_runs 还原，不依赖 JSON 输出，别被退回默认 JSON 详情
+    override val needsJsonOutput: Boolean = false
 
     private fun runKey(context: ToolUIContext): String = context.arguments.toString().hashCode().toString()
 
