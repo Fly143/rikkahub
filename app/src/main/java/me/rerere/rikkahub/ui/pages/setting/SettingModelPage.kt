@@ -28,6 +28,7 @@ import me.rerere.ai.provider.ModelType
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AiBrain01
 import me.rerere.hugeicons.stroke.AiEditing
+import me.rerere.hugeicons.stroke.AiMagic
 import me.rerere.hugeicons.stroke.Brain02
 import me.rerere.hugeicons.stroke.BubbleChat
 import me.rerere.hugeicons.stroke.ScanText
@@ -130,6 +131,11 @@ private fun ModelSettingsPage(settings: Settings, vm: SettingVM, contentPadding:
         providers = settings.providers,
         type = ModelType.CHAT,
     )
+    val subAgentModel = rememberModelListState(
+        modelId = settings.subAgentModelId,
+        providers = settings.providers,
+        type = ModelType.CHAT,
+    )
     val fastModel = rememberModelListState(
         modelId = settings.fastModelId,
         providers = settings.providers,
@@ -167,6 +173,17 @@ private fun ModelSettingsPage(settings: Settings, vm: SettingVM, contentPadding:
                     state = chatModel,
                     iconContainerColor = containerColor,
                     iconContentColor = contentColor,
+                )
+                // 不设置时跟着聊天模型走，所以要能清掉
+                modelItem(
+                    icon = HugeIcons.AiMagic,
+                    title = R.string.setting_model_page_subagent_model,
+                    description = R.string.setting_model_page_subagent_model_desc,
+                    state = subAgentModel,
+                    iconContainerColor = containerColor,
+                    iconContentColor = contentColor,
+                    placeholder = R.string.setting_model_page_subagent_model_follow_chat,
+                    onClear = { vm.updateSettings { latest -> latest.copy(subAgentModelId = null) } },
                 )
             }
         }

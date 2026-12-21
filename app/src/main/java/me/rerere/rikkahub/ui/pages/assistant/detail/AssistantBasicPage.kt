@@ -239,7 +239,7 @@ internal fun AssistantBasicContent(
             }
             formItem(
                 headlineContent = { Text("子代理模型") },
-                supportingContent = { Text("子代理被委派任务时使用的模型；留空则跟随主模型") },
+                supportingContent = { Text("子代理被委派任务时使用的模型；留空则跟随全局子代理模型（设置 → 默认模型和提示词）") },
             ) {
                 ModelField(
                     model = subAgentModelListState.currentModel,

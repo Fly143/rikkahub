@@ -112,10 +112,9 @@ class ChatRequestFactory(
         val provider = model.findProvider(settings.providers) ?: error("Provider not found")
         val providerInstance = providerManager.getProviderByType(provider)
 
-        // 子代理模型：助手单独配了就用它，没配就跟随主模型（对齐 Hermes 的 delegation.model）
-        val subAgentModel = assistant.subAgentModelId
+        // 子代理模型优先级：助手单独配的 > 全局子代理模型 > 主模型（对齐 Hermes 的 delegation.model）
+        val subAgentModel = (assistant.subAgentModelId ?: settings.subAgentModelId)
             ?.let { settings.findModelById(it) }
-            ?.takeIf { it.id != model.id }
             ?: model
         val subAgentProvider = if (subAgentModel.id == model.id) {
             provider
