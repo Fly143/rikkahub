@@ -105,10 +105,19 @@ class DelegateTaskToolRenderer(
         val msgs = messages(context, runs)
         val toolCount = msgs.sumOf { m -> m.parts.count { it is UIMessagePart.Tool } }
         val st = aggregateState(states, runKey(context))
+        // 内联也带一段子代理最新正文，别只看到"运行中"却看不到它在写什么
+        val latestText = msgs.lastOrNull()
+            ?.parts
+            ?.filterIsInstance<UIMessagePart.Text>()
+            ?.joinToString(" ") { it.text }
+            ?.trim()
+            ?.takeIf { it.isNotBlank() }
         val text = when {
-            st?.status == "running" -> "子代理运行中 · ${st.stepCount} 步 · 已调用工具 $toolCount 次"
             st?.status == "failed" -> "子代理失败：${st.error ?: "未知错误"}"
-            st?.status == "done" -> "子代理已完成 · ${st.stepCount} 步"
+            st?.status == "done" -> "子代理已完成 · ${st.stepCount} 步" +
+                (latestText?.let { " · ${it.take(60)}" } ?: "")
+            st?.status == "running" -> "子代理运行中 · ${st.stepCount} 步 · 已调用工具 $toolCount 次" +
+                (latestText?.let { " · $it" } ?: "")
             context.loading -> "子代理工作中 · 已调用工具 $toolCount 次"
             else -> "子代理已完成 · 共调用工具 $toolCount 次"
         }
