@@ -87,22 +87,20 @@ jobs:
           # 本 fork 用假的 google-services.json，Crashlytics 上传会失败，跳过
           ./gradlew assembleGithubRelease -x uploadCrashlyticsMappingFileGithubRelease
 
-      # 只发 arm64 APK，文件名带版本号；mapping 压缩成 zip，解压后用 retrace 还原崩溃堆栈
+      # 三个 ABI 的 APK 都带上；mapping 压缩成 zip，解压后用 retrace 还原崩溃堆栈
       - name: Prepare release assets
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/github/release/*-arm64-v8a-release.apk "dist/rikkahub-${VERSION}-arm64-v8a.apk"
+          cp app/build/outputs/apk/github/release/*.apk dist/
           cp app/build/outputs/mapping/githubRelease/mapping.txt "dist/mapping-${VERSION}.txt"
           (cd dist && zip -j "mapping-${VERSION}.zip" "mapping-${VERSION}.txt" && rm "mapping-${VERSION}.txt")
           ls -l dist
 
-      # 建草稿 Release，填好更新日志后在 GitHub 上手动发布
-      - name: Create draft release
+      # Release 是手动发的（带更新日志），这里只往里补附件：不建草稿、不改名字、不碰 Google Play
+      - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.version }}
-          name: ${{ steps.version.outputs.version }}
-          draft: true
           files: dist/*
