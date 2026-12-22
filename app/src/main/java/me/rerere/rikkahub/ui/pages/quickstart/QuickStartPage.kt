@@ -1,48 +1,32 @@
 package he.rerere.rikkahub.ui.pages.quickstart
 
-import androidx.annotation.StringRes
-import he.rerere.rikkahub.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.unit.dp
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowDataTransferVertical
-import me.rerere.hugeicons.stroke.Rocket01
+import androidx.compose.ui.res.stringResource
+import he.rerere.rikkahub.R
 import he.rerere.rikkahub.ui.components.nav.BackButton
-import he.rerere.rikkahub.ui.components.ui.PagerTab
-import he.rerere.rikkahub.ui.components.ui.PagerTabs
 import he.rerere.rikkahub.ui.theme.CustomColors
 import org.koin.androidx.compose.koinViewModel
 
-private enum class QuickStartTab(
-    override val icon: ImageVector,
-    @param:StringRes private val labelRes: Int,
-) : PagerTab {
-    GENERAL(HugeIcons.Rocket01, R.string.quick_start_page_tab_general),
-    DEEPSEEK(HugeIcons.ArrowDataTransferVertical, R.string.quick_start_page_tab_deepseek);
-
-    override val label: String
-        @Composable get() = stringResource(labelRes)
-}
-
+/**
+ * 快速入门。
+ *
+ * 以前这里有两个标签页：通用的「添加提供商 + 选模型」，和一个 DeepSeek 专属的
+ * （迁移 DeepSeek 聊天记录 + 配 DeepSeek 的 key）。本 fork 不预置任何提供商，
+ * DeepSeek 那个页面既没有预置提供商可跳，迁移功能在「设置 → 备份与恢复」里也有，
+ * 所以整个页面收敛成通用的那一页。
+ */
 @Composable
 fun QuickStartPage(vm: QuickStartVM = koinViewModel()) {
-    val pagerState = rememberPagerState { QuickStartTab.entries.size }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
@@ -63,24 +47,7 @@ fun QuickStartPage(vm: QuickStartVM = koinViewModel()) {
                 .padding(contentPadding)
                 .consumeWindowInsets(contentPadding)
         ) {
-            PagerTabs(
-                pagerState = pagerState,
-                tabs = QuickStartTab.entries,
-                modifier = Modifier.padding(vertical = 4.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp),
-            )
-
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            ) { page ->
-                when (QuickStartTab.entries[page]) {
-                    QuickStartTab.GENERAL -> QuickStartGeneralTab(vm = vm)
-                    QuickStartTab.DEEPSEEK -> QuickStartDeepSeekTab(vm = vm)
-                }
-            }
+            QuickStartGeneralTab(vm = vm)
         }
     }
 }
