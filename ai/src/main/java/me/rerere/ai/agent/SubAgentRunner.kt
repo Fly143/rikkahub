@@ -19,7 +19,6 @@ import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -73,16 +72,9 @@ class SubAgentRunner(
         ))
     }
 
-    /** conversationId -> 已完成的后台结果队列 */
-    private val backgroundResults = ConcurrentHashMap<String, MutableList<BackgroundResult>>()
-
-    /** conversationId -> 仍在运行中的后台子代理数量（供 delegate_results 回报进度） */
-    private val backgroundPending = ConcurrentHashMap<String, Int>()
-
     /**
      * 后台结果投递回调：设置后，后台子代理完成后会以 (conversationId, 文本) 回调，
      * 由上层（如 ChatService）把结果作为新消息投回对话并触发主代理继续（对齐 Hermes 的自动回投）。
-     * 未设置时退回内存队列，由 delegate_results 工具取回。
      */
     private val backgroundSink =
         AtomicReference<((String, String, String, String?, String?, String?, String?) -> Unit)?>(null)
@@ -149,8 +141,7 @@ class SubAgentRunner(
     }
 
     /**
-     * 后台 spawn：立即返回，不阻塞主代理。完成后把结果放进 [conversationId] 对应的队列，
-     * 主代理稍后通过 [takeBackgroundResults] 取回。
+     * 后台 spawn：立即返回，不阻塞主代理。完成后通过 [backgroundSink] 把结果投回对话。
      */
     fun spawnBackground(
         conversationId: String,
@@ -166,7 +157,6 @@ class SubAgentRunner(
     ) {
         val callId = Uuid.random().toString()
         val semaphore = semaphoreFor(subAgent)
-        backgroundPending.merge(conversationId, 1, Int::plus)
         updateBackgroundState(runKey, "running", 0)
         val stalled = AtomicBoolean(false)
 
@@ -251,10 +241,6 @@ class SubAgentRunner(
                     runCatching {
                         sink.invoke(conversationId, noticeTitle, notice, inputJson, snapshotJson, toolCallId, runKey)
                     }
-                } else {
-                    backgroundResults.computeIfAbsent(conversationId) {
-                        Collections.synchronizedList(mutableListOf<BackgroundResult>())
-                    }.add(record)
                 }
             }
         }
@@ -284,21 +270,7 @@ class SubAgentRunner(
                 job.await()
             } finally {
                 jobs.remove(callId)
-                backgroundPending.compute(conversationId) { _, c -> (c ?: 1) - 1 }
             }
-        }
-    }
-
-    /** 指定对话里仍在运行的后台子代理数量 */
-    fun pendingBackgroundCount(conversationId: String): Int = backgroundPending[conversationId] ?: 0
-
-    /** 取走并清空指定对话已完成的后台结果 */
-    fun takeBackgroundResults(conversationId: String): List<BackgroundResult> {
-        val list = backgroundResults.remove(conversationId) ?: return emptyList()
-        return synchronized(list) {
-            val copy = list.toList()
-            list.clear()
-            copy
         }
     }
 

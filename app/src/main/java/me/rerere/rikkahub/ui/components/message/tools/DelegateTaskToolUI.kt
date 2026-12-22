@@ -34,10 +34,8 @@ import org.koin.compose.koinInject
  * 让子代理像主代理一样可见，而不是只有一个转圈的 delegate_task。
  */
 object DelegateTaskToolUI {
-    /** 后台 delegate_task 的渲染器 */
+    /** delegate_task 的渲染器 */
     val Background = DelegateTaskToolRenderer("delegate_task")
-    /** 同步 delegate_task_sync 的渲染器 */
-    val Sync = DelegateTaskToolRenderer("delegate_task_sync")
 }
 
 class DelegateTaskToolRenderer(
