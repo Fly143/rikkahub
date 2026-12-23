@@ -3,6 +3,7 @@ package he.rerere.rikkahub.data.ai.tools
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -118,7 +119,7 @@ class SubAgentToolFactory(
                                 put("goal", buildJsonObject { put("type", "string") })
                                 put("context", buildJsonObject { put("type", "string") })
                             })
-                            put("required", buildJsonObject {})
+                            put("required", buildJsonArray { add("goal") })
                         })
                     })
                     put("model", buildJsonObject {

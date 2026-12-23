@@ -22,10 +22,10 @@ object SettingsJsonMigrator {
      * 若发生异常则返回原始 JSON，不中断恢复流程。
      */
     fun migrate(settingsJson: String): String {
+        // 包名重映射必须无条件生效：放在 runCatching 外面，
+        // 否则后面任一版迁移抛异常都会退回原始 JSON，反序列化照样找不到 me.rerere 的子类
+        val normalized = settingsJson.replace("me.rerere.rikkahub.", "he.rerere.rikkahub.")
         return runCatching {
-            // 包名从 me.rerere.rikkahub 改成了 he.rerere.rikkahub，旧备份里多态类的全限定类名
-            // （如 me.rerere.rikkahub.data.model.Avatar.Dummy）需要重映射到新包名，否则反序列化找不到子类
-            val normalized = settingsJson.replace("me.rerere.rikkahub.", "he.rerere.rikkahub.")
             val root = JsonInstant.parseToJsonElement(normalized).jsonObject.toMutableMap()
 
             // V1: 修复 mcpServers 中全限定类名的 type 字段
@@ -81,7 +81,7 @@ object SettingsJsonMigrator {
 
             JsonInstant.encodeToString(JsonObject(root))
         }.onFailure {
-            Log.e(TAG, "migrate: Failed to migrate settings JSON, using original", it)
-        }.getOrDefault(settingsJson)
+            Log.e(TAG, "migrate: Failed to migrate settings JSON, using package-renamed original", it)
+        }.getOrDefault(normalized)
     }
 }
