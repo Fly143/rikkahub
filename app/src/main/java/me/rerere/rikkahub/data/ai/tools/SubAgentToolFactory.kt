@@ -119,7 +119,7 @@ class SubAgentToolFactory(
                                 put("goal", buildJsonObject { put("type", "string") })
                                 put("context", buildJsonObject { put("type", "string") })
                             })
-                            put("required", buildJsonArray { add("goal") })
+                            put("required", buildJsonArray { add(JsonPrimitive("goal")) })
                         })
                     })
                     put("model", buildJsonObject {
