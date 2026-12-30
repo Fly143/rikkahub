@@ -1,5 +1,6 @@
 package he.rerere.rikkahub.di
 
+import android.content.Context
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.analytics
 import com.google.firebase.crashlytics.crashlytics
@@ -29,6 +30,7 @@ import he.rerere.rikkahub.utils.JsonInstant
 import he.rerere.rikkahub.utils.SoundEffectPlayer
 import he.rerere.rikkahub.utils.UpdateChecker
 import he.rerere.rikkahub.web.WebServerManager
+import he.rerere.rikkahub.data.files.DocumentReader
 import me.rerere.tts.provider.TTSManager
 import org.koin.dsl.module
 
@@ -137,6 +139,8 @@ val appModule = module {
         )
     }
 
+    single { DocumentReader(cacheDir = get<Context>().cacheDir) }
+
     single {
         ChatToolFactory(
             context = get(),
@@ -147,6 +151,7 @@ val appModule = module {
             skillManager = get(),
             workspaceRepository = get(),
             backgroundShellManager = get(),
+            documentReader = get(),
             approvalBroker = get(),
             subAgentToolFactory = get(),
         )
@@ -168,6 +173,7 @@ val appModule = module {
             memoryRepository = get(),
             templateTransformer = get(),
             workspaceRepository = get(),
+            documentReader = get(),
         )
     }
 
@@ -182,6 +188,7 @@ val appModule = module {
             memoryConsolidationScheduler = get(),
             translationHandler = get(),
             metaGenerator = get(),
+            toolApprovalReviewer = get(),
             mcpManager = get(),
             filesManager = get(),
             folderRepository = get(),

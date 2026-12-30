@@ -14,6 +14,7 @@ import he.rerere.rikkahub.data.files.FilesManager
 import he.rerere.rikkahub.data.model.Conversation
 import he.rerere.rikkahub.data.model.MessageNode
 import he.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.data.files.DocumentReader
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -40,7 +41,12 @@ class ConversationRepositoryLoneSurrogateTest {
             messageNodeDAO = database.messageNodeDao(),
             favoriteDAO = database.favoriteDao(),
             database = database,
-            filesManager = FilesManager(context, FilesRepository(database.managedFileDao()), AppScope()),
+            filesManager = FilesManager(
+                context,
+                FilesRepository(database.managedFileDao()),
+                AppScope(),
+                DocumentReader(context.cacheDir),
+            ),
             messageFtsManager = MessageFtsManager(database),
             appScope = AppScope(),
         )

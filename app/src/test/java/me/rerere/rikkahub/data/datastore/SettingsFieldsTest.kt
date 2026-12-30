@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.mutablePreferencesOf
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.elementNames
 import me.rerere.ai.core.ReasoningLevel
+import me.rerere.ai.provider.ChatGPTRegistration
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.asr.ASRProviderSetting
 import me.rerere.mediagen.provider.MediaGenerationProviderSetting
@@ -78,6 +79,7 @@ class SettingsFieldsTest {
         assertEquals(null, settings.memoryModelId)
         assertEquals(true, settings.dynamicColor)
         assertEquals(8080, settings.webServerPort)
+        assertEquals(true, settings.enableToolAutoApproval)
     }
 
     @Test
@@ -128,6 +130,7 @@ private val SAMPLE = Settings(
     memoryModelReasoningLevel = ReasoningLevel.HIGH,
     imageGenerationModelId = id(3),
     enableAutoTitle = false,
+    enableToolAutoApproval = false,
     titlePrompt = "title",
     translateModeId = id(4),
     translatePrompt = "translate",
@@ -141,6 +144,7 @@ private val SAMPLE = Settings(
     autoCompressThreshold = 0.9f,
     assistantId = id(20),
     providers = listOf(ProviderSetting.OpenAI(id = id(31), name = "Provider")),
+    chatGPTRegistrations = listOf(ChatGPTRegistration(clientId = "oaiapp_1", subject = "account")),
     assistants = listOf(Assistant(id = id(20), name = "Assistant")),
     assistantTags = listOf(Tag(id = id(7), name = "tag")),
     searchServices = listOf(
@@ -187,6 +191,7 @@ private val STORED_KEYS = setOf(
     "translate_model",
     "enable_suggestion",
     "enable_auto_title",
+    "enable_tool_auto_approval",
     "image_generation_model",
     "title_prompt",
     "translation_prompt",
@@ -198,6 +203,7 @@ private val STORED_KEYS = setOf(
     "enable_auto_compress",
     "auto_compress_threshold",
     "providers",
+    "chatgpt_registrations",
     "select_assistant",
     "assistants",
     "assistant_tags",

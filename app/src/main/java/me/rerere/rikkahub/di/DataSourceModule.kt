@@ -41,6 +41,7 @@ import he.rerere.rikkahub.data.sync.S3Sync
 import he.rerere.rikkahub.data.sync.webdav.WebDavSync
 import he.rerere.rikkahub.service.memoryDreamKeepAlive
 import he.rerere.rikkahub.ui.hooks.readBooleanPreference
+import he.rerere.rikkahub.data.ai.ToolApprovalReviewer
 import me.rerere.search.SearchService
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -173,6 +174,10 @@ val dataSourceModule = module {
 
     single {
         ConversationMetaGenerator(context = get(), providerManager = get(), usageRecorder = get())
+    }
+
+    single {
+        ToolApprovalReviewer(context = get(), providerManager = get(), usageRecorder = get())
     }
 
     single<OkHttpClient> {

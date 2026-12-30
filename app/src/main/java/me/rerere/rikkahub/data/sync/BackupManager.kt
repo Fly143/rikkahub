@@ -24,6 +24,7 @@ import he.rerere.rikkahub.data.db.AppDatabaseFactory
 import he.rerere.rikkahub.data.db.SQLiteConfiguration
 import he.rerere.rikkahub.data.files.FileFolders
 import he.rerere.rikkahub.data.files.MediaCreationFiles
+import he.rerere.rikkahub.data.datastore.withoutChatGPTCredentials
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.file.Files
@@ -47,7 +48,7 @@ class BackupManager(
         val archive = File.createTempFile("backup_${timestamp}_", ".zip", context.cacheDir)
         val staging = Files.createTempDirectory(context.cacheDir.toPath(), "backup-").toFile()
         try {
-            val settings = settingsStore.awaitLoaded()
+            val settings = settingsStore.awaitLoaded().withoutChatGPTCredentials()
             ZipOutputStream(FileOutputStream(archive)).use { zip ->
                 zip.putNextEntry(ZipEntry("settings.json"))
                 val settingsJson = json.encodeSettings(settings, settingsStore.launchCountFlow.first())

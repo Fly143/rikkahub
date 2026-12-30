@@ -83,6 +83,7 @@ import he.rerere.rikkahub.utils.JsonInstantPretty
 import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
 import he.rerere.rikkahub.utils.openUrl
 import he.rerere.rikkahub.utils.toLocalString
+import he.rerere.rikkahub.data.ai.tools.SKILL_SERVER_ARGUMENT
 import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -386,7 +387,12 @@ object UseSkillToolUI : ToolUIRenderer {
     override fun title(context: ToolUIContext): String {
         val skillName = context.arguments.getStringContent("name") ?: ""
         val path = context.arguments.getStringContent("path")
-        return if (path != null) "Skill: $skillName / $path" else "Skill: $skillName"
+        val server = context.arguments.getStringContent(SKILL_SERVER_ARGUMENT)?.takeIf { it.isNotBlank() }
+        return buildString {
+            append("Skill: $skillName")
+            if (path != null) append(" / $path")
+            if (server != null) append(" ($server)")
+        }
     }
 }
 

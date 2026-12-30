@@ -31,6 +31,8 @@ import he.rerere.rikkahub.ui.components.message.tools.ToolUIContext
 import he.rerere.rikkahub.ui.components.message.tools.ToolUIRegistry
 import he.rerere.rikkahub.ui.modifier.shimmer
 import he.rerere.rikkahub.utils.extractThinkingTitle
+import he.rerere.rikkahub.data.ai.mcp.toolDisplayName
+import he.rerere.rikkahub.data.model.Assistant
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -72,6 +74,7 @@ fun ThinkingStepsSummary(
     steps: List<ThinkingStep>,
     loading: Boolean,
     modifier: Modifier = Modifier,
+    assistant: Assistant? = null,
 ) {
     val activeStep = steps.lastOrNull()?.takeIf { loading && it.isRunning() }
     // 只在阶段变化时（换了思考标题、换了工具、进入汇总）播放切换动画；
@@ -101,9 +104,10 @@ fun ThinkingStepsSummary(
             is ThinkingStep.ToolStep -> {
                 val tool = step.tool
                 SummaryText(
-                    text = ToolUIRegistry.resolve(tool.toolName).title(
-                        ToolUIContext(tool = tool, arguments = tool.inputAsJson(), content = null, loading = true)
-                    ),
+                    text = rememberMcpServer(tool.toolName, assistant)?.toolDisplayName(tool.toolName)
+                        ?: ToolUIRegistry.resolve(tool.toolName).title(
+                            ToolUIContext(tool = tool, arguments = tool.inputAsJson(), content = null, loading = true)
+                        ),
                     loading = true,
                 )
             }

@@ -245,12 +245,14 @@ class ChatVM(
         settings.getChatModelOf(conversation)
     }.stateIn(viewModelScope, SharingStarted.Lazily, settings.value.getChatModelOf(conversation.value))
 
-    // 错误状态
+    // 错误状态，只显示这个对话的
     val errors: StateFlow<List<ChatError>> = chatService.errors
+        .map { errors -> errors.filter { it.isVisibleIn(_conversationId) } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     fun dismissError(id: Uuid) = chatService.dismissError(id)
 
-    fun clearAllErrors() = chatService.clearAllErrors()
+    fun clearAllErrors() = chatService.clearErrors(_conversationId)
 
     val messageQueue = chatService.getInboxFlow(_conversationId)
 
@@ -370,8 +372,8 @@ class ChatVM(
         }
     }
 
-    suspend fun forkMessage(message: UIMessage): Conversation {
-        return chatService.forkConversationAtMessage(_conversationId, message.id)
+    suspend fun forkMessage(messageId: Uuid, fromLastCheckpoint: Boolean): Conversation {
+        return chatService.forkConversationAtMessage(_conversationId, messageId, fromLastCheckpoint)
     }
 
     fun deleteMessage(message: UIMessage) {

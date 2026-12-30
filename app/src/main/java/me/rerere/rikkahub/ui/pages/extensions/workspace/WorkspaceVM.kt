@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
 import he.rerere.rikkahub.data.repository.WorkspaceRepository
 import he.rerere.rikkahub.service.BackgroundShellManager
+import he.rerere.rikkahub.R
 import me.rerere.workspace.RootfsInstallProgress
 
 class WorkspaceVM(
@@ -34,11 +35,31 @@ class WorkspaceVM(
         }
     }
 
-    fun delete(workspace: WorkspaceEntity) {
+    private val _deleteFailure = MutableStateFlow<WorkspaceDeleteFailure?>(null)
+    val deleteFailure = _deleteFailure.asStateFlow()
+
+    fun dismissDeleteFailure() {
+        _deleteFailure.value = null
+    }
+
+    fun delete(workspace: WorkspaceEntity, force: Boolean = false) {
         viewModelScope.launch {
             terminalSessionManager.closeWorkspace(workspace.root)
             backgroundShellManager.killWorkspace(workspace.id)
-            repository.delete(workspace.id)
+            try {
+                repository.delete(workspace.id, force)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                // 只有终止云沙箱会走到这里, 其余类型保持原来的行为
+                if (!workspace.isSandbox() || force) throw error
+                _deleteFailure.value = WorkspaceDeleteFailure(
+                    workspace = workspace,
+                    error = error.toWorkspaceError(R.string.workspace_sandbox_delete_failed),
+                )
+            }
         }
     }
 }
+
+data class WorkspaceDeleteFailure(val workspace: WorkspaceEntity, val error: WorkspaceError)

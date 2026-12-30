@@ -1,11 +1,16 @@
 package he.rerere.rikkahub.ui.pages.assistant.detail
 
+import android.content.Context
 import android.text.format.DateUtils
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Brain02
 import me.rerere.hugeicons.stroke.Delete01
+import me.rerere.hugeicons.stroke.FileExport
+import me.rerere.hugeicons.stroke.FileImport
 import me.rerere.hugeicons.stroke.Settings03
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,9 +72,16 @@ import he.rerere.rikkahub.ui.components.ui.switchItem
 import he.rerere.rikkahub.ui.context.LocalNavController
 import he.rerere.rikkahub.ui.pages.memory.resultText
 import he.rerere.rikkahub.ui.theme.CustomColors
+import he.rerere.rikkahub.data.export.MemorySerializer
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import he.rerere.rikkahub.ui.context.LocalToaster
 import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.toast.ToastType
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import java.time.LocalDate
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -98,6 +111,61 @@ fun AssistantMemoryPage(id: String) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val pagerState = rememberPagerState { MemoryTab.entries.size }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val toaster = LocalToaster.current
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    val json = MemorySerializer.exportToJson(vm.getMemoriesForExport())
+                    val output = context.contentResolver.openOutputStream(uri) ?: error("Cannot open $uri")
+                    output.use { it.write(json.toByteArray()) }
+                }
+            }.onSuccess {
+                toaster.show(
+                    context.getString(R.string.assistant_page_memory_export_success),
+                    type = ToastType.Success,
+                )
+            }.onFailure {
+                if (it is CancellationException) throw it
+                toaster.show(
+                    context.getString(R.string.chat_page_export_failed, it.message.orEmpty()),
+                    type = ToastType.Error,
+                )
+            }
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    vm.importMemories(MemorySerializer.import(context, uri).getOrThrow())
+                }
+            }.onSuccess { result ->
+                toaster.show(
+                    context.getString(
+                        R.string.assistant_page_memory_import_result,
+                        result.added,
+                        result.updated,
+                        result.unchanged,
+                        result.skipped,
+                    ),
+                    type = ToastType.Success,
+                )
+            }.onFailure {
+                if (it is CancellationException) throw it
+                toaster.show(
+                    context.getString(R.string.export_import_failed, it.message.orEmpty()),
+                    type = ToastType.Error,
+                )
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -113,6 +181,22 @@ fun AssistantMemoryPage(id: String) {
                         IconButton(onClick = { navController.navigate(Screen.MemoryFile(vm.memoryId, null)) }) {
                             Icon(HugeIcons.Add01, contentDescription = stringResource(R.string.add))
                         }
+                        ItemActionMenu(
+                            actions = listOf(
+                                ItemAction(
+                                    text = stringResource(R.string.text_area_import_from_file),
+                                    icon = HugeIcons.FileImport,
+                                    // 有些文件管理器认不出 JSON 的类型，不按类型过滤
+                                    onClick = { importLauncher.launch(arrayOf("*/*")) },
+                                ),
+                                ItemAction(
+                                    text = stringResource(R.string.export_to_file),
+                                    icon = HugeIcons.FileExport,
+                                    enabled = memories.isNotEmpty(),
+                                    onClick = { exportLauncher.launch(memoryExportFileName(context, assistant)) },
+                                ),
+                            )
+                        )
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -160,6 +244,15 @@ fun AssistantMemoryPage(id: String) {
             }
         }
     }
+}
+
+private fun memoryExportFileName(context: Context, assistant: Assistant): String {
+    val owner = if (assistant.useGlobalMemory) {
+        "global"
+    } else {
+        assistant.name.ifBlank { context.getString(R.string.assistant_page_default_assistant) }
+    }
+    return "memory_${owner.replace(Regex("""[\\/:*?"<>|]"""), "_")}_${LocalDate.now()}.json"
 }
 
 @Composable

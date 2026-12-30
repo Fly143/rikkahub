@@ -27,6 +27,7 @@ import he.rerere.rikkahub.ui.pages.setting.SettingVM
 import he.rerere.rikkahub.ui.pages.share.handler.ShareHandlerVM
 import he.rerere.rikkahub.ui.pages.stats.StatsVM
 import he.rerere.rikkahub.ui.pages.translator.TranslatorVM
+import he.rerere.rikkahub.ui.pages.extensions.workspace.WorkspaceSandboxEditorVM
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -110,6 +111,12 @@ val viewModelModule = module {
     }
     viewModel<WorkspaceSshEditorVM> {
         WorkspaceSshEditorVM(
+            id = it.getOrNull(),
+            repository = get(),
+        )
+    }
+    viewModel<WorkspaceSandboxEditorVM> {
+        WorkspaceSandboxEditorVM(
             id = it.getOrNull(),
             repository = get(),
         )

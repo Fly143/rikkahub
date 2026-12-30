@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -61,6 +62,12 @@ import org.koin.core.parameter.parametersOf
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
 import he.rerere.rikkahub.data.model.Tag as DataTag
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.ArrowRight01
+import he.rerere.rikkahub.Screen
+import he.rerere.rikkahub.data.model.boundWorkspaces
+import he.rerere.rikkahub.ui.components.ai.WorkspaceSelectSheet
+import he.rerere.rikkahub.ui.context.LocalNavController
 
 @Composable
 fun AssistantBasicPage(id: String) {
@@ -144,6 +151,21 @@ internal fun AssistantBasicContent(
         else -> "跟随聊天模型：${effectiveSubAgentModel.displayName}"
     }
 
+    val navController = LocalNavController.current
+    var showWorkspaceSheet by remember { mutableStateOf(false) }
+    if (showWorkspaceSheet) {
+        WorkspaceSelectSheet(
+            assistant = assistant,
+            workspaces = workspaces,
+            onUpdateAssistant = onUpdate,
+            onManage = {
+                showWorkspaceSheet = false
+                navController.navigate(Screen.Workspaces)
+            },
+            onDismiss = { showWorkspaceSheet = false },
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -205,27 +227,17 @@ internal fun AssistantBasicContent(
                     },
                 )
             }
-            formItem(
+            item(
+                onClick = { showWorkspaceSheet = true },
                 headlineContent = { Text(stringResource(R.string.assistant_page_workspace)) },
-                supportingContent = { Text(stringResource(R.string.assistant_page_workspace_desc)) },
-            ) {
-                val selectedWorkspace = workspaces.find { it.id == assistant.workspaceId?.toString() }
-                Select(
-                    options = listOf<WorkspaceEntity?>(null) + workspaces,
-                    selectedOption = selectedWorkspace,
-                    onOptionSelected = { workspace ->
-                        onUpdate(
-                            assistant.copy(
-                                workspaceId = workspace?.id?.let { Uuid.parse(it) }
-                            )
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    optionToString = { workspace ->
-                        workspace?.name ?: stringResource(R.string.workspace_no_binding)
-                    },
-                )
-            }
+                supportingContent = {
+                    Text(
+                        assistant.boundWorkspaces(workspaces).joinToString { it.name }
+                            .ifEmpty { stringResource(R.string.assistant_page_workspace_desc) }
+                    )
+                },
+                trailingContent = { Icon(HugeIcons.ArrowRight01, contentDescription = null) },
+            )
             switchItem(
                 checked = assistant.useAssistantAvatar,
                 onCheckedChange = {
@@ -313,12 +325,12 @@ internal fun AssistantBasicContent(
                     var temperatureInput by remember(assistant.id) {
                         mutableStateOf(assistant.temperature.toString())
                     }
-                    val temperatureValue = temperatureInput.toFloatOrNull()
+                    val temperatureValue = temperatureInput.parseDecimalOrNull()
                     OutlinedTextField(
                         value = temperatureInput,
                         onValueChange = { value ->
                             temperatureInput = value
-                            value.toFloatOrNull()?.takeIf { it in 0f..2f }?.let { temperature ->
+                            value.parseDecimalOrNull()?.takeIf { it in 0f..2f }?.let { temperature ->
                                 onUpdate(
                                     assistant.copy(
                                         temperature = temperature
@@ -356,12 +368,12 @@ internal fun AssistantBasicContent(
                     var topPInput by remember(assistant.id) {
                         mutableStateOf(assistant.topP.toString())
                     }
-                    val topPValue = topPInput.toFloatOrNull()
+                    val topPValue = topPInput.parseDecimalOrNull()
                     OutlinedTextField(
                         value = topPInput,
                         onValueChange = { value ->
                             topPInput = value
-                            value.toFloatOrNull()?.takeIf { it in 0f..1f }?.let { nextTopP ->
+                            value.parseDecimalOrNull()?.takeIf { it in 0f..1f }?.let { nextTopP ->
                                 onUpdate(
                                     assistant.copy(
                                         topP = nextTopP
@@ -537,7 +549,7 @@ internal fun AssistantBasicContent(
                         onValueChange = {
                             onUpdate(
                                 assistant.copy(
-                                    backgroundOpacity = it.toFixed(2).toFloatOrNull()?.coerceIn(0f, 1f) ?: 1.0f
+                                    backgroundOpacity = (it * 100).roundToInt() / 100f
                                 )
                             )
                         },
@@ -550,3 +562,6 @@ internal fun AssistantBasicContent(
         }
     }
 }
+
+// 部分语言的数字键盘用逗号作小数点，toFloatOrNull 只认句点（#2486）
+private fun String.parseDecimalOrNull(): Float? = replace(',', '.').toFloatOrNull()
