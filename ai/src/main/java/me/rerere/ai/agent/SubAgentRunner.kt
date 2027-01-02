@@ -374,6 +374,7 @@ class SubAgentRunner(
                     finishedTools = event.message.getTools()
                 }
                 is AgentEvent.Retrying -> {}
+                AgentEvent.ReviewingApprovals -> {}
             }
         }
         val pending = finishedTools.filter { it.isPending }
