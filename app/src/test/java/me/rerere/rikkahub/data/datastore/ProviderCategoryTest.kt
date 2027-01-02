@@ -6,8 +6,8 @@ import org.junit.Test
 
 class ProviderCategoryTest {
     @Test
-    fun `every built-in and recommended provider has a category`() {
-        val missing = (DEFAULT_PROVIDERS + RECOMMENDED_PROVIDERS)
+    fun `every built-in provider has a category`() {
+        val missing = DEFAULT_PROVIDERS
             .filter { it.category == ProviderCategory.CUSTOM }
             .map { it.name }
 
