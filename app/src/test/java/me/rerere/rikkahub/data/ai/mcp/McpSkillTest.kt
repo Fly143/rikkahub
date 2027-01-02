@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.mcp
+package he.rerere.rikkahub.data.ai.mcp
 
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put

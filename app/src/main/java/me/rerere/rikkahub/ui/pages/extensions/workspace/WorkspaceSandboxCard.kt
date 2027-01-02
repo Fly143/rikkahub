@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,10 +15,10 @@ import me.rerere.hugeicons.stroke.Folder01
 import me.rerere.hugeicons.stroke.Pause
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Refresh03
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import me.rerere.rikkahub.ui.components.ui.CardGroup
-import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.ui.components.ui.CardGroup
+import he.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import me.rerere.ui.components.RikkaConfirmDialog
 import me.rerere.workspace.sandbox.SandboxStatus
 

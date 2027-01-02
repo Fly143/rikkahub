@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.data.export
+package he.rerere.rikkahub.data.export
 
-import me.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.model.MemoryFile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test

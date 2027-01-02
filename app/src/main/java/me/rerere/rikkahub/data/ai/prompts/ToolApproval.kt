@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.prompts
+package he.rerere.rikkahub.data.ai.prompts
 
 internal val TOOL_APPROVAL_REVIEW_PROMPT = """
     You are a security reviewer for an AI assistant that acts on the user's behalf through tools.

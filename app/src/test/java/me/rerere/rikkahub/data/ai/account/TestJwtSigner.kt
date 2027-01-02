@@ -1,8 +1,8 @@
-package me.rerere.rikkahub.data.ai.account
+package he.rerere.rikkahub.data.ai.account
 
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
-import me.rerere.rikkahub.utils.JsonInstant
+import he.rerere.rikkahub.utils.JsonInstant
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.Signature

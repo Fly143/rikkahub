@@ -1,7 +1,7 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
-import me.rerere.rikkahub.data.model.E2B_API_URL
-import me.rerere.rikkahub.data.model.SandboxService
+import he.rerere.rikkahub.data.model.E2B_API_URL
+import he.rerere.rikkahub.data.model.SandboxService
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

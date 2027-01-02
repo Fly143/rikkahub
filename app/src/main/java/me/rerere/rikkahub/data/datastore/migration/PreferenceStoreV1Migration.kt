@@ -36,11 +36,11 @@ internal fun migrateMcpServersJson(json: String): String {
         val jsonObj = element.jsonObject.toMutableMap()
         val type = jsonObj["type"]?.jsonPrimitive?.content ?: ""
         when (type) {
-            "he.rerere.rikkahub.data.mcp.McpServerConfig.SseTransportServer" -> {
+            "me.rerere.rikkahub.data.mcp.McpServerConfig.SseTransportServer" -> {
                 jsonObj["type"] = JsonPrimitive("sse")
             }
 
-            "he.rerere.rikkahub.data.mcp.McpServerConfig.StreamableHTTPServer" -> {
+            "me.rerere.rikkahub.data.mcp.McpServerConfig.StreamableHTTPServer" -> {
                 jsonObj["type"] = JsonPrimitive("streamable_http")
             }
         }

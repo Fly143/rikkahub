@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import android.view.ActionMode
 import android.view.Menu
@@ -23,7 +23,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.TextToolbar
 import androidx.compose.ui.platform.TextToolbarStatus
 import androidx.compose.ui.res.stringResource
-import me.rerere.rikkahub.R
+import he.rerere.rikkahub.R
 import kotlin.math.roundToInt
 
 private val LocalQuotableParagraphs = staticCompositionLocalOf<QuotableParagraphs?> { null }

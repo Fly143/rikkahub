@@ -6,15 +6,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.data.ai.tools.DOCUMENT_PREVIEW_CHARS
-import me.rerere.rikkahub.data.ai.tools.MAX_INLINE_DOCUMENT_CHARS
-import me.rerere.rikkahub.data.ai.tools.READ_DOCUMENT_TOOL
-import me.rerere.rikkahub.data.ai.tools.documentPageCount
-import me.rerere.rikkahub.data.ai.tools.takeWholeChars
-import me.rerere.rikkahub.data.files.DocumentContent
-import me.rerere.rikkahub.data.files.DocumentReader
-import me.rerere.rikkahub.data.files.FileFolders
-import me.rerere.rikkahub.data.files.shortId
+import he.rerere.rikkahub.data.ai.tools.DOCUMENT_PREVIEW_CHARS
+import he.rerere.rikkahub.data.ai.tools.MAX_INLINE_DOCUMENT_CHARS
+import he.rerere.rikkahub.data.ai.tools.READ_DOCUMENT_TOOL
+import he.rerere.rikkahub.data.ai.tools.documentPageCount
+import he.rerere.rikkahub.data.ai.tools.takeWholeChars
+import he.rerere.rikkahub.data.files.DocumentContent
+import he.rerere.rikkahub.data.files.DocumentReader
+import he.rerere.rikkahub.data.files.FileFolders
+import he.rerere.rikkahub.data.files.shortId
 
 /** 把附件变成文字发给模型：短的附上全文，长的在有读取工具时只附开头一段 */
 class DocumentAsPromptTransformer(private val documentReader: DocumentReader) : InputMessageTransformer {

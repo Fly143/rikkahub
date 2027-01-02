@@ -1,8 +1,8 @@
 package he.rerere.rikkahub.data.ai.transformers
 
 import kotlinx.coroutines.test.runTest
-import me.rerere.rikkahub.data.model.SandboxService
-import me.rerere.rikkahub.data.model.SandboxWorkspaceSettings
+import he.rerere.rikkahub.data.model.SandboxService
+import he.rerere.rikkahub.data.model.SandboxWorkspaceSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

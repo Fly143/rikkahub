@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
 import me.rerere.workspace.WorkspaceType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

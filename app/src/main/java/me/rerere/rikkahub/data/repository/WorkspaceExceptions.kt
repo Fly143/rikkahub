@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.repository
+package he.rerere.rikkahub.data.repository
 
 import java.io.IOException
 

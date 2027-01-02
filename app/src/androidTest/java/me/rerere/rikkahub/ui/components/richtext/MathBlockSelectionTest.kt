@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.richtext
+package he.rerere.rikkahub.ui.components.richtext
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
@@ -21,8 +21,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.ui.context.LocalSettings
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

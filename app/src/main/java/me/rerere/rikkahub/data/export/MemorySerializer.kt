@@ -1,11 +1,11 @@
-package me.rerere.rikkahub.data.export
+package he.rerere.rikkahub.data.export
 
 import android.content.Context
 import android.net.Uri
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
-import me.rerere.rikkahub.data.model.MemoryFile
+import he.rerere.rikkahub.data.model.MemoryFile
 
 /** 一个记忆库里的全部文件 */
 object MemorySerializer : ExportSerializer<List<MemoryFile>> {

@@ -8,6 +8,9 @@ val DEFAULT_AUTO_MODEL_ID = Uuid.parse("b7055fb4-39f9-4042-a88a-0d80ed76cf08")
 /** 快速入门页的 DeepSeek 迁移流程会跳到这个 id；本 fork 不预置它，页面会显示"未就绪" */
 val DEEPSEEK_PROVIDER_ID = Uuid.parse("f099ad5b-ef03-446d-8e78-7e36787f780b")
 
+/** Sean AI 内置提供商，推荐列表里也用同一个 id */
+val SEAN_AI_PROVIDER_ID = Uuid.parse("d8a0f36a-4b57-4d6d-9952-cf63bd2fc4e7")
+
 /**
  * 内置提供商列表。
  *

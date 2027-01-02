@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.files
+package he.rerere.rikkahub.data.files
 
 import me.rerere.ai.ui.UIMessagePart
 import org.junit.Assert.assertEquals

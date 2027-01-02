@@ -1,6 +1,6 @@
-package me.rerere.rikkahub.data.model
+package he.rerere.rikkahub.data.model
 
-import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
+import he.rerere.rikkahub.data.db.entity.WorkspaceEntity
 import kotlin.uuid.Uuid
 
 /** 主工作区在前 */

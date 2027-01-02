@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import android.content.Context
 import android.util.Log
@@ -15,11 +15,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.context.workspaceFilePath
-import me.rerere.rikkahub.utils.openFile
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.context.workspaceFilePath
+import he.rerere.rikkahub.utils.openFile
 import me.rerere.ui.toast.ToastHandle
 import me.rerere.ui.toast.ToastType
 import org.koin.compose.koinInject

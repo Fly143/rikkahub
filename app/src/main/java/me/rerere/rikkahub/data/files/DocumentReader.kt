@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.files
+package he.rerere.rikkahub.data.files
 
 import androidx.core.net.toFile
 import androidx.core.net.toUri

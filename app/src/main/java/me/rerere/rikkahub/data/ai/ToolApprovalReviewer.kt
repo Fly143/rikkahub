@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai
+package he.rerere.rikkahub.data.ai
 
 import android.content.Context
 import android.util.Log
@@ -19,11 +19,11 @@ import me.rerere.ai.provider.ProviderManager
 import me.rerere.ai.ui.ToolApprovalState
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.prompts.TOOL_APPROVAL_REVIEW_PROMPT
-import me.rerere.rikkahub.data.datastore.findModelById
-import me.rerere.rikkahub.data.datastore.findProvider
-import me.rerere.rikkahub.utils.applyPlaceholders
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.ai.prompts.TOOL_APPROVAL_REVIEW_PROMPT
+import he.rerere.rikkahub.data.datastore.findModelById
+import he.rerere.rikkahub.data.datastore.findProvider
+import he.rerere.rikkahub.utils.applyPlaceholders
 import java.util.Locale
 import kotlin.time.Duration.Companion.seconds
 

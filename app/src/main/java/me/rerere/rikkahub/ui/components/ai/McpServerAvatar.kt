@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.ai
+package he.rerere.rikkahub.ui.components.ai
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,11 +24,11 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.McpServer
-import me.rerere.rikkahub.data.ai.mcp.McpServerConfig
-import me.rerere.rikkahub.data.ai.mcp.McpStatus
-import me.rerere.rikkahub.data.ai.mcp.forTheme
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
-import me.rerere.rikkahub.ui.theme.extendColors
+import he.rerere.rikkahub.data.ai.mcp.McpServerConfig
+import he.rerere.rikkahub.data.ai.mcp.McpStatus
+import he.rerere.rikkahub.data.ai.mcp.forTheme
+import he.rerere.rikkahub.ui.theme.LocalDarkMode
+import he.rerere.rikkahub.ui.theme.extendColors
 
 @Composable
 fun McpServerAvatar(

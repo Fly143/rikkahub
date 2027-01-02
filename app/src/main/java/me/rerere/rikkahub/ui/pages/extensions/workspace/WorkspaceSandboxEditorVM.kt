@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,16 +7,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.model.DEFAULT_SANDBOX_DIR
-import me.rerere.rikkahub.data.model.DEFAULT_SANDBOX_IDLE_MINUTES
-import me.rerere.rikkahub.data.model.E2B_API_URL
-import me.rerere.rikkahub.data.model.E2B_DOMAIN
-import me.rerere.rikkahub.data.model.QWEN_MIN_IDLE_MINUTES
-import me.rerere.rikkahub.data.model.QWEN_SANDBOX_API_URL
-import me.rerere.rikkahub.data.model.SandboxService
-import me.rerere.rikkahub.data.model.SandboxWorkspaceDraft
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.model.DEFAULT_SANDBOX_DIR
+import he.rerere.rikkahub.data.model.DEFAULT_SANDBOX_IDLE_MINUTES
+import he.rerere.rikkahub.data.model.E2B_API_URL
+import he.rerere.rikkahub.data.model.E2B_DOMAIN
+import he.rerere.rikkahub.data.model.QWEN_MIN_IDLE_MINUTES
+import he.rerere.rikkahub.data.model.QWEN_SANDBOX_API_URL
+import he.rerere.rikkahub.data.model.SandboxService
+import he.rerere.rikkahub.data.model.SandboxWorkspaceDraft
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
 
 class WorkspaceSandboxEditorVM(
     private val id: String?,

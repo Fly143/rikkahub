@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.ui.components.message
+package he.rerere.rikkahub.ui.components.message
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -24,14 +24,14 @@ import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.datastore.Settings
-import me.rerere.rikkahub.data.repository.WorkspaceRepository
-import me.rerere.rikkahub.ui.components.richtext.MarkdownBlock
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.context.LocalToaster
-import me.rerere.rikkahub.ui.context.LocalWorkspaceId
-import me.rerere.rikkahub.ui.context.workspaceFilePath
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.datastore.Settings
+import he.rerere.rikkahub.data.repository.WorkspaceRepository
+import he.rerere.rikkahub.ui.components.richtext.MarkdownBlock
+import he.rerere.rikkahub.ui.context.LocalSettings
+import he.rerere.rikkahub.ui.context.LocalToaster
+import he.rerere.rikkahub.ui.context.LocalWorkspaceId
+import he.rerere.rikkahub.ui.context.workspaceFilePath
 import me.rerere.ui.toast.Toaster
 import me.rerere.ui.toast.rememberToasterState
 import me.rerere.workspace.WorkspaceStorageArea

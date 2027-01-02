@@ -1,8 +1,8 @@
-package me.rerere.rikkahub.ui.pages.extensions.workspace
+package he.rerere.rikkahub.ui.pages.extensions.workspace
 
-import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.repository.SandboxLockedException
-import me.rerere.rikkahub.data.repository.WorkspaceNameTakenException
+import he.rerere.rikkahub.R
+import he.rerere.rikkahub.data.repository.SandboxLockedException
+import he.rerere.rikkahub.data.repository.WorkspaceNameTakenException
 import me.rerere.workspace.sandbox.SandboxAuthException
 import me.rerere.workspace.sandbox.SandboxRedirectException
 import me.rerere.workspace.sandbox.SandboxRequestException

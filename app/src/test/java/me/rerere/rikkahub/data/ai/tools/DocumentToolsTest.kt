@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -7,9 +7,9 @@ import me.rerere.ai.ui.DocumentMetadata
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.ui.metadataAs
-import me.rerere.rikkahub.data.ai.transformers.buildDocumentPrompt
-import me.rerere.rikkahub.data.files.DocumentContent
-import me.rerere.rikkahub.data.files.shortId
+import he.rerere.rikkahub.data.ai.transformers.buildDocumentPrompt
+import he.rerere.rikkahub.data.files.DocumentContent
+import he.rerere.rikkahub.data.files.shortId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

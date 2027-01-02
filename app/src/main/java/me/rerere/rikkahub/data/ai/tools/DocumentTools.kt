@@ -1,4 +1,4 @@
-package me.rerere.rikkahub.data.ai.tools
+package he.rerere.rikkahub.data.ai.tools
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -14,9 +14,9 @@ import me.rerere.ai.ui.DocumentMetadata
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.ui.toMetadata
-import me.rerere.rikkahub.data.files.DocumentContent
-import me.rerere.rikkahub.data.files.shortId
-import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import he.rerere.rikkahub.data.files.DocumentContent
+import he.rerere.rikkahub.data.files.shortId
+import he.rerere.rikkahub.utils.jsonPrimitiveOrNull
 
 const val READ_DOCUMENT_TOOL = "read_document"
 
